@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LumoCode — Sites Inteligentes & Design Apple-Style</title>
+  <title>LumoCode — O preço mais acessível do mercado, com qualidade excepcional</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
       --green-900: #163C2E;      /* Verde escuro */
       --green-700: #1F5742;      /* Verde principal */
       --green-500: #348E6C;
-      --green-100: #E5F1EC;      /* Verde menta suave */
+      --green-100: #E5F1EC;      /* Verde suave */
 
       --radius-md: 20px;
       --radius-lg: 28px;
@@ -66,12 +66,12 @@
       width: calc(100% - 24px);
       max-width: 1080px;
       z-index: 100;
-      background: rgba(250, 248, 245, 0.85);
+      background: rgba(250, 248, 245, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--brown-border);
       border-radius: var(--radius-pill);
-      padding: 8px 10px 8px 18px;
+      padding: 7px 10px 7px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -81,21 +81,22 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       text-decoration: none;
       color: var(--brown-900);
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
     }
 
-    .logo-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--green-700), var(--brown-900));
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--brown-900), var(--green-900));
       display: grid;
       place-items: center;
-      color: #fff;
+      box-shadow: 0 4px 12px rgba(35, 26, 22, 0.22);
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -139,11 +140,11 @@
       top: 72px;
       left: 12px;
       right: 12px;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(20px);
       border: 1px solid var(--brown-border);
       border-radius: 24px;
-      padding: 16px;
+      padding: 14px;
       z-index: 99;
       box-shadow: var(--shadow-md);
       flex-direction: column;
@@ -159,7 +160,7 @@
       padding: 12px 14px;
       border-radius: 14px;
       background: var(--bg-canvas);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     /* ================= BUTTONS ================= */
@@ -200,38 +201,51 @@
 
     .btn-sm { padding: 8px 16px; font-size: 0.83rem; }
 
-    /* ================= HERO (COMPACTO & DIRETO) ================= */
+    /* ================= HERO ================= */
     .hero {
-      padding: 118px 0 48px;
+      padding: 112px 0 46px;
       text-align: center;
       position: relative;
     }
 
     .hero-glow {
       position: absolute;
-      top: -60px;
+      top: -50px;
       left: 50%;
       transform: translateX(-50%);
       width: min(760px, 100vw);
       height: 360px;
-      background: radial-gradient(circle, rgba(31, 87, 66, 0.13), rgba(117, 98, 88, 0.08), transparent 70%);
+      background: radial-gradient(circle, rgba(31, 87, 66, 0.13), rgba(117, 98, 88, 0.09), transparent 70%);
       filter: blur(40px);
       z-index: -1;
       pointer-events: none;
     }
 
-    .pill-badge {
+    .hero-emblem {
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, var(--brown-900), #173327);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      box-shadow: 0 14px 32px rgba(35, 26, 22, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .slogan-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       background: #fff;
       border: 1px solid var(--brown-border);
       border-radius: var(--radius-pill);
       font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--brown-700);
-      margin-bottom: 18px;
+      font-weight: 700;
+      color: var(--green-700);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
 
     .status-dot {
@@ -243,10 +257,10 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.8rem);
-      line-height: 1.08;
+      font-size: clamp(1.95rem, 4.5vw, 3.35rem);
+      line-height: 1.1;
       font-weight: 800;
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto 14px;
     }
 
@@ -257,9 +271,9 @@
     }
 
     .hero p {
-      font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+      font-size: clamp(0.96rem, 1.5vw, 1.1rem);
       color: var(--brown-500);
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto 24px;
     }
 
@@ -268,32 +282,10 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
     }
-
-    .trust-strip {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: var(--brown-500);
-      font-weight: 500;
-    }
-
-    .trust-strip span strong { color: var(--green-700); }
 
     /* ================= SECTIONS ================= */
-    section { padding: 54px 0; }
-
-    .sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 26px;
-      flex-wrap: wrap;
-    }
+    section { padding: 48px 0; }
 
     .eyebrow {
       font-size: 0.74rem;
@@ -305,95 +297,131 @@
       margin-bottom: 6px;
     }
 
-    .sec-head h2 {
-      font-size: clamp(1.55rem, 3vw, 2.2rem);
-      font-weight: 800;
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
     }
 
-    .sec-head p {
-      color: var(--brown-500);
-      font-size: 0.92rem;
-      max-width: 420px;
-    }
+    .sec-head h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; }
+    .sec-head p { color: var(--brown-500); font-size: 0.92rem; max-width: 450px; }
 
-    /* ================= PORTFÓLIO (COMPACTO + CARROSSEL NO MOBILE) ================= */
-    .portfolio-grid {
+    /* ================= SOBRE A LUMOCODE + PROJETO REAL ================= */
+    .about-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 18px;
+      align-items: stretch;
     }
 
-    .p-card {
+    .about-card {
       background: #fff;
       border: 1px solid var(--brown-border);
       border-radius: var(--radius-lg);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+      padding: 28px;
       box-shadow: var(--shadow-sm);
-    }
-
-    .p-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .p-card.featured-sinjorino {
-      border: 1.5px solid rgba(31, 87, 66, 0.32);
-    }
-
-    .p-thumb {
-      height: 150px;
-      border-radius: 18px;
-      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+
+    .about-card h2 {
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+      margin-bottom: 12px;
+    }
+
+    .about-text {
+      color: var(--brown-500);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .pillar {
+      background: var(--bg-canvas);
+      border: 1px solid var(--brown-border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--brown-900);
+      margin-bottom: 4px;
+    }
+
+    .pillar span {
+      font-size: 0.78rem;
+      color: var(--brown-500);
+      line-height: 1.35;
+      display: block;
+    }
+
+    /* Card Projeto Real Sinjorino (sem sites falsos) */
+    .real-project-card {
+      background: linear-gradient(155deg, var(--brown-900), var(--green-900));
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .real-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #8AE0B6;
+      width: fit-content;
       margin-bottom: 14px;
     }
 
-    .thumb-sinjorino {
-      background: linear-gradient(135deg, #163C2E, #231A16);
-      color: #fff;
+    .real-project-card h3 { font-size: 1.55rem; margin-bottom: 8px; }
+    .real-project-card p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.78); margin-bottom: 20px; }
+
+    .real-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .thumb-cafe {
-      background: linear-gradient(135deg, #EFE9E1, #DFD3C5);
+    .btn-white {
+      background: #fff;
       color: var(--brown-900);
     }
+    .btn-white:hover { background: var(--green-100); transform: translateY(-2px); }
 
-    .thumb-adv {
-      background: linear-gradient(135deg, #2D221D, #4C3A31);
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.24); }
 
-    .p-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--green-100);
-      color: var(--green-900);
-      display: inline-block;
-      margin-bottom: 8px;
-    }
-
-    .p-card h3 { font-size: 1.12rem; margin-bottom: 4px; }
-    .p-card p { font-size: 0.85rem; color: var(--brown-500); margin-bottom: 14px; }
-
-    .p-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    /* ================= 4 PLANOS (ENXUTOS) ================= */
+    /* ================= 4 PLANOS ================= */
     .pricing-wrap {
       background: var(--bg-warm);
       border-radius: 36px;
-      padding: 48px 0;
+      padding: 44px 0;
       margin: 0 12px;
     }
 
@@ -416,7 +444,6 @@
     }
 
     .plan:hover { transform: translateY(-4px); }
-
     .plan.popular { border: 2px solid var(--green-700); }
 
     .plan.ultra {
@@ -437,10 +464,7 @@
       color: #fff;
     }
 
-    .plan.ultra .badge-top {
-      background: #8AE0B6;
-      color: var(--brown-900);
-    }
+    .plan.ultra .badge-top { background: #8AE0B6; color: var(--brown-900); }
 
     .plan h3 { font-size: 1.12rem; margin-bottom: 4px; }
     .plan .sub { font-size: 0.8rem; color: var(--brown-500); margin-bottom: 12px; }
@@ -471,33 +495,19 @@
     .plan li { display: flex; gap: 7px; align-items: flex-start; }
     .chk { color: var(--green-700); font-weight: 800; }
     .plan.ultra .chk { color: #8AE0B6; }
-
     .plan.ultra .btn-ultra { background: #fff; color: var(--brown-900); }
 
-    /* ================= TESTE DA IA REAL + SINJORINO ================= */
+    /* ================= TESTE DA IA REAL ================= */
     .ia-box {
       background: #fff;
       border: 1px solid var(--brown-border);
       border-radius: var(--radius-lg);
       padding: 28px;
       display: grid;
-      grid-template-columns: 0.95fr 1.15fr;
-      gap: 28px;
+      grid-template-columns: 0.92fr 1.18fr;
+      gap: 26px;
       align-items: center;
       box-shadow: var(--shadow-md);
-    }
-
-    .sinjorino-card {
-      background: var(--bg-canvas);
-      border: 1px solid var(--brown-border);
-      border-radius: 20px;
-      padding: 16px;
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
     }
 
     .mode-switch {
@@ -542,7 +552,7 @@
     }
 
     .chat-log {
-      height: 235px;
+      height: 230px;
       overflow-y: auto;
       padding: 14px;
       display: flex;
@@ -572,10 +582,7 @@
       border-bottom-right-radius: 5px;
     }
 
-    .bubble a {
-      color: var(--green-700);
-      font-weight: 700;
-    }
+    .bubble a { color: var(--green-700); font-weight: 700; }
 
     .quick-row {
       display: flex;
@@ -614,12 +621,12 @@
       border: none;
       outline: none;
       font-family: inherit;
-      font-size: 16px; /* Evita zoom automático no iOS */
+      font-size: 16px;
       color: var(--brown-900);
       min-width: 0;
     }
 
-    /* ================= AGENDAMENTO COMPACTO ================= */
+    /* ================= AGENDAMENTO ================= */
     .booking-box {
       background: #fff;
       border: 1px solid var(--brown-border);
@@ -712,7 +719,7 @@
       border: 1px solid var(--brown-border);
       background: var(--bg-canvas);
       font-family: inherit;
-      font-size: 16px; /* Evita zoom no celular */
+      font-size: 16px;
       color: var(--brown-900);
       outline: none;
     }
@@ -768,54 +775,83 @@
 
     /* ================= RESPONSIVO CELULARES ================= */
     @media (max-width: 960px) {
+      .about-grid, .ia-box, .booking-box { grid-template-columns: 1fr; }
       .pricing-grid { grid-template-columns: repeat(2, 1fr); }
-      .ia-box, .booking-box { grid-template-columns: 1fr; padding: 20px; }
     }
 
     @media (max-width: 720px) {
       .nav-links { display: none; }
       .menu-btn { display: grid; }
       .container { padding: 0 16px; }
-      section { padding: 38px 0; }
-      .hero { padding: 96px 0 32px; }
-
-      /* Portfólio vira carrossel horizontal fluido estilo App Store no celular */
-      .portfolio-grid {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 14px;
-        padding-bottom: 8px;
-        scrollbar-width: none;
-      }
-      .portfolio-grid::-webkit-scrollbar { display: none; }
-      .p-card {
-        min-width: 82vw;
-        scroll-snap-align: center;
-      }
-
-      .pricing-wrap { margin: 0; border-radius: 26px; padding: 34px 0; }
+      section { padding: 34px 0; }
+      .hero { padding: 94px 0 30px; }
+      .about-card, .real-project-card, .ia-box, .booking-box { padding: 20px; }
+      .pillars { grid-template-columns: 1fr; }
+      .pricing-wrap { margin: 0; border-radius: 26px; padding: 32px 0; }
       .pricing-grid { grid-template-columns: 1fr; gap: 12px; }
-
       .inputs-2 { grid-template-columns: 1fr; }
       .time-grid { grid-template-columns: repeat(3, 1fr); }
-      .sinjorino-card { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
 
+  <!-- DEFINIÇÃO ÚNICA DA SUA LOGO VETORIAL ADAPTADA -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="lumoChrome" x1="10%" y1="5%" x2="90%" y2="95%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="45%" stop-color="#DCE4E0"/>
+        <stop offset="75%" stop-color="#9BA8A1"/>
+        <stop offset="100%" stop-color="#F7FAF8"/>
+      </linearGradient>
+
+      <!-- Logo fiel ao emblema enviado -->
+      <symbol id="lumoLogoSvg" viewBox="0 0 100 100">
+        <!-- Anel externo -->
+        <circle cx="50" cy="50" r="42" fill="none" stroke="url(#lumoChrome)" stroke-width="4.5"/>
+        <!-- Conexão horizontal esquerda (9h) e direita (3h) -->
+        <rect x="7" y="48.5" width="13" height="3" fill="url(#lumoChrome)"/>
+        <rect x="80" y="48.5" width="13" height="3" fill="url(#lumoChrome)"/>
+        <!-- Forma C orgânica + nós conectados -->
+        <path fill="url(#lumoChrome)" d="
+          M 61 18
+          C 67 18, 72 22.5, 72 28.5
+          C 72 32.5, 73.5 36.5, 77 39.5
+          C 80.5 42.5, 82 46, 82 50
+          C 82 56.5, 76.5 61.5, 70 61.5
+          C 63.5 61.5, 59 56.5, 54 54.5
+          C 51 53.3, 49.5 55.5, 46 55.5
+          C 42.2 55.5, 39.5 53, 39.5 50
+          C 39.5 47, 42.2 44.5, 46 44.5
+          C 49.5 44.5, 51.5 46.5, 54.5 45.2
+          C 58.2 43.6, 58.5 39, 55.5 35.5
+          C 54.5 34.3, 52.5 33.5, 50 33.5
+          C 37.5 33.5, 29.5 41.5, 29.5 50
+          C 29.5 59.5, 37.5 66.5, 49 66.5
+          C 52.5 66.5, 55.2 64.5, 58 63.2
+          C 64.5 60.2, 72 64.5, 72 71.5
+          C 72 77.5, 67 82, 60.5 82
+          C 55.2 82, 51.5 78.5, 48.5 77.5
+          C 30.5 76.8, 18.5 65, 18.5 50
+          C 18.5 33.5, 32 21.5, 50.5 21.5
+          C 53.8 21.5, 56 18, 61 18 Z
+        "/>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- NAVBAR -->
   <nav class="navbar">
     <a href="#" class="logo">
-      <div class="logo-mark">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+      <div class="logo-badge">
+        <svg width="24" height="24"><use href="#lumoLogoSvg"/></svg>
       </div>
       LumoCode
     </a>
 
     <ul class="nav-links">
-      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#sobre">Sobre nós</a></li>
       <li><a href="#planos">Planos</a></li>
       <li><a href="#testar-ia">Testar IA</a></li>
       <li><a href="#agendar">Agendar</a></li>
@@ -829,104 +865,98 @@
 
   <!-- MENU MOBILE -->
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#portfolio" onclick="toggleMobileMenu()">Portfólio (incl. Sinjorino)</a>
+    <a href="#sobre" onclick="toggleMobileMenu()">Sobre a LumoCode &amp; Sinjorino</a>
     <a href="#planos" onclick="toggleMobileMenu()">4 Planos (R$ 250 a R$ 1.000)</a>
     <a href="#testar-ia" onclick="toggleMobileMenu()">Testar IA ao vivo</a>
     <a href="#agendar" onclick="toggleMobileMenu()">Agendar Reunião</a>
   </div>
 
-  <!-- HERO COMPACTO -->
+  <!-- HERO -->
   <header class="hero">
     <div class="hero-glow"></div>
     <div class="container">
-      <div class="pill-badge">
-        <span class="status-dot"></span>
-        Sites sob medida • A partir de R$ 250
+      <div class="hero-emblem">
+        <svg width="50" height="50"><use href="#lumoLogoSvg"/></svg>
       </div>
-      <h1>Seu site profissional, <span>direto ao ponto.</span></h1>
-      <p>Design limpo estilo Apple, domínio próprio e opção de Inteligência Artificial integrada para atender seus clientes 24h.</p>
+
+      <div class="slogan-pill">
+        <span class="status-dot"></span>
+        LumoCode • Estúdio Web &amp; Inteligência Artificial
+      </div>
+
+      <h1><span>O preço mais acessível do mercado,</span> com qualidade excepcional.</h1>
+      <p>Criamos sites modernos, leves e pensados para gerar clientes — com transparência do começo ao fim, a partir de <strong>R$ 250</strong>.</p>
 
       <div class="hero-actions">
         <a href="#planos" class="btn btn-primary">Ver os 4 Planos</a>
-        <a href="#testar-ia" class="btn btn-secondary">Testar IA ao vivo</a>
-      </div>
-
-      <div class="trust-strip">
-        <span>✓ Entrega em <strong>3 a 10 dias</strong></span>
-        <span>✓ <strong>100% responsivo</strong> no celular</span>
-        <span>✓ Caso real: <strong>Sinjorino IA</strong></span>
+        <a href="#sobre" class="btn btn-secondary">Conheça nossa empresa</a>
       </div>
     </div>
   </header>
 
-  <!-- PORTFÓLIO ENXUTO + SINJORINO -->
-  <section id="portfolio">
+  <!-- SOBRE A EMPRESA + CASO REAL SINJORINO (ZERO SITES FALSOS) -->
+  <section id="sobre">
     <div class="container">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Portfólio LumoCode</span>
-          <h2>Projetos reais no ar</h2>
+      <div class="about-grid">
+        <!-- Sobre a LumoCode -->
+        <div class="about-card">
+          <div>
+            <span class="eyebrow">Quem é a LumoCode</span>
+            <h2>Democratizamos sites de alto nível para negócios que querem crescer.</h2>
+            <p class="about-text">
+              A <strong>LumoCode</strong> nasceu com um propósito claro: acabar com a ideia de que um site bonito, rápido e profissional precisa custar caro ou demorar meses. Unimos design limpo inspirado no padrão Apple, tecnologia atualizada e atendimento direto com quem realmente coloca a mão no código.
+            </p>
+            <p class="about-text" style="margin-bottom: 18px;">
+              Nosso lema resume cada entrega: <strong>o preço mais acessível do mercado, com qualidade excepcional.</strong> Seja você um autônomo dando o primeiro passo ou uma empresa pronta para atender com Inteligência Artificial 24h por dia.
+            </p>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar">
+              <strong>Atendimento Direto</strong>
+              <span>Sem intermediários. Você fala direto com quem cria seu site.</span>
+            </div>
+            <div class="pillar">
+              <strong>Foco em Celular</strong>
+              <span>Layouts pensados primeiro para quem acessa pelo smartphone.</span>
+            </div>
+            <div class="pillar">
+              <strong>Entrega Ágil</strong>
+              <span>Seu projeto publicado no ar entre 3 e 10 dias úteis.</span>
+            </div>
+          </div>
         </div>
-        <p>Deslize no celular para ver nossos destaques — incluindo nossa própria plataforma Sinjorino.</p>
-      </div>
 
-      <div class="portfolio-grid">
-        <!-- DESTAQUE REAL: SINJORINO -->
-        <article class="p-card featured-sinjorino">
+        <!-- Projeto Real no Ar: Sinjorino -->
+        <div class="real-project-card">
           <div>
-            <div class="p-thumb thumb-sinjorino">
-              <div style="display:flex; justify-content:space-between; font-size:0.74rem; opacity:0.85;">
-                <span><strong>Sinjorino</strong></span>
-                <span>sinjorinoia.vercel.app</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <div class="real-badge" style="margin-bottom:0;">
+                <span class="status-dot"></span>
+                Projeto Real no Ar
               </div>
-              <div>
-                <div style="font-size:0.75rem; color:#8AE0B6; font-weight:700;">Projeto da Casa • IA Integrada</div>
-                <div style="font-size:1.1rem; font-weight:700;">Experiência web + Inteligência Artificial</div>
-              </div>
+              <svg width="34" height="34" style="opacity:0.9;"><use href="#lumoLogoSvg"/></svg>
             </div>
-            <span class="p-tag">Exemplo Oficial • Plano Ultra</span>
             <h3>Sinjorino IA</h3>
-            <p>Nossa empresa em funcionamento real com interface limpa, ágil e foco em IA.</p>
+            <p>
+              Em vez de mostrar projetos fictícios, convidamos você a acessar nossa própria plataforma em funcionamento real. A <strong>Sinjorino</strong> demonstra na prática a velocidade, o acabamento visual e a integração com Inteligência Artificial que aplicamos em nossos projetos.
+            </p>
           </div>
-          <div class="p-actions">
-            <a href="https://sinjorinoia.vercel.app" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="flex:1;">Abrir Site ↗</a>
-            <button class="btn btn-secondary btn-sm" onclick="testSinjorinoInChat()">Testar no Chat</button>
-          </div>
-        </article>
 
-        <!-- CASE 2 -->
-        <article class="p-card">
           <div>
-            <div class="p-thumb thumb-cafe">
-              <div style="display:flex; justify-content:space-between; font-size:0.74rem; opacity:0.75;">
-                <span><strong>Torra Café</strong></span>
-                <span>Plano Plus</span>
-              </div>
-              <div style="font-weight:700; font-size:1.05rem;">Cardápio mobile &amp; pedidos via WhatsApp</div>
+            <div style="font-size:0.78rem; color:#8AE0B6; font-weight:600; margin-bottom:12px;">
+              Endereço oficial: sinjorinoia.vercel.app
             </div>
-            <span class="p-tag">Gastronomia • R$ 500</span>
-            <h3>Torra Cafeteria</h3>
-            <p>Visual acolhedor em tons marrom e creme pensado para abertura instantânea no celular.</p>
-          </div>
-          <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="selectPlan('Plus', 500, true)">Quero este estilo</button>
-        </article>
-
-        <!-- CASE 3 -->
-        <article class="p-card">
-          <div>
-            <div class="p-thumb thumb-adv">
-              <div style="display:flex; justify-content:space-between; font-size:0.74rem; opacity:0.75;">
-                <span><strong>Norte Jurídico</strong></span>
-                <span>Base Dominium</span>
-              </div>
-              <div style="font-weight:700; font-size:1.05rem;">Domínio .com.br + captação direta</div>
+            <div class="real-actions">
+              <a href="https://sinjorinoia.vercel.app" target="_blank" rel="noopener" class="btn btn-white btn-sm" style="flex:1;">
+                Acessar Sinjorino ↗
+              </a>
+              <button class="btn btn-glass btn-sm" onclick="testSinjorinoInChat()">
+                Testar IA aqui
+              </button>
             </div>
-            <span class="p-tag">Serviços • R$ 350</span>
-            <h3>Norte Consultoria</h3>
-            <p>Presença institucional enxuta com endereço próprio oficial e botão de contato rápido.</p>
           </div>
-          <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="selectPlan('Base Dominium', 350, true)">Quero este estilo</button>
-        </article>
+        </div>
       </div>
     </div>
   </section>
@@ -936,10 +966,10 @@
     <div class="container">
       <div class="sec-head">
         <div>
-          <span class="eyebrow">4 Opções Claras</span>
-          <h2>Escolha seu plano</h2>
+          <span class="eyebrow">4 Opções de Criação</span>
+          <h2>Qualidade excepcional que cabe no bolso</h2>
         </div>
-        <p>Pagamento único de criação. Clique para selecionar e agendar.</p>
+        <p>Pagamento único de criação. Clique no plano ideal para já reservar seu horário.</p>
       </div>
 
       <div class="pricing-grid">
@@ -947,7 +977,7 @@
         <div class="plan">
           <div>
             <h3>Base</h3>
-            <p class="sub">Para começar rápido</p>
+            <p class="sub">Presença digital essencial</p>
             <div class="price-row"><span>R$</span><strong>250</strong></div>
             <ul>
               <li><span class="chk">✓</span> Site responsivo moderno</li>
@@ -963,7 +993,7 @@
         <div class="plan">
           <div>
             <h3>Base Dominium</h3>
-            <p class="sub">Com seu endereço oficial</p>
+            <p class="sub">Com domínio próprio oficial</p>
             <div class="price-row"><span>R$</span><strong>350</strong></div>
             <ul>
               <li><span class="chk">✓</span> Tudo do plano Base</li>
@@ -1003,7 +1033,7 @@
               <li><span class="chk">✓</span> Design nível estúdio</li>
               <li><span class="chk">✓</span> <strong>Assistente de IA integrado</strong></li>
               <li><span class="chk">✓</span> <strong>Domínio próprio por 2 anos</strong></li>
-              <li><span class="chk">✓</span> SEO avançado, Analytics e tudo completo</li>
+              <li><span class="chk">✓</span> SEO avançado, Analytics e suporte</li>
             </ul>
           </div>
           <button class="btn btn-ultra" style="width:100%;" onclick="selectPlan('Ultra', 1000, true)">Selecionar</button>
@@ -1012,47 +1042,39 @@
     </div>
   </section>
 
-  <!-- TESTAR IA FUNCIONAL + EXEMPLO SINJORINO -->
+  <!-- TESTAR IA FUNCIONAL -->
   <section id="testar-ia">
     <div class="container">
       <div class="ia-box">
         <div>
-          <span class="eyebrow">Teste na Prática • Plano Ultra</span>
-          <h2 style="font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: 10px;">Converse com a IA agora</h2>
+          <span class="eyebrow">Demonstração Ao Vivo • Plano Ultra</span>
+          <h2 style="font-size: clamp(1.45rem, 2.8vw, 2rem); margin-bottom: 10px;">Teste a IA na prática</h2>
           <p style="color: var(--brown-500); font-size: 0.92rem;">
-            No plano <strong>Ultra</strong>, o site responde dúvidas e conduz clientes automaticamente. Alterne abaixo entre o exemplo da nossa empresa <strong>Sinjorino</strong> ou simule para o seu negócio:
+            Veja como funciona o assistente inteligente do plano <strong>Ultra (R$ 1.000)</strong>. Você pode tirar dúvidas sobre nossa empresa e a <strong>Sinjorino</strong> ou simular como a IA atenderia os clientes do <em>seu</em> negócio.
           </p>
 
           <div class="mode-switch">
-            <button class="active" id="btnModeSinjorino" onclick="setAIMode('sinjorino')">Exemplo: Sinjorino</button>
+            <button class="active" id="btnModeSinjorino" onclick="setAIMode('sinjorino')">Sobre Nós &amp; Sinjorino</button>
             <button id="btnModeBusiness" onclick="setAIMode('custom')">Simular meu negócio</button>
-          </div>
-
-          <div class="sinjorino-card">
-            <div>
-              <div style="font-size:0.75rem; font-weight:700; color:var(--green-700);">NOSSA EMPRESA NO AR</div>
-              <strong style="font-size:0.95rem;">Sinjorino IA</strong>
-              <div style="font-size:0.78rem; color:var(--brown-500);">sinjorinoia.vercel.app</div>
-            </div>
-            <a href="https://sinjorinoia.vercel.app" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Visitar Sinjorino ↗</a>
           </div>
         </div>
 
-        <!-- CHAT INTERATIVO FUNCIONAL -->
+        <!-- CHAT INTERATIVO -->
         <div class="chat-box">
           <div class="chat-top">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="status-dot"></span>
+            <div style="display:flex; align-items:center; gap:9px;">
+              <div class="logo-badge" style="width:28px; height:28px; border:1px solid rgba(255,255,255,0.2);">
+                <svg width="20" height="20"><use href="#lumoLogoSvg"/></svg>
+              </div>
               <div>
-                <div style="font-weight:700; font-size:0.88rem;" id="chatTitle">Assistente Sinjorino &amp; LumoCode</div>
-                <div style="font-size:0.72rem; opacity:0.75;" id="chatSub">Online agora • Resposta imediata</div>
+                <div style="font-weight:700; font-size:0.86rem;" id="chatTitle">Assistente LumoCode &amp; Sinjorino</div>
+                <div style="font-size:0.71rem; opacity:0.75;">Online agora • Resposta imediata</div>
               </div>
             </div>
             <button onclick="resetChat()" style="background:rgba(255,255,255,0.14); color:#fff; border:none; border-radius:99px; padding:4px 10px; font-size:0.72rem; cursor:pointer;">Reiniciar</button>
           </div>
 
           <div class="chat-log" id="chatLog"></div>
-
           <div class="quick-row" id="quickChips"></div>
 
           <form class="chat-form" onsubmit="handleChatSubmit(event)">
@@ -1069,9 +1091,9 @@
     <div class="container">
       <div class="booking-box">
         <div>
-          <span class="eyebrow">Agendamento Rápido</span>
-          <h2 style="font-size: 1.65rem; margin-bottom: 6px;">Reserve seu horário</h2>
-          <p style="font-size: 0.88rem; color: var(--brown-500);">Escolha o plano e confirme pelo WhatsApp em 1 clique.</p>
+          <span class="eyebrow">Agendamento LumoCode</span>
+          <h2 style="font-size: 1.6rem; margin-bottom: 6px;">Reserve seu horário</h2>
+          <p style="font-size: 0.88rem; color: var(--brown-500);">Escolha o plano, data e envie direto para o nosso WhatsApp.</p>
 
           <div class="plan-pills">
             <button type="button" class="p-opt" data-plan="Base" onclick="selectPlan('Base', 250, false, false)">
@@ -1091,7 +1113,7 @@
           <div style="background: var(--bg-warm); padding: 14px 16px; border-radius: 16px; display:flex; justify-content:space-between; align-items:center;">
             <div>
               <div style="font-size:0.76rem; color:var(--brown-500);">Plano selecionado</div>
-              <strong id="sumPlan" style="font-size:0.98rem;">Plus (Domínio 1 ano)</strong>
+              <strong id="sumPlan" style="font-size:0.95rem;">Plus (Domínio 1 ano)</strong>
             </div>
             <strong id="sumPrice" style="font-size:1.35rem; color:var(--green-700); font-family:'Plus Jakarta Sans',sans-serif;">R$ 500</strong>
           </div>
@@ -1123,8 +1145,15 @@
   </section>
 
   <footer>
-    <div class="container">
-      <strong>LumoCode</strong> • Portfólio &amp; Criação de Sites • Exemplo real: <a href="https://sinjorinoia.vercel.app" target="_blank" style="color:var(--green-700); font-weight:600; text-decoration:none;">Sinjorino IA</a>
+    <div class="container" style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+      <div style="display:flex; align-items:center; gap:8px; color:var(--brown-900); font-weight:700;">
+        <div class="logo-badge" style="width:26px; height:26px;">
+          <svg width="18" height="18"><use href="#lumoLogoSvg"/></svg>
+        </div>
+        LumoCode
+      </div>
+      <div>O preço mais acessível do mercado, com qualidade excepcional.</div>
+      <div>Projeto no ar: <a href="https://sinjorinoia.vercel.app" target="_blank" style="color:var(--green-700); font-weight:600; text-decoration:none;">Sinjorino IA</a></div>
     </div>
   </footer>
 
@@ -1140,7 +1169,6 @@
   </div>
 
   <script>
-    // ===== MENU MOBILE =====
     function toggleMobileMenu() {
       document.getElementById('mobileDrawer').classList.toggle('open');
     }
@@ -1163,7 +1191,7 @@
       if (scroll) document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ===== CALENDÁRIO COMPACTO =====
+    // ===== CALENDÁRIO =====
     (function buildDates() {
       const strip = document.getElementById('dateStrip');
       const dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -1197,7 +1225,7 @@
       state.time = t;
     }
 
-    // ===== IA FUNCIONAL (MODO SINJORINO & SIMULADOR DE NEGÓCIO) =====
+    // ===== IA FUNCIONAL =====
     let aiMode = 'sinjorino';
     let customCompany = '';
 
@@ -1222,21 +1250,21 @@
       log.innerHTML = '';
 
       if (aiMode === 'sinjorino') {
-        title.textContent = 'Exemplo Real: Sinjorino & LumoCode';
-        addMsg('bot', 'Olá! 👋 Eu sou o exemplo vivo da IA do <strong>Plano Ultra</strong>. Você pode conhecer nosso projeto real <strong>Sinjorino</strong> em <a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a> ou me perguntar sobre planos, prazos e recursos!');
+        title.textContent = 'Assistente LumoCode & Sinjorino';
+        addMsg('bot', 'Olá! 👋 Sou a IA da <strong>LumoCode</strong>. Nosso lema é entregar <em>o preço mais acessível do mercado, com qualidade excepcional</em>. Você pode conhecer nosso projeto real <strong>Sinjorino</strong> em <a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a> ou tirar suas dúvidas abaixo!');
         chips.innerHTML = `
           <button type="button" class="q-chip" onclick="sendPredefined('Me fale sobre a Sinjorino')">Sobre a Sinjorino</button>
+          <button type="button" class="q-chip" onclick="sendPredefined('Como funciona a LumoCode?')">Sobre a LumoCode</button>
           <button type="button" class="q-chip" onclick="sendPredefined('Diferença do Plus pro Ultra?')">Plus vs Ultra</button>
-          <button type="button" class="q-chip" onclick="sendPredefined('Quanto custa ter domínio próprio?')">Domínio próprio</button>
           <button type="button" class="q-chip" onclick="sendPredefined('Quero agendar meu site')">Agendar</button>
         `;
       } else {
         title.textContent = 'Simulador para sua Empresa';
-        addMsg('bot', 'Modo simulação ativado! 🚀 Digite abaixo o <strong>nome e ramo da sua empresa</strong> (ex: "Barbearia Corte Fino" ou "Clínica Vida") para eu atender como se já fosse a IA do seu site.');
+        addMsg('bot', 'Modo simulação ativado! 🚀 Digite o <strong>nome e ramo da sua empresa</strong> para testar como a IA do Plano Ultra atenderia seus clientes.');
         chips.innerHTML = `
           <button type="button" class="q-chip" onclick="sendPredefined('Clínica Odontológica Sorriso')">Clínica Odonto</button>
           <button type="button" class="q-chip" onclick="sendPredefined('Loja de Roupas Urban')">Loja de Roupas</button>
-          <button type="button" class="q-chip" onclick="sendPredefined('Escritório de Advocacia')">Advocacia</button>
+          <button type="button" class="q-chip" onclick="sendPredefined('Barbearia Corte Fino')">Barbearia</button>
         `;
       }
     }
@@ -1266,11 +1294,10 @@
       input.value = '';
 
       const typing = addMsg('bot', '<span style="opacity:0.6">Digitando...</span>');
-
       setTimeout(() => {
         typing.remove();
         addMsg('bot', generateReply(text));
-      }, 450);
+      }, 420);
     }
 
     function generateReply(raw) {
@@ -1280,38 +1307,34 @@
         if (!customCompany) {
           customCompany = raw;
           document.getElementById('chatTitle').textContent = `IA da ${customCompany}`;
-          return `Perfeito! Agora sou a assistente virtual da <strong>${raw}</strong>. 😊<br><br>No seu site (Plano Ultra), eu recebo seus visitantes assim: <em>"Olá! Bem-vindo à ${raw}. Posso tirar uma dúvida ou reservar seu horário?"</em>. Quer testar me perguntando preços ou horários?`;
+          return `Pronto! Agora sou a assistente virtual da <strong>${raw}</strong>. 😊<br><br>No seu site (Plano Ultra), recebo seus visitantes 24h por dia: <em>"Olá! Bem-vindo à ${raw}. Posso informar valores ou agendar seu atendimento?"</em>. Pergunte algo como "qual o preço?" ou "como agendar?" para testar.`;
         }
         if (q.includes('preço') || q.includes('valor') || q.includes('quanto')) {
-          return `Como assistente da <strong>${customCompany}</strong>, eu apresentaria sua tabela de serviços na hora e já enviaria o cliente pronto para fechar no seu WhatsApp!`;
+          return `Como assistente da <strong>${customCompany}</strong>, eu mostraria seus valores na hora e encaminharia o cliente interessado direto para fechar no seu WhatsApp!`;
         }
         if (q.includes('horário') || q.includes('agendar') || q.includes('atendimento')) {
-          return `Na <strong>${customCompany}</strong>, eu verifico disponibilidade, tiro dúvidas frequentes 24h por dia e encaminho o agendamento organizado direto pra você.`;
+          return `Na <strong>${customCompany}</strong>, eu tiro dúvidas frequentes e organizo o agendamento para você não perder nenhum cliente fora do horário comercial.`;
         }
-        return `Entendido! Na <strong>${customCompany}</strong>, essa pergunta seria respondida em menos de 1 segundo com base nas informações do seu negócio. E tudo isso já vem no <strong>Plano Ultra (R$ 1.000)</strong>!`;
+        return `Entendido! Na <strong>${customCompany}</strong>, essa dúvida seria respondida em menos de 1 segundo com base nos dados do seu negócio — tudo incluso no <strong>Plano Ultra (R$ 1.000)</strong>!`;
       }
 
-      // Modo Sinjorino & LumoCode
       if (q.includes('sinjorino') || q.includes('exemplo') || q.includes('site real')) {
-        return `A <strong>Sinjorino</strong> é o nosso caso real em produção! Você pode testar a plataforma diretamente em <a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a> — ela mostra na prática a velocidade, o acabamento visual e o poder da IA integrada que entregamos no Plano Ultra.`;
+        return `A <strong>Sinjorino</strong> é nossa plataforma real no ar em <a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a>! Ela mostra na prática nossa velocidade, acabamento visual e integração com IA.`;
       }
-      if (q.includes('ultra') || q.includes('plus') || q.includes('diferença') || q.includes('comparar')) {
-        return `<strong>Plus (R$ 500):</strong> design profissional sob medida + domínio próprio por 1 ano.<br><strong>Ultra (R$ 1.000):</strong> tudo do Plus + <strong>Assistente de IA 24h</strong> igual a este, <strong>domínio próprio por 2 anos</strong>, SEO avançado e suporte prioritário.`;
+      if (q.includes('lumocode') || q.includes('empresa') || q.includes('quem')) {
+        return `A <strong>LumoCode</strong> é uma microempresa focada em entregar <em>o preço mais acessível do mercado, com qualidade excepcional</em> — criando sites desde R$ 250 até sistemas completos com IA de R$ 1.000.`;
       }
-      if (q.includes('domínio') || q.includes('dominio') || q.includes('350') || q.includes('250')) {
-        return `• <strong>Base (R$ 250):</strong> subdomínio grátis.<br>• <strong>Base Dominium (R$ 350):</strong> domínio próprio por 1 ano.<br>• <strong>Plus (R$ 500):</strong> design pro + domínio 1 ano.<br>• <strong>Ultra (R$ 1.000):</strong> tudo completo + domínio por <strong>2 anos</strong>.`;
+      if (q.includes('ultra') || q.includes('plus') || q.includes('diferença')) {
+        return `<strong>Plus (R$ 500):</strong> design profissional sob medida + domínio próprio por 1 ano.<br><strong>Ultra (R$ 1.000):</strong> tudo do Plus + <strong>Assistente de IA 24h</strong>, <strong>domínio próprio por 2 anos</strong> e pacote completo.`;
       }
-      if (q.includes('prazo') || q.includes('tempo') || q.includes('dias')) {
-        return `Os planos Base e Base Dominium ficam prontos em <strong>3 a 5 dias</strong>. Já os planos Plus e Ultra levam de <strong>7 a 10 dias úteis</strong>.`;
+      if (q.includes('domínio') || q.includes('dominio') || q.includes('preço') || q.includes('valor')) {
+        return `• <strong>Base (R$ 250):</strong> subdomínio grátis.<br>• <strong>Base Dominium (R$ 350):</strong> domínio próprio 1 ano.<br>• <strong>Plus (R$ 500):</strong> design pro + domínio 1 ano.<br>• <strong>Ultra (R$ 1.000):</strong> tudo completo + IA + domínio <strong>2 anos</strong>.`;
       }
-      if (q.includes('agendar') || q.includes('quero') || q.includes('contratar') || q.includes('começar')) {
-        setTimeout(() => document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' }), 600);
-        return `Ótima escolha! Estou te levando para a área de agendamento logo abaixo para você escolher data, horário e confirmar pelo WhatsApp.`;
+      if (q.includes('agendar') || q.includes('quero') || q.includes('contratar')) {
+        setTimeout(() => document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' }), 500);
+        return `Perfeito! Estou te levando para o agendamento logo abaixo para você escolher data, horário e confirmar pelo WhatsApp.`;
       }
-      if (q.includes('oi') || q.includes('olá') || q.includes('ola') || q.includes('bom dia') || q.includes('boa')) {
-        return `Olá! Tudo bem? Quer ver nosso exemplo real em <a href="https://sinjorinoia.vercel.app" target="_blank">Sinjorino IA</a> ou saber qual dos 4 planos (Base, Dominium, Plus ou Ultra) combina mais com o seu projeto?`;
-      }
-      return `Boa pergunta! No <strong>Plano Ultra (R$ 1.000)</strong>, treinamos a IA exatamente com as respostas da sua empresa — como fizemos na <a href="https://sinjorinoia.vercel.app" target="_blank">Sinjorino</a>. Quer testar o modo <em>"Simular meu negócio"</em> ali do lado ou agendar uma conversa?`;
+      return `Boa pergunta! Na <strong>LumoCode</strong> trabalhamos direto com você para entregar rápido e com qualidade excepcional. Confira nosso projeto real em <a href="https://sinjorinoia.vercel.app" target="_blank">Sinjorino IA</a> ou clique em <em>"Simular meu negócio"</em> ali do lado!`;
     }
 
     resetChat();
@@ -1343,6 +1366,3 @@
   </script>
 </body>
 </html>
-
-Lembrando apenas de trocar 5511999999999 na última parte do <script> pelo seu
-número real de WhatsApp antes de colocar no ar!
