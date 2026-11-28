@@ -99,12 +99,7 @@
       flex-shrink: 0;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-
+    .nav-links { display: flex; gap: 24px; list-style: none; }
     .nav-links a {
       text-decoration: none;
       color: var(--brown-700);
@@ -112,7 +107,6 @@
       font-weight: 500;
       transition: color 0.2s;
     }
-
     .nav-links a:hover { color: var(--green-700); }
 
     .nav-right { display: flex; align-items: center; gap: 8px; }
@@ -146,9 +140,7 @@
       flex-direction: column;
       gap: 8px;
     }
-
     .mobile-drawer.open { display: flex; }
-
     .mobile-drawer a {
       text-decoration: none;
       color: var(--brown-900);
@@ -193,11 +185,7 @@
     .btn-sm { padding: 8px 16px; font-size: 0.83rem; }
 
     /* ================= HERO ================= */
-    .hero {
-      padding: 108px 0 42px;
-      text-align: center;
-      position: relative;
-    }
+    .hero { padding: 108px 0 42px; text-align: center; position: relative; }
 
     .hero-glow {
       position: absolute;
@@ -295,7 +283,7 @@
     .sec-head h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; }
     .sec-head p { color: var(--brown-500); font-size: 0.92rem; max-width: 450px; }
 
-    /* ================= SOBRE LUMOCODE + PARCERIA SINJORINO ================= */
+    /* ================= SOBRE LUMOCODE + SINJORINO ================= */
     .about-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -325,7 +313,6 @@
       border-radius: 18px;
       padding: 13px;
     }
-
     .pillar strong { display: block; font-size: 0.84rem; color: var(--brown-900); margin-bottom: 4px; }
     .pillar span { font-size: 0.77rem; color: var(--brown-500); line-height: 1.35; display: block; }
 
@@ -389,7 +376,6 @@
       position: relative;
       transition: transform 0.3s var(--ease);
     }
-
     .plan:hover { transform: translateY(-4px); }
     .plan.popular { border: 2px solid var(--green-700); }
 
@@ -410,8 +396,8 @@
       background: var(--green-700);
       color: #fff;
     }
-
     .plan.ultra .badge-top { background: #8AE0B6; color: var(--brown-900); }
+
     .plan h3 { font-size: 1.12rem; margin-bottom: 4px; }
     .plan .sub { font-size: 0.8rem; color: var(--brown-500); margin-bottom: 12px; }
     .plan.ultra .sub { color: rgba(255,255,255,0.72); }
@@ -424,7 +410,6 @@
       margin-bottom: 12px;
       border-bottom: 1px solid var(--brown-border);
     }
-
     .plan.ultra .price-row { border-bottom-color: rgba(255,255,255,0.14); }
     .price-row strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.9rem; }
     .price-row span { font-size: 0.82rem; opacity: 0.75; }
@@ -435,7 +420,7 @@
     .plan.ultra .chk { color: #8AE0B6; }
     .plan.ultra .btn-ultra { background: #fff; color: var(--brown-900); }
 
-    /* ================= CHAT COMPARTILHADO (SINJORINO & PETGA) ================= */
+    /* ================= CHAT LUMOCODE × SINJORINO ================= */
     .ia-box {
       background: #fff;
       border: 1px solid var(--brown-border);
@@ -468,7 +453,6 @@
       cursor: pointer;
       color: var(--brown-700);
     }
-
     .mode-switch button.active {
       background: #fff;
       color: var(--brown-900);
@@ -496,7 +480,7 @@
     }
 
     .chat-log {
-      height: 250px;
+      height: 265px;
       overflow-y: auto;
       padding: 14px;
       display: flex;
@@ -505,7 +489,7 @@
     }
 
     .bubble {
-      max-width: 86%;
+      max-width: 87%;
       padding: 10px 14px;
       border-radius: 16px;
       font-size: 0.86rem;
@@ -546,7 +530,6 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
     .q-chip:hover { background: var(--green-100); border-color: var(--green-700); color: var(--green-900); }
 
     .chat-form {
@@ -606,7 +589,6 @@
       border-bottom: 1px solid rgba(35, 26, 22, 0.08);
       font-size: 0.84rem;
     }
-
     .brief-item:last-child { border-bottom: none; }
     .brief-item span { color: var(--brown-500); }
     .brief-item strong { color: var(--brown-900); text-align: right; }
@@ -792,7 +774,7 @@
     <ul class="nav-links">
       <li><a href="#sobre">LumoCode × Sinjorino</a></li>
       <li><a href="#planos">Planos</a></li>
-      <li><a href="#testar-ia">Sinjorino IA</a></li>
+      <li><a href="#testar-ia">Tirar Dúvidas (IA)</a></li>
       <li><a href="#agendar">Agendar com Petga</a></li>
     </ul>
 
@@ -806,7 +788,7 @@
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="#sobre" onclick="toggleMobileMenu()">LumoCode × Sinjorino</a>
     <a href="#planos" onclick="toggleMobileMenu()">4 Planos (R$ 250 a R$ 1.000)</a>
-    <a href="#testar-ia" onclick="toggleMobileMenu()">Testar IA da Sinjorino</a>
+    <a href="#testar-ia" onclick="toggleMobileMenu()">Chat LumoCode × Sinjorino</a>
     <a href="#agendar" onclick="toggleMobileMenu()">Agendar com a Petga</a>
   </div>
 
@@ -828,7 +810,7 @@
 
       <div class="hero-actions">
         <a href="#agendar" class="btn btn-primary">Agendar com a Petga</a>
-        <a href="#testar-ia" class="btn btn-secondary">Testar IA da Sinjorino</a>
+        <a href="#testar-ia" class="btn btn-secondary">Perguntar para LumoCode × Sinjorino</a>
       </div>
     </div>
   </header>
@@ -865,7 +847,6 @@
           </div>
         </div>
 
-        <!-- SINJORINO EM PARCERIA -->
         <div class="sinjorino-partner-card">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -890,7 +871,7 @@
                 Abrir Sinjorino ↗
               </a>
               <a href="#testar-ia" class="btn btn-glass btn-sm">
-                Testar chat abaixo
+                Perguntar no chat
               </a>
             </div>
           </div>
@@ -976,19 +957,19 @@
     </div>
   </section>
 
-  <!-- TESTAR NOSSA IA: CHAT DA SINJORINO -->
+  <!-- TESTAR NOSSA IA: LUMOCODE × SINJORINO -->
   <section id="testar-ia">
     <div class="container">
       <div class="ia-box">
         <div>
-          <span class="eyebrow">Powered by Sinjorino</span>
-          <h2 style="font-size: clamp(1.45rem, 2.8vw, 2rem); margin-bottom: 10px;">Teste a IA da Sinjorino</h2>
+          <span class="eyebrow">Atendimento Inteligente</span>
+          <h2 style="font-size: clamp(1.45rem, 2.8vw, 2rem); margin-bottom: 10px;">Chat LumoCode × Sinjorino</h2>
           <p style="color: var(--brown-500); font-size: 0.92rem;">
-            Este é o chat demonstrativo da <strong>Sinjorino</strong> trabalhando junto com a <strong>LumoCode</strong>. Pergunte sobre nossos serviços ou ative o simulador para ver como a Sinjorino atenderia os clientes do <em>seu</em> site no Plano Ultra.
+            Pergunte qualquer dúvida sobre prazos, mensalidade, pagamentos, domínio próprio, funcionamento no celular, planos ou sobre a parceria <strong>LumoCode × Sinjorino</strong> — ou simule o chat no seu próprio negócio.
           </p>
 
           <div class="mode-switch">
-            <button class="active" id="btnSinjOfficial" onclick="setSinjorinoMode('official')">Sinjorino × LumoCode</button>
+            <button class="active" id="btnSinjOfficial" onclick="setSinjorinoMode('official')">Tirar dúvidas (LumoCode × Sinjorino)</button>
             <button id="btnSinjSim" onclick="setSinjorinoMode('custom')">Simular no meu site</button>
           </div>
 
@@ -999,14 +980,14 @@
           </div>
         </div>
 
-        <!-- CHAT DA SINJORINO -->
+        <!-- CHAT DA LUMOCODE X SINJORINO -->
         <div class="chat-box">
           <div class="chat-top">
             <div style="display:flex; align-items:center; gap:9px;">
               <span class="status-dot"></span>
               <div>
-                <div style="font-weight:700; font-size:0.88rem;" id="sinjTitle">Sinjorino IA</div>
-                <div style="font-size:0.71rem; opacity:0.78;">Parceria LumoCode • sinjorinoia.vercel.app</div>
+                <div style="font-weight:700; font-size:0.88rem;" id="sinjTitle">LumoCode × Sinjorino IA</div>
+                <div style="font-size:0.71rem; opacity:0.78;">Tira-dúvidas inteligente • sinjorinoia.vercel.app</div>
               </div>
             </div>
             <button onclick="resetSinjChat()" style="background:rgba(255,255,255,0.14); color:#fff; border:none; border-radius:99px; padding:4px 10px; font-size:0.72rem; cursor:pointer;">Reiniciar</button>
@@ -1016,7 +997,7 @@
           <div class="quick-row" id="sinjChips"></div>
 
           <form class="chat-form" onsubmit="handleSinjSubmit(event)">
-            <input type="text" id="sinjInput" placeholder="Converse com a Sinjorino IA..." autocomplete="off" />
+            <input type="text" id="sinjInput" placeholder="Faça uma pergunta livre (ex: tem mensalidade?)..." autocomplete="off" />
             <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
           </form>
         </div>
@@ -1024,7 +1005,7 @@
     </div>
   </section>
 
-  <!-- AGENDAMENTO COM PETGA (ASSISTENTE VIRTUAL) OU FORMULÁRIO -->
+  <!-- AGENDAMENTO COM PETGA OU FORMULÁRIO -->
   <section id="agendar">
     <div class="container">
       <div class="booking-container">
@@ -1040,7 +1021,7 @@
           </div>
         </div>
 
-        <!-- MODO 1: PETGA (ASSISTENTE VIRTUAL DE AGENDAMENTO) -->
+        <!-- MODO 1: PETGA -->
         <div id="petgaPanel" class="booking-grid">
           <div class="brief-summary">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
@@ -1063,7 +1044,6 @@
             </button>
           </div>
 
-          <!-- CHAT DA PETGA -->
           <div class="chat-box">
             <div class="chat-top petga-top">
               <div style="display:flex; align-items:center; gap:9px;">
@@ -1177,6 +1157,9 @@
     // IMPORTANTE: Substitua pelo WhatsApp real da LumoCode (DDI 55 + DDD + Número)
     const WHATSAPP_NUMBER = '5511999999999';
 
+    // OPCIONAL: Se um dia quiser conectar este chat direto a um endpoint de API da Sinjorino, cole a URL abaixo:
+    const SINJORINO_API_URL = '';
+
     function toggleMobileMenu() {
       document.getElementById('mobileDrawer').classList.toggle('open');
     }
@@ -1200,9 +1183,7 @@
       petgaData.plan = `${name} (R$ ${price})`;
       document.getElementById('bPlan').textContent = petgaData.plan;
 
-      if (scroll) {
-        document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
-      }
+      if (scroll) document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
     }
 
     // ===== GERADOR DE DATAS =====
@@ -1241,9 +1222,19 @@
       state.time = t;
     }
 
-    // ===== 1. CHAT DA SINJORINO IA (TESTE DA IA) =====
+    // ===== MOTOR DE RESPOSTAS INTELIGENTE (LUMOCODE × SINJORINO) =====
     let sinjMode = 'official';
     let sinjCompany = '';
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^\w\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
 
     function setSinjorinoMode(mode) {
       sinjMode = mode;
@@ -1260,17 +1251,18 @@
       log.innerHTML = '';
 
       if (sinjMode === 'official') {
-        title.textContent = 'Sinjorino IA';
-        appendBubble(log, 'bot', 'Olá! Sou a <strong>Sinjorino IA</strong> (<a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a>). Trabalho em conjunto com a <strong>LumoCode</strong> levando inteligência artificial para o seu site. Como posso ajudar?');
+        title.textContent = 'LumoCode × Sinjorino IA';
+        appendBubble(log, 'bot', 'Olá! 👋 Sou a assistente inteligente da <strong>LumoCode × Sinjorino</strong> (<a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a>). Pode me perguntar qualquer coisa: preços, mensalidade, prazos, domínio, funcionamento no celular ou qual plano escolher!');
         chips.innerHTML = `
-          <button type="button" class="q-chip" onclick="sendSinjQuick('Como Sinjorino e LumoCode trabalham juntas?')">LumoCode × Sinjorino</button>
-          <button type="button" class="q-chip" onclick="sendSinjQuick('Como funciona no Plano Ultra?')">Plano Ultra</button>
-          <button type="button" class="q-chip" onclick="sendSinjQuick('Quais são os 4 preços?')">Preços</button>
-          <button type="button" class="q-chip" onclick="sendSinjQuick('Quero agendar com a Petga')">Falar com Petga</button>
+          <button type="button" class="q-chip" onclick="sendSinjQuick('Tem mensalidade ou taxa todo mês?')">Tem mensalidade?</button>
+          <button type="button" class="q-chip" onclick="sendSinjQuick('Quanto tempo demora para ficar pronto?')">Prazo de entrega</button>
+          <button type="button" class="q-chip" onclick="sendSinjQuick('Qual plano vocês recomendam?')">Qual plano escolher?</button>
+          <button type="button" class="q-chip" onclick="sendSinjQuick('Como funciona a parceria LumoCode e Sinjorino?')">LumoCode × Sinjorino</button>
+          <button type="button" class="q-chip" onclick="sendSinjQuick('O que preciso enviar para começar?')">O que preciso enviar?</button>
         `;
       } else {
-        title.textContent = 'Sinjorino IA — Simulador';
-        appendBubble(log, 'bot', 'Modo simulação da <strong>Sinjorino</strong> ativado! Digite o <strong>nome e ramo da sua empresa</strong> para testar como eu atenderia no seu site.');
+        title.textContent = 'Simulador LumoCode × Sinjorino';
+        appendBubble(log, 'bot', 'Modo simulação ativado! Digite o <strong>nome e ramo da sua empresa</strong> (ex: "Barbearia Estilo" ou "Clínica Vida") para testar como a Sinjorino atenderia seus clientes.');
         chips.innerHTML = `
           <button type="button" class="q-chip" onclick="sendSinjQuick('Clínica Odonto Sorriso')">Clínica Odonto</button>
           <button type="button" class="q-chip" onclick="sendSinjQuick('Loja Urbana Moda')">Loja de Moda</button>
@@ -1293,7 +1285,7 @@
       handleSinjSubmit({ preventDefault: () => {} });
     }
 
-    function handleSinjSubmit(e) {
+    async function handleSinjSubmit(e) {
       e.preventDefault();
       const input = document.getElementById('sinjInput');
       const text = input.value.trim();
@@ -1303,45 +1295,158 @@
       appendBubble(log, 'user', text.replace(/</g, '&lt;'));
       input.value = '';
 
-      const typing = appendBubble(log, 'bot', '<span style="opacity:0.6">Sinjorino digitando...</span>');
+      const typing = appendBubble(log, 'bot', '<span style="opacity:0.6">LumoCode × Sinjorino pensando...</span>');
+
+      if (SINJORINO_API_URL) {
+        try {
+          const resp = await fetch(SINJORINO_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text, mode: sinjMode, company: sinjCompany })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            typing.remove();
+            appendBubble(log, 'bot', data.reply || getSmartReply(text));
+            return;
+          }
+        } catch (_) { /* cai no motor inteligente local */ }
+      }
+
       setTimeout(() => {
         typing.remove();
-        appendBubble(log, 'bot', getSinjorinoReply(text));
-      }, 420);
+        appendBubble(log, 'bot', getSmartReply(text));
+      }, 380);
     }
 
-    function getSinjorinoReply(raw) {
-      const q = raw.toLowerCase();
+    // Base de Conhecimento LumoCode × Sinjorino (multi-tópico e tolerante a variações)
+    const lumoKnowledge = [
+      {
+        keys: ['mensalidade', 'todo mes', 'por mes', 'recorrente', 'hospedagem', 'anuidade', 'renovar', 'renovacao', 'manutencao mensal'],
+        reply: '<strong>Não tem mensalidade obrigatória!</strong> Os valores dos nossos planos (R$ 250 a R$ 1.000) são de pagamento único pela criação. Nos planos Dominium e Plus você ganha <strong>1 ano de domínio próprio</strong> (e <strong>2 anos no Ultra</strong>). Depois desse período, você só paga a renovação anual do registro do seu domínio.'
+      },
+      {
+        keys: ['prazo', 'demora', 'quanto tempo', 'dias', 'entrega', 'rapido', 'urgente', 'quando fica pronto'],
+        reply: 'Nossa entrega é ágil: os planos <strong>Base</strong> e <strong>Base Dominium</strong> ficam prontos em <strong>3 a 5 dias úteis</strong>. Já os planos <strong>Plus</strong> e <strong>Ultra</strong> (mais completos e com IA) levam de <strong>7 a 10 dias úteis</strong>.'
+      },
+      {
+        keys: ['pagamento', 'pagar', 'pix', 'cartao', 'parcela', 'parcelar', 'boleto', 'forma de pagamento', 'sinal', 'entrada'],
+        reply: 'Aceitamos <strong>Pix</strong> e combinamos as melhores condições diretamente no seu agendamento (como entrada no início do projeto e restante na entrega). Assim fica leve e seguro para você!'
+      },
+      {
+        keys: ['dominio', 'com br', 'endereco', 'url', 'meu nome', 'cpf', 'cnpj', 'registro'],
+        reply: 'No plano <strong>Base (R$ 250)</strong> o site usa um subdomínio gratuito. Já no <strong>Base Dominium (R$ 350)</strong> e <strong>Plus (R$ 500)</strong> você ganha <strong>1 ano de domínio próprio</strong> (ex: <em>suaempresa.com.br</em>) configurado com SSL. No <strong>Ultra (R$ 1.000)</strong> são <strong>2 anos de domínio inclusos</strong>!'
+      },
+      {
+        keys: ['celular', 'mobile', 'iphone', 'android', 'responsivo', 'tablet', 'tela'],
+        reply: 'Sim! <strong>100% adaptado para celulares.</strong> Todos os sites da LumoCode são projetados no padrão <em>mobile-first</em> (pensados primeiro para o smartphone), com carregamento rápido e botões confortáveis.'
+      },
+      {
+        keys: ['loja', 'ecommerce', 'vender', 'catalogo', 'produto', 'produtos', 'cardapio', 'carrinho'],
+        reply: 'Criamos <strong>catálogos digitais e páginas de vendas</strong> rápidas onde seu cliente escolhe os produtos e já finaliza o pedido direto no seu WhatsApp — sem taxas de plataforma por venda!'
+      },
+      {
+        keys: ['preciso enviar', 'preciso ter', 'como comecar', 'material', 'fotos', 'textos', 'logo', 'requisitos'],
+        reply: 'Para começar é bem simples: basta o nome da sua empresa, seu WhatsApp, uma ideia do que você oferece e (se tiver) sua logo ou fotos. Se ainda não tiver tudo pronto, nossa assistente <strong>Petga</strong> te ajuda a organizar na hora!'
+      },
+      {
+        keys: ['alterar', 'atualizar', 'mudar depois', 'editar', 'suporte', 'ajuda depois'],
+        reply: 'Você não fica na mão após a entrega! Sempre que precisar atualizar textos, fotos ou informações, pode contar com nosso suporte — e no <strong>Plano Ultra</strong> você ainda tem atendimento prioritário.'
+      },
+      {
+        keys: ['base dominium', 'dominium', '350'],
+        reply: 'O plano <strong>Base Dominium (R$ 350)</strong> tem toda a agilidade do plano Base, mas já inclui seu <strong>domínio próprio oficial por 1 ano</strong>, configuração de DNS, certificado SSL e indexação inicial no Google.'
+      },
+      {
+        keys: ['plano base', '250'],
+        reply: 'O plano <strong>Base (R$ 250)</strong> é a porta de entrada ideal: site moderno de 1 página, responsivo no celular, botão direto para WhatsApp/redes, SSL ativo e subdomínio gratuito.'
+      },
+      {
+        keys: ['plano plus', 'plus', '500'],
+        reply: 'O plano <strong>Plus (R$ 500)</strong> é o nosso mais escolhido: traz <strong>design mais profissional sob medida</strong>, até 5 seções com animações suaves estilo Apple, SEO otimizado, formulário e <strong>1 ano de domínio próprio</strong>.'
+      },
+      {
+        keys: ['plano ultra', 'ultra', '1000', '1 000'],
+        reply: 'O <strong>Plano Ultra (R$ 1.000)</strong> entrega tudo que um site profissional oferece: design nível estúdio, <strong>Assistente de IA da Sinjorino integrado 24h</strong>, <strong>domínio próprio por 2 anos</strong>, SEO avançado, Analytics e suporte prioritário.'
+      },
+      {
+        keys: ['qual plano', 'recomenda', 'indica', 'melhor plano', 'qual escolher', 'diferenca'],
+        reply: 'Depende do seu momento:<br>• Quer gastar o mínimo para ter presença rápida? Vá de <strong>Base (R$ 250)</strong> ou <strong>Base Dominium (R$ 350)</strong>.<br>• Quer visual mais profissional para passar autoridade? Escolha o <strong>Plus (R$ 500)</strong>.<br>• Quer o pacote completo com IA atendendo 24h e 2 anos de domínio? O <strong>Ultra (R$ 1.000)</strong> é imbatível!'
+      },
+      {
+        keys: ['preco', 'valor', 'quanto custa', 'tabela', 'planos', 'valores'],
+        reply: 'Nosso lema é <em>o preço mais acessível do mercado, com qualidade excepcional</em>:<br>• <strong>Base:</strong> R$ 250<br>• <strong>Base Dominium:</strong> R$ 350 (c/ domínio)<br>• <strong>Plus:</strong> R$ 500 (design pro + domínio)<br>• <strong>Ultra:</strong> R$ 1.000 (IA Sinjorino + 2 anos domínio + tudo completo).'
+      },
+      {
+        keys: ['parceria', 'juntas', 'juntos', 'sinjorino', 'lumocode', 'quem sao', 'empresa', 'sobre'],
+        reply: 'A <strong>LumoCode</strong> cria o design e o código do seu site, trabalhando em conjunto com a <strong>Sinjorino</strong> (<a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a>), que fornece a Inteligência Artificial integrada para atender seus clientes 24h.'
+      },
+      {
+        keys: ['petga', 'agendar', 'agendamento', 'marcar', 'reuniao', 'horario', 'contratar'],
+        reply: 'A <strong>Petga</strong> é nossa assistente virtual de agendamento logo abaixo! Ela pergunta seu nome, projeto, estilo visual preferido e horário, e já monta o resumo pronto para o WhatsApp.',
+        action: () => setTimeout(() => document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' }), 600)
+      },
+      {
+        keys: ['whatsapp', 'zap', 'contato', 'falar com alguem', 'humano', 'atendente'],
+        reply: 'Você fala direto com quem desenvolve! Use o agendamento com a <strong>Petga</strong> ou o <strong>Formulário Rápido</strong> logo abaixo para enviar sua ideia direto para o nosso WhatsApp.'
+      }
+    ];
+
+    function getSmartReply(raw) {
+      const q = normalizeText(raw);
 
       if (sinjMode === 'custom') {
         if (!sinjCompany) {
           sinjCompany = raw;
           document.getElementById('sinjTitle').textContent = `Sinjorino × ${sinjCompany}`;
-          return `Conectada à <strong>${sinjCompany}</strong>! ✨ Agora atuo como atendente 24h do seu site. Pode testar me perguntando preços, serviços ou horários como se fosse um cliente seu.`;
+          return `Conectada à <strong>${sinjCompany}</strong>! ✨ Agora atuo como atendente 24h do seu site. Pode me perguntar preços, horários, endereço, formas de pagamento ou como agendar como se eu fosse a IA da sua empresa.`;
         }
-        if (q.includes('preço') || q.includes('valor') || q.includes('quanto')) {
-          return `Na <strong>${sinjCompany}</strong>, eu apresentaria seus serviços e valores de forma clara e já conduziria o visitante para fechar no WhatsApp!`;
+        if (q.includes('preco') || q.includes('valor') || q.includes('quanto') || q.includes('orcamento')) {
+          return `Na <strong>${sinjCompany}</strong>, eu apresentaria seus serviços e valores na hora e já enviaria o cliente pronto para fechar no seu WhatsApp!`;
         }
-        if (q.includes('horário') || q.includes('agendar')) {
-          return `Eu verificaria os horários disponíveis da <strong>${sinjCompany}</strong> e coletaria os dados do cliente automaticamente — assim como a Petga faz aqui na LumoCode.`;
+        if (q.includes('horario') || q.includes('abre') || q.includes('agendar') || q.includes('marcar')) {
+          return `Para a <strong>${sinjCompany}</strong>, eu informo seu horário de funcionamento, tiro dúvidas e coleto o pedido de agendamento automaticamente — 24h por dia.`;
         }
-        return `Excelente! No site da <strong>${sinjCompany}</strong>, a Sinjorino IA responderia isso em segundos com base no seu negócio. Essa integração vem completa no <strong>Plano Ultra (R$ 1.000)</strong>.`;
+        if (q.includes('endereco') || q.includes('onde fica') || q.includes('local') || q.includes('pagamento') || q.includes('pix')) {
+          return `Na <strong>${sinjCompany}</strong>, informo endereço, link do Google Maps e formas de pagamento (Pix/cartão) em menos de 1 segundo!`;
+        }
+        return `Excelente pergunta para a <strong>${sinjCompany}</strong>! No <strong>Plano Ultra (R$ 1.000)</strong>, treinamos a Sinjorino com todas as informações reais do seu negócio para responder exatamente esse tipo de dúvida.`;
       }
 
-      if (q.includes('junta') || q.includes('parceria') || q.includes('lumocode') || q.includes('sinjorino')) {
-        return `A <strong>LumoCode</strong> desenvolve o site com acabamento profissional e preço acessível, enquanto a <strong>Sinjorino</strong> (<a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a>) entrega a inteligência artificial integrada para atender clientes 24h!`;
+      // Saudações e agradecimentos
+      if (/^(oi|ola|bom dia|boa tarde|boa noite|e ai|opa|tudo bem)\b/.test(q) && q.split(' ').length <= 4) {
+        return 'Olá! Tudo ótimo por aqui 😊 Sou o chat da <strong>LumoCode × Sinjorino</strong>. Pode perguntar sobre valores, prazos, domínio, se tem mensalidade ou sobre nosso projeto em <a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a>!';
       }
-      if (q.includes('ultra')) {
-        return `No <strong>Plano Ultra (R$ 1.000)</strong> você recebe design completo, domínio próprio por <strong>2 anos</strong>, SEO avançado e um assistente <strong>Sinjorino IA</strong> configurado para sua empresa.`;
+      if (/\b(obrigado|obrigada|valeu|show|perfeito|top)\b/.test(q) && q.split(' ').length <= 4) {
+        return 'Por nada! Qualquer dúvida pode mandar aqui. Se quiser dar o próximo passo, a <strong>Petga</strong> está logo abaixo pronta para agendar seu projeto!';
       }
-      if (q.includes('preço') || q.includes('valor') || q.includes('plano') || q.includes('quanto')) {
-        return `Nosso lema é o preço mais acessível do mercado com qualidade excepcional:<br>• <strong>Base:</strong> R$ 250<br>• <strong>Base Dominium:</strong> R$ 350 (c/ domínio)<br>• <strong>Plus:</strong> R$ 500 (design pro + domínio)<br>• <strong>Ultra:</strong> R$ 1.000 (IA Sinjorino + 2 anos domínio + tudo completo).`;
+
+      // Pontuação de múltiplos tópicos (para responder até 2 dúvidas na mesma mensagem)
+      const matches = [];
+      for (const item of lumoKnowledge) {
+        let score = 0;
+        for (const k of item.keys) {
+          if (q.includes(k)) score += k.split(' ').length > 1 ? 3 : 2;
+        }
+        if (score > 0) matches.push({ score, item });
       }
-      if (q.includes('petga') || q.includes('agendar')) {
-        setTimeout(() => document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' }), 500);
-        return `Perfeito! Estou te direcionando para a <strong>Petga</strong> logo abaixo. Ela vai perguntar seu nome, estilo favorito e horário!`;
+
+      matches.sort((a, b) => b.score - a.score);
+
+      if (matches.length >= 2) {
+        const first = matches[0].item;
+        const second = matches[1].item;
+        if (first.action) first.action();
+        return `${first.reply}<br><br>${second.reply}`;
       }
-      return `Ótima pergunta! Você pode conhecer mais da nossa tecnologia em <a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a> ou clicar em <em>"Simular no meu site"</em> para testar a Sinjorino na sua empresa.`;
+
+      if (matches.length === 1) {
+        if (matches[0].item.action) matches[0].item.action();
+        return matches[0].item.reply;
+      }
+
+      // Resposta inteligente para perguntas muito específicas fora da lista
+      return `Entendi sua dúvida sobre <em>"${raw.replace(/</g, '&lt;')}"</em>! Como cada projeto pode ter um detalhe específico, você pode conversar com a <strong>Petga</strong> logo abaixo (leva 1 minuto) para já enviarmos isso direto ao desenvolvedor no WhatsApp — ou explorar nossa IA completa em <a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a>.`;
     }
 
     resetSinjChat();
