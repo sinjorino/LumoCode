@@ -5,15 +5,22 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
 
-  const apiKey = process.env.GEMINI_API_KEY || process.env.AI_API_KEY;
+  // Aceita qualquer um desses nomes de variável na Vercel
+  const apiKey =
+    process.env.GROQ_API_KEY ||
+    process.env.GROK_API_KEY ||
+    process.env.XAI_API_KEY ||
+    process.env.AI_API_KEY ||
+    process.env.GEMINI_API_KEY;
+
   if (!apiKey) {
-    return res.status(500).json({ error: 'Configure GEMINI_API_KEY nas variáveis da Vercel.' });
+    return res.status(500).json({ error: 'Chave API não encontrada nas variáveis da Vercel.' });
   }
 
   const { message, history = [], currentData = {}, availableDates = [] } = req.body || {};
   if (!message) return res.status(400).json({ error: 'Mensagem vazia.' });
 
-  const systemInstruction = `Você é a Petga, assistente virtual simpática e inteligente de agendamento da LumoCode × Sinjorino.
+  const systemPrompt = `Você é a Petga, assistente virtual simpática e inteligente de agendamento da LumoCode × Sinjorino.
 Lema da empresa: "O preço mais acessível do mercado, com qualidade excepcional."
 Parceria: LumoCode cria os sites (design estilo Apple, rápidos e responsivos) em conjunto com a Sinjorino IA (https://sinjorinoia.vercel.app).
 
@@ -27,14 +34,14 @@ Dados atuais já coletados do cliente: ${JSON.stringify(currentData)}
 Datas disponíveis sugeridas: ${JSON.stringify(availableDates)}
 
 REGRAS IMPORTANTES:
-1. Interprete o que o usuário disse de forma natural. Se ele responder 2 ou 3 informações juntas (ex: "Sou a Ana, quero um site minimalista pra minha clínica"), extraia TODAS de uma vez!
-2. NUNCA coloque saudações ("oi", "tudo bem") nem perguntas do cliente dentro de "name" ou "project". Se ele fizer uma dúvida (sobre preço, prazo, mensalidade, Sinjorino, domínio), responda a dúvida claramente primeiro e depois peça apenas o próximo campo que ainda está vazio.
-3. Os campos que precisamos completar são: name, project, style (ex: Minimalista Apple, Moderno & Ousado, Clássico & Elegante, Orgânico & Acolhedor), plan (Base R$ 250, Base Dominium R$ 350, Plus R$ 500 ou Ultra R$ 1.000), datetime e phone.
-4. Em "extracted", retorne APENAS os campos novos ou atualizados nesta mensagem (deixe null para o que não foi mencionado agora).
+1. Interprete o que o usuário disse de forma natural. Se ele der várias informações juntas (ex: "Sou a Ana, quero um site minimalista pra minha clínica"), extraia todas de uma vez!
+2. NUNCA coloque saudações ("oi", "tudo bem") nem perguntas do cliente dentro de "name" ou "project". Se ele fizer uma dúvida (sobre preço, prazo, mensalidade, Sinjorino, domínio), responda claramente primeiro e depois peça apenas o próximo campo que falta.
+3. Campos necessários: name, project, style (Minimalista Apple, Moderno & Ousado, Clássico & Elegante, Orgânico & Acolhedor), plan (Base R$ 250, Base Dominium R$ 350, Plus R$ 500 ou Ultra R$ 1.000), datetime e phone.
+4. Em "extracted", preencha APENAS os campos identificados nesta mensagem (deixe null nos demais).
 5. Em "reply", escreva uma resposta curta e acolhedora em português do Brasil (pode usar <strong> e <br>).
-6. Em "chips", sugira até 3 opções rápidas clicáveis relevantes para a próxima pergunta (ou [] se estiver pedindo nome/telefone ou se tudo já estiver completo).
+6. Em "chips", sugira até 3 opções rápidas clicáveis relevantes (ou [] se pedir nome/telefone ou se tudo já estiver completo).
 
-Responda EXCLUSIVAMENTE em JSON válido com este formato:
+Responda SOMENTE com JSON válido neste formato exato:
 {
   "reply": "string",
   "extracted": {
@@ -49,40 +56,55 @@ Responda EXCLUSIVAMENTE em JSON válido com este formato:
 }`;
 
   try {
-    const contents = [
+    const isXai = apiKey.startsWith('xai-');
+    const url = isXai
+      ? 'https://api.x.ai/v1/chat/completions'
+      : 'https://api.groq.com/openai/v1/chat/completions';
+
+    const model = isXai ? 'grok-4.7' : 'openai/gpt-oss-120b';
+
+    const messages = [
+      { role: 'system', content: systemPrompt },
       ...history.map(m => ({
-        role: m.role === 'user' ? 'user' : 'model',
-        parts: [{ text: m.text }]
+        role: m.role === 'user' ? 'user' : 'assistant',
+        content: m.text
       })),
-      { role: 'user', parts: [{ text: message }] }
+      { role: 'user', content: message }
     ];
 
-    const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents,
-          generationConfig: {
-            temperature: 0.35,
-            responseMimeType: 'application/json'
-          }
-        })
-      }
-    );
+    const apiRes = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: 0.35,
+        response_format: { type: 'json_object' }
+      })
+    });
 
-    const data = await geminiRes.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const data = await apiRes.json();
+    let rawText = data?.choices?.[0]?.message?.content || '';
 
     if (!rawText) {
-      return res.status(502).json({ error: 'Sem retorno do Gemini', detail: data });
+      return res.status(502).json({ error: 'Sem resposta da IA', detail: data });
     }
 
-    const parsed = JSON.parse(rawText);
+    // Limpa eventual ```json ... ``` caso o modelo envie cercas de código
+    rawText = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+
+    let parsed;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      parsed = { reply: rawText, extracted: {}, chips: [] };
+    }
+
     return res.status(200).json(parsed);
   } catch (err) {
-    return res.status(500).json({ error: 'Erro ao processar Petga no Gemini.' });
+    return res.status(500).json({ error: 'Erro ao conectar na API Groq/Grok.' });
   }
 }
