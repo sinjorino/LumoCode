@@ -967,3 +967,580 @@
             <div class="brief-item"><span>Nome</span><strong id="bName">Aguardando...</strong></div>
             <div class="brief-item"><span>Projeto</span><strong id="bProject">Aguardando...</strong></div>
             <div class="brief-item"><span>Estilo</span><strong id="bStyle">Aguardando...</strong></div>
+            <div class="brief-item"><span>Plano</span><strong id="bPlan" class="filled">Plus (R$ 500)</strong></div>
+            <div class="brief-item"><span>Data / Hora</span><strong id="bDateTime">A definir</strong></div>
+            <div class="brief-item"><span>WhatsApp</span><strong id="bPhone">Aguardando...</strong></div>
+
+            <div id="petgaSendBox" style="margin-top:14px; display:none;">
+              <a id="petgaZapLink" href="#" target="_blank" class="btn btn-primary" style="width:100%;">
+                Enviar para o WhatsApp ↗
+              </a>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%; margin-top:10px;" onclick="restartPetga()">
+              Recomeçar conversa
+            </button>
+          </div>
+
+          <!-- CHAT DA PETGA -->
+          <div class="chat-box">
+            <div class="chat-top">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <div class="logo-badge" style="width:32px; height:32px;">
+                  <svg width="22" height="22"><use href="#lumoLogoSvg"/></svg>
+                </div>
+                <div>
+                  <div style="font-weight:700; font-size:0.9rem;">Petga — Assistente Virtual</div>
+                  <div style="font-size:0.71rem; opacity:0.8;">Análise inteligente • LumoCode × Sinjorino</div>
+                </div>
+              </div>
+              <span style="font-size:0.72rem; background:rgba(255,255,255,0.15); padding:4px 10px; border-radius:99px;" id="petgaProgress">Faltam 5 infos</span>
+            </div>
+
+            <div class="chat-log" id="petgaLog"></div>
+            <div class="quick-row" id="petgaChips"></div>
+
+            <form class="chat-form" onsubmit="handlePetgaSubmit(event)">
+              <input type="text" id="petgaInput" placeholder="Ex: Sou o João, quero um site minimalista pra minha loja..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- MODO 2: FORMULÁRIO RÁPIDO -->
+        <div id="formPanel" class="booking-grid" style="display:none;">
+          <div>
+            <p style="font-size:0.88rem; color:var(--brown-500); margin-bottom:10px;">Selecione o plano e envie direto para o nosso WhatsApp:</p>
+            <div class="plan-pills">
+              <button type="button" class="p-opt" data-plan="Base" onclick="selectPlan('Base', 250, false, false)">
+                <strong>Base</strong><span>R$ 250</span>
+              </button>
+              <button type="button" class="p-opt" data-plan="Base Dominium" onclick="selectPlan('Base Dominium', 350, true, false)">
+                <strong>Base Dominium</strong><span>R$ 350</span>
+              </button>
+              <button type="button" class="p-opt active" data-plan="Plus" onclick="selectPlan('Plus', 500, true, false)">
+                <strong>Plus</strong><span>R$ 500</span>
+              </button>
+              <button type="button" class="p-opt" data-plan="Ultra" onclick="selectPlan('Ultra', 1000, true, false)">
+                <strong>Ultra + IA</strong><span>R$ 1.000</span>
+              </button>
+            </div>
+
+            <div style="background:var(--bg-warm); padding:14px 16px; border-radius:16px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:0.76rem; color:var(--brown-500);">Plano selecionado</div>
+                <strong id="sumPlan" style="font-size:0.95rem;">Plus (Domínio 1 ano)</strong>
+              </div>
+              <strong id="sumPrice" style="font-size:1.35rem; color:var(--green-700); font-family:'Plus Jakarta Sans',sans-serif;">R$ 500</strong>
+            </div>
+          </div>
+
+          <form onsubmit="confirmFormBooking(event)">
+            <div class="date-strip" id="dateStrip"></div>
+            <div class="time-grid">
+              <div class="t-slot active" onclick="pickTime(this, '09:30')">09:30</div>
+              <div class="t-slot" onclick="pickTime(this, '11:00')">11:00</div>
+              <div class="t-slot" onclick="pickTime(this, '14:00')">14:00</div>
+              <div class="t-slot" onclick="pickTime(this, '16:30')">16:30</div>
+              <div class="t-slot" onclick="pickTime(this, '19:00')">19:00</div>
+            </div>
+
+            <div class="inputs-2">
+              <input type="text" class="in-field" id="cName" required placeholder="Seu nome" />
+              <input type="tel" class="in-field" id="cPhone" required placeholder="WhatsApp (DDD + número)" />
+            </div>
+            <div class="inputs-2">
+              <input type="text" class="in-field" id="cProject" required placeholder="Qual é seu projeto?" />
+              <select class="in-field" id="cStyle">
+                <option value="Minimalista Apple">Estilo: Minimalista Apple</option>
+                <option value="Moderno e Ousado">Estilo: Moderno e Ousado</option>
+                <option value="Clássico e Elegante">Estilo: Clássico e Elegante</option>
+                <option value="Orgânico e Acolhedor">Estilo: Orgânico e Acolhedor</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">
+              Confirmar Agendamento
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+      <div style="display:flex; align-items:center; gap:8px; color:var(--brown-900); font-weight:700;">
+        <div class="logo-badge" style="width:28px; height:28px;">
+          <svg width="20" height="20"><use href="#lumoLogoSvg"/></svg>
+        </div>
+        LumoCode × Sinjorino
+      </div>
+      <div>O preço mais acessível do mercado, com qualidade excepcional.</div>
+      <div>Parceira oficial: <a href="https://sinjorinoia.vercel.app" target="_blank" style="color:var(--green-700); font-weight:600; text-decoration:none;">Sinjorino IA</a> • Agendamento com a <strong>Petga</strong></div>
+    </div>
+  </footer>
+
+  <!-- MODAL CONFIRMAÇÃO -->
+  <div class="modal-bg" id="confirmModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-card">
+      <button class="modal-x" onclick="document.getElementById('confirmModal').classList.remove('open')">✕</button>
+      <div style="width:52px; height:52px; border-radius:50%; background:var(--green-100); color:var(--green-700); display:grid; place-items:center; margin:0 auto 12px; font-size:1.4rem;">✓</div>
+      <h3 style="font-size:1.4rem; margin-bottom:8px;">Tudo pronto para seu site!</h3>
+      <p id="confirmMsg" style="font-size:0.9rem; color:var(--brown-500); margin-bottom:18px;"></p>
+      <a id="zapBtn" href="#" target="_blank" class="btn btn-primary" style="width:100%;">Enviar resumo no WhatsApp agora</a>
+    </div>
+  </div>
+
+  <script>
+    // IMPORTANTE: Substitua pelo WhatsApp real da LumoCode (DDI 55 + DDD + Número)
+    const WHATSAPP_NUMBER = '5511999999999';
+    const PETGA_API_URL = '/api/petga';
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+    }
+
+    // ===== ESTADO GLOBAL E PLANOS =====
+    const state = { plan: 'Plus', price: 500, date: '', time: '09:30' };
+    const availableDates = [];
+
+    function selectPlan(name, price, hasDomain, scroll = true) {
+      state.plan = name;
+      state.price = price;
+      document.querySelectorAll('.p-opt').forEach(b => b.classList.toggle('active', b.dataset.plan === name));
+
+      let detail = 'Subdomínio gratuito';
+      if (name === 'Ultra') detail = 'Sinjorino IA + Domínio 2 anos';
+      else if (hasDomain) detail = 'Domínio 1 ano';
+
+      document.getElementById('sumPlan').textContent = `${name} (${detail})`;
+      document.getElementById('sumPrice').textContent = `R$ ${price.toLocaleString('pt-BR')}`;
+
+      petgaData.plan = `${name} (R$ ${price.toLocaleString('pt-BR')})`;
+      updateBriefUI();
+
+      if (scroll) document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ===== GERADOR DE DATAS =====
+    (function buildDates() {
+      const strip = document.getElementById('dateStrip');
+      const dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      const now = new Date();
+      let first = true;
+
+      for (let i = 1; i <= 8; i++) {
+        const d = new Date(now);
+        d.setDate(now.getDate() + i);
+        if (d.getDay() === 0) continue;
+
+        const label = `${dias[d.getDay()]}, ${d.getDate()} ${meses[d.getMonth()]}`;
+        availableDates.push(label);
+
+        const chip = document.createElement('div');
+        chip.className = 'd-chip' + (first ? ' active' : '');
+        if (first) { state.date = label; first = false; }
+
+        chip.innerHTML = `<span>${dias[d.getDay()]}</span><strong>${d.getDate()}</strong>`;
+        chip.onclick = () => {
+          document.querySelectorAll('.d-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          state.date = label;
+        };
+        strip.appendChild(chip);
+      }
+    })();
+
+    function pickTime(el, t) {
+      document.querySelectorAll('.t-slot').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      state.time = t;
+    }
+
+    function appendBubble(container, sender, html) {
+      const div = document.createElement('div');
+      div.className = 'bubble ' + sender;
+      div.innerHTML = html;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+      return div;
+    }
+
+    // ===== VALIDADOR RIGOROSO DE RESPOSTAS (BLOQUEIA "NUNCA", "NÃO", ETC.) =====
+    const INVALID_WORDS = new Set([
+      'nunca', 'nao', 'nao sei', 'sei la', 'nada', 'ninguem', 'nenhum', 'nenhuma',
+      'sim', 'talvez', 'depois', 'agora', 'hoje', 'amanha', 'ontem', 'sempre',
+      'ok', 'okay', 'blz', 'beleza', 'legal', 'show', 'top', 'massa', 'valeu',
+      'obrigado', 'obrigada', 'oi', 'ola', 'opa', 'e ai', 'bom dia', 'boa tarde',
+      'boa noite', 'tudo bem', 'teste', 'testando', 'tanto faz', 'qualquer',
+      'nao quero', 'nao tenho', 'esqueci', 'aham', 'uhum', 'kkk', 'kkkk', 'haha'
+    ]);
+
+    function norm(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^\w\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function isNoiseOrRefusal(val) {
+      const n = norm(val);
+      if (!n || n.length < 2) return true;
+      if (INVALID_WORDS.has(n)) return true;
+      return false;
+    }
+
+    function isValidPersonName(val) {
+      if (!val || isNoiseOrRefusal(val)) return false;
+      const clean = String(val).trim();
+      const n = norm(clean);
+      if (/\d/.test(clean)) return false; // nome não tem números
+      if (clean.includes('?')) return false;
+      if (n.split(' ').length > 4) return false;
+      // Bloqueia advérbios, verbos comuns e palavras que não são nomes
+      const notNames = /\b(nunca|jamais|nao|quero|site|loja|preco|valor|quanto|custa|ajuda|duvida|empresa|projeto|plano|minimalista|moderno|classico|organico|whatsapp|telefone|numero)\b/;
+      if (notNames.test(n)) return false;
+      return /^[a-zA-ZÀ-ÿ\s'-]{2,40}$/.test(clean);
+    }
+
+    function isValidPhone(val) {
+      if (!val) return false;
+      const digits = String(val).replace(/\D/g, '');
+      return digits.length >= 8 && digits.length <= 15;
+    }
+
+    function sanitizeExtracted(ext) {
+      const safe = {};
+      if (!ext || typeof ext !== 'object') return safe;
+
+      if (ext.name && isValidPersonName(ext.name)) safe.name = String(ext.name).trim();
+      if (ext.project && !isNoiseOrRefusal(ext.project) && String(ext.project).trim().length >= 3) {
+        safe.project = String(ext.project).trim();
+      }
+      if (ext.style && !isNoiseOrRefusal(ext.style)) safe.style = String(ext.style).trim();
+      if (ext.plan && !isNoiseOrRefusal(ext.plan)) safe.plan = String(ext.plan).trim();
+      if (ext.datetime && !isNoiseOrRefusal(ext.datetime) && /\d|amanha|hoje|segunda|terca|quarta|quinta|sexta|sabado/i.test(norm(ext.datetime))) {
+        safe.datetime = String(ext.datetime).trim();
+      }
+      if (ext.phone && isValidPhone(ext.phone)) safe.phone = String(ext.phone).trim();
+
+      return safe;
+    }
+
+    // ===== PETGA INTELIGENTE =====
+    function switchBookingTab(tab) {
+      document.getElementById('tabPetga').classList.toggle('active', tab === 'petga');
+      document.getElementById('tabForm').classList.toggle('active', tab === 'form');
+      document.getElementById('petgaPanel').style.display = tab === 'petga' ? 'grid' : 'none';
+      document.getElementById('formPanel').style.display = tab === 'form' ? 'grid' : 'none';
+    }
+
+    let petgaHistory = [];
+    const petgaData = {
+      name: '',
+      project: '',
+      style: '',
+      plan: 'Plus (R$ 500)',
+      datetime: '',
+      phone: ''
+    };
+
+    function updateBriefUI() {
+      const setField = (id, val, placeholder) => {
+        const el = document.getElementById(id);
+        el.textContent = val || placeholder;
+        el.classList.toggle('filled', Boolean(val));
+      };
+
+      setField('bName', petgaData.name, 'Aguardando...');
+      setField('bProject', petgaData.project, 'Aguardando...');
+      setField('bStyle', petgaData.style, 'Aguardando...');
+      setField('bPlan', petgaData.plan, 'Plus (R$ 500)');
+      setField('bDateTime', petgaData.datetime, 'A definir');
+      setField('bPhone', petgaData.phone, 'Aguardando...');
+
+      const missing = ['name', 'project', 'style', 'datetime', 'phone'].filter(k => !petgaData[k]);
+      document.getElementById('petgaProgress').textContent =
+        missing.length === 0 ? 'Tudo pronto ✓' : `Faltam ${missing.length} info${missing.length > 1 ? 's' : ''}`;
+
+      const sendBox = document.getElementById('petgaSendBox');
+      if (missing.length === 0) {
+        const zapMsg = encodeURIComponent(
+          `Olá LumoCode! A Petga montou meu agendamento:\n\n` +
+          `• Nome: ${petgaData.name}\n` +
+          `• WhatsApp: ${petgaData.phone}\n` +
+          `• Projeto: ${petgaData.project}\n` +
+          `• Estilo escolhido: ${petgaData.style}\n` +
+          `• Plano: ${petgaData.plan}\n` +
+          `• Data/Hora: ${petgaData.datetime}`
+        );
+        document.getElementById('petgaZapLink').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${zapMsg}`;
+        sendBox.style.display = 'block';
+      } else {
+        sendBox.style.display = 'none';
+      }
+    }
+
+    function restartPetga() {
+      petgaHistory = [];
+      petgaData.name = '';
+      petgaData.project = '';
+      petgaData.style = '';
+      petgaData.datetime = '';
+      petgaData.phone = '';
+      updateBriefUI();
+
+      const log = document.getElementById('petgaLog');
+      const chips = document.getElementById('petgaChips');
+      log.innerHTML = '';
+
+      appendBubble(log, 'bot',
+        'Oi! Eu sou a <strong>Petga</strong>, assistente inteligente da <strong>LumoCode × Sinjorino</strong>. ✨<br>' +
+        'Pode conversar comigo normalmente ou tirar dúvidas! Para começar, <strong>qual é o seu nome e que tipo de site você quer criar?</strong>'
+      );
+
+      chips.innerHTML = `
+        <button type="button" class="q-chip" onclick="sendPetgaChip('Quero um site para minha empresa')">Site p/ empresa</button>
+        <button type="button" class="q-chip" onclick="sendPetgaChip('Quero um portfólio minimalista')">Portfólio</button>
+        <button type="button" class="q-chip" onclick="sendPetgaChip('Qual a diferença entre os planos?')">Dúvida sobre planos</button>
+      `;
+    }
+
+    function sendPetgaChip(value) {
+      document.getElementById('petgaInput').value = value;
+      handlePetgaSubmit({ preventDefault: () => {} });
+    }
+
+    async function handlePetgaSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('petgaInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const log = document.getElementById('petgaLog');
+      const chips = document.getElementById('petgaChips');
+      appendBubble(log, 'user', text.replace(/</g, '&lt;'));
+      input.value = '';
+      chips.innerHTML = '';
+
+      const typing = appendBubble(log, 'bot', '<span style="opacity:0.6">Petga analisando...</span>');
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 7000);
+
+        const res = await fetch(PETGA_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            message: text,
+            history: petgaHistory.slice(-10),
+            currentData: petgaData,
+            availableDates
+          })
+        });
+        clearTimeout(timer);
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.reply) {
+            typing.remove();
+            document.getElementById('petgaStatusTag').textContent = 'Petga • IA Online';
+            applyExtracted(sanitizeExtracted(data.extracted));
+            petgaHistory.push({ role: 'user', text }, { role: 'bot', text: data.reply });
+            appendBubble(log, 'bot', data.reply);
+            renderPetgaChips(data.chips || []);
+            return;
+          }
+        }
+      } catch (_) {
+        // Fallback local se a API ainda não estiver ativa
+      }
+
+      document.getElementById('petgaStatusTag').textContent = 'Petga • Local';
+      typing.remove();
+      const result = localSmartPetga(text);
+      applyExtracted(sanitizeExtracted(result.extracted));
+      petgaHistory.push({ role: 'user', text }, { role: 'bot', text: result.reply });
+      appendBubble(log, 'bot', result.reply);
+      renderPetgaChips(result.chips);
+    }
+
+    function applyExtracted(ext) {
+      if (!ext) return;
+      if (ext.name) petgaData.name = ext.name;
+      if (ext.project) petgaData.project = ext.project;
+      if (ext.style) petgaData.style = ext.style;
+      if (ext.plan) petgaData.plan = ext.plan;
+      if (ext.datetime) petgaData.datetime = ext.datetime;
+      if (ext.phone) petgaData.phone = ext.phone;
+      updateBriefUI();
+    }
+
+    function renderPetgaChips(list) {
+      const chips = document.getElementById('petgaChips');
+      chips.innerHTML = '';
+      list.forEach(txt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'q-chip';
+        btn.textContent = txt;
+        btn.onclick = () => sendPetgaChip(txt);
+        chips.appendChild(btn);
+      });
+    }
+
+    // Analisador local inteligente (nunca aceita "nunca", "não", etc. como dado!)
+    function localSmartPetga(raw) {
+      const q = norm(raw);
+      const extracted = {};
+
+      // 1. Analisa negativas, recusas, brincadeiras ou respostas sem sentido
+      if (/\b(nunca|jamais|nem pensar|nao quero|nada a ver)\b/.test(q)) {
+        const nextPrompt = nextMissingQuestion();
+        return {
+          extracted,
+          reply: `Haha, tranquilo! Sem pressão nenhuma. 😊 Se você ainda está só dando uma olhada ou tiver alguma dúvida sobre nossos preços e prazos, pode perguntar! Quando quiser continuar:<br><br>${nextPrompt.text}`,
+          chips: ['Qual a diferença dos planos?', 'Tem mensalidade?', ...nextPrompt.chips].slice(0, 3)
+        };
+      }
+
+      if (isNoiseOrRefusal(raw)) {
+        const nextPrompt = nextMissingQuestion();
+        return {
+          extracted,
+          reply: `Entendi! Quando quiser me informar ou tirar alguma dúvida, estou aqui.<br><br>${nextPrompt.text}`,
+          chips: nextPrompt.chips
+        };
+      }
+
+      // 2. Detecta dúvidas sobre a empresa/planos
+      if (raw.includes('?') || /\b(diferenca|mensalidade|prazo|quanto custa|valores|dominio|sinjorino|pix|cartao|hospedagem)\b/.test(q)) {
+        let info = 'Temos 4 planos (pagamento único): <strong>Base (R$ 250)</strong>, <strong>Base Dominium (R$ 350 c/ domínio)</strong>, <strong>Plus (R$ 500 design pro + domínio)</strong> e <strong>Ultra (R$ 1.000 c/ Sinjorino IA + 2 anos de domínio)</strong>.';
+        if (q.includes('mensalidade')) info = 'Não cobramos mensalidade obrigatória! O valor do plano é pagamento único pela criação.';
+        else if (q.includes('prazo') || q.includes('tempo')) info = 'Entregamos em <strong>3 a 5 dias úteis</strong> (Base/Dominium) ou <strong>7 a 10 dias úteis</strong> (Plus/Ultra).';
+        else if (q.includes('sinjorino')) info = 'A <strong>Sinjorino</strong> (<a href="https://sinjorinoia.vercel.app" target="_blank">sinjorinoia.vercel.app</a>) é nossa parceira de IA que atende seus clientes 24h no Plano Ultra.';
+
+        const nextPrompt = nextMissingQuestion();
+        return { extracted, reply: `${info}<br><br>${nextPrompt.text}`, chips: nextPrompt.chips };
+      }
+
+      // 3. Extrai múltiplos campos com validação
+      const phoneMatch = raw.match(/(?:\+?55\s?)?(?:\(?\d{2}\)?[\s.-]?)?\d{4,5}[\s.-]?\d{4}/);
+      if (phoneMatch && isValidPhone(phoneMatch[0])) extracted.phone = phoneMatch[0].trim();
+
+      const nameMatch = raw.match(/(?:meu nome [eé]|me chamo|sou [oa]|aqui [eé] [oa]?)\s+([a-zA-ZÀ-ÿ'-]{2,20})/i);
+      if (nameMatch && isValidPersonName(nameMatch[1])) {
+        extracted.name = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
+      }
+
+      if (q.includes('minimalista') || q.includes('apple')) extracted.style = 'Minimalista Apple';
+      else if (q.includes('moderno') || q.includes('ousado')) extracted.style = 'Moderno & Ousado';
+      else if (q.includes('classico') || q.includes('elegante')) extracted.style = 'Clássico & Elegante';
+      else if (q.includes('organico') || q.includes('acolhedor')) extracted.style = 'Orgânico & Acolhedor';
+
+      if (q.includes('ultra') || q.includes('1000') || q.includes('1 000')) extracted.plan = 'Ultra (R$ 1.000)';
+      else if (q.includes('plus') || q.includes('500')) extracted.plan = 'Plus (R$ 500)';
+      else if (q.includes('dominium') || q.includes('350')) extracted.plan = 'Base Dominium (R$ 350)';
+      else if (q.includes('base') || q.includes('250')) extracted.plan = 'Base (R$ 250)';
+
+      if (/\b(amanha|hoje|segunda|terca|quarta|quinta|sexta|sabado|as \d|10 00|15 00|11 00|18 00|\d{1,2}h)\b/.test(q) && !extracted.phone) {
+        extracted.datetime = raw.trim();
+      }
+
+      if (/\b(site|loja|barbearia|clinica|portfolio|catalogo|empresa|consultorio|restaurante|cafe|advocacia|oficina|salao|academia|dentista)\b/.test(q)) {
+        extracted.project = raw.length > 48 ? raw.slice(0, 48) + '...' : raw.trim();
+      }
+
+      // 4. Se não bateu padrão múltiplo, só aceita se passar na validação do campo faltante!
+      if (Object.keys(extracted).length === 0) {
+        if (!petgaData.name && isValidPersonName(raw)) {
+          extracted.name = raw.trim().replace(/\b\w/g, l => l.toUpperCase());
+        } else if (petgaData.name && !petgaData.project && raw.trim().length >= 3) {
+          extracted.project = raw.trim();
+        } else if (petgaData.project && !petgaData.style) {
+          extracted.style = raw.trim();
+        } else if (petgaData.style && !petgaData.datetime && /\d|amanha|hoje|segunda|terca|quarta|quinta|sexta|sabado/i.test(q)) {
+          extracted.datetime = raw.trim();
+        } else if (petgaData.datetime && !petgaData.phone) {
+          return {
+            extracted: {},
+            reply: 'Esse número não parece um WhatsApp válido 😅 Pode mandar com o DDD? (Ex: 11 99999-9999)',
+            chips: []
+          };
+        } else {
+          const next = nextMissingQuestion();
+          return {
+            extracted: {},
+            reply: `Não captei direitinho essa informação. ${next.text}`,
+            chips: next.chips
+          };
+        }
+      }
+
+      const valid = sanitizeExtracted(extracted);
+      Object.assign(petgaData, valid);
+      const next = nextMissingQuestion();
+      return { extracted: valid, reply: next.text, chips: next.chips };
+    }
+
+    function nextMissingQuestion() {
+      const d1 = availableDates[0] || 'Amanhã';
+      const d2 = availableDates[1] || 'Depois de amanhã';
+
+      if (!petgaData.name) return { text: 'Como você se chama? (Me diga seu <strong>nome</strong>)', chips: [] };
+      if (!petgaData.project) return {
+        text: `Prazer, <strong>${petgaData.name}</strong>! Qual é o <strong>projeto ou negócio</strong> para o site?`,
+        chips: ['Site para minha empresa', 'Portfólio profissional', 'Catálogo / Loja online']
+      };
+      if (!petgaData.style) return {
+        text: 'Qual <strong>estilo visual</strong> combina mais com você?',
+        chips: ['Minimalista Apple', 'Moderno & Ousado', 'Clássico & Elegante', 'Orgânico & Acolhedor']
+      };
+      if (!petgaData.datetime) return {
+        text: `Ótimo! Estamos considerando o plano <strong>${petgaData.plan}</strong>. Qual <strong>dia e horário</strong> prefere conversar?`,
+        chips: [`${d1} às 10:00`, `${d1} às 15:00`, `${d2} às 11:00`, `${d2} às 18:00`]
+      };
+      if (!petgaData.phone) return { text: 'Por fim, qual é o seu <strong>WhatsApp (com DDD)</strong> para confirmarmos?', chips: [] };
+
+      return {
+        text: `Tudo pronto, <strong>${petgaData.name}</strong>! 🎉 Confira seu resumo ao lado e clique em <strong>"Enviar para o WhatsApp"</strong> para fecharmos.`,
+        chips: []
+      };
+    }
+
+    restartPetga();
+
+    // ===== FORMULÁRIO RÁPIDO =====
+    function confirmFormBooking(e) {
+      e.preventDefault();
+      const nome = document.getElementById('cName').value.trim();
+      const tel = document.getElementById('cPhone').value.trim();
+      const proj = document.getElementById('cProject').value.trim();
+      const estilo = document.getElementById('cStyle').value;
+
+      document.getElementById('confirmMsg').innerHTML =
+        `<strong>${nome}</strong>, reservamos sua reunião para o <strong>Plano ${state.plan} (R$ ${state.price})</strong> em <strong>${state.date} às ${state.time}</strong>.`;
+
+      const msgZap = encodeURIComponent(
+        `Olá LumoCode! Agendei pelo site:\n` +
+        `• Nome: ${nome}\n` +
+        `• WhatsApp: ${tel}\n` +
+        `• Projeto: ${proj}\n` +
+        `• Estilo: ${estilo}\n` +
+        `• Plano: ${state.plan} (R$ ${state.price})\n` +
+        `• Data/Hora: ${state.date} às ${state.time}`
+      );
+
+      document.getElementById('zapBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msgZap}`;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+  </script>
+</body>
+</html>
