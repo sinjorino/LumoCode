@@ -1231,7 +1231,7 @@
       handlePetgaSubmit({ preventDefault: () => {} });
     }
 
-    async function handlePetgaSubmit(e) {
+async function handlePetgaSubmit(e) {
       e.preventDefault();
       const input = document.getElementById('petgaInput');
       const text = input.value.trim();
@@ -1245,11 +1245,14 @@
 
       const typing = appendBubble(log, 'bot', '<span style="opacity:0.6">Petga pensando...</span>');
 
-      // 1. Tenta chamar a Google Gemini API via /api/petga
       try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
+
         const res = await fetch(PETGA_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
           body: JSON.stringify({
             message: text,
             history: petgaHistory.slice(-10),
@@ -1257,6 +1260,7 @@
             availableDates
           })
         });
+        clearTimeout(timer);
 
         if (res.ok) {
           const data = await res.json();
@@ -1270,18 +1274,15 @@
           }
         }
       } catch (_) {
-        // Se estiver rodando localmente sem servidor Vercel, usa o entendimento local inteligente abaixo
+        // Cai no motor local abaixo se estiver offline ou se /api/petga ainda não estiver publicado
       }
 
-      // 2. Fallback inteligente local (caso ainda não tenha subido para a Vercel)
-      setTimeout(() => {
-        typing.remove();
-        const result = localSmartPetga(text);
-        applyExtracted(result.extracted);
-        petgaHistory.push({ role: 'user', text }, { role: 'bot', text: result.reply });
-        appendBubble(log, 'bot', result.reply);
-        renderPetgaChips(result.chips);
-      }, 350);
+      typing.remove();
+      const result = localSmartPetga(text);
+      applyExtracted(result.extracted);
+      petgaHistory.push({ role: 'user', text }, { role: 'bot', text: result.reply });
+      appendBubble(log, 'bot', result.reply);
+      renderPetgaChips(result.chips);
     }
 
     function applyExtracted(ext) {
