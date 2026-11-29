@@ -5,16 +5,16 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
 
-  // Aceita qualquer um desses nomes de variável na Vercel
+  // Aceita OPENAI_API_KEY ou AI_API_KEY nas variáveis da Vercel
   const apiKey =
+    process.env.OPENAI_API_KEY ||
+    process.env.AI_API_KEY ||
     process.env.GROQ_API_KEY ||
     process.env.GROK_API_KEY ||
-    process.env.XAI_API_KEY ||
-    process.env.AI_API_KEY ||
-    process.env.GEMINI_API_KEY;
+    process.env.XAI_API_KEY;
 
   if (!apiKey) {
-    return res.status(500).json({ error: 'Chave API não encontrada nas variáveis da Vercel.' });
+    return res.status(500).json({ error: 'Chave OPENAI_API_KEY não configurada na Vercel.' });
   }
 
   const { message, history = [], currentData = {}, availableDates = [] } = req.body || {};
@@ -56,12 +56,16 @@ Responda SOMENTE com JSON válido neste formato exato:
 }`;
 
   try {
-    const isXai = apiKey.startsWith('xai-');
-    const url = isXai
-      ? 'https://api.x.ai/v1/chat/completions'
-      : 'https://api.groq.com/openai/v1/chat/completions';
+    let url = 'https://api.openai.com/v1/chat/completions';
+    let model = 'gpt-6-luna';
 
-    const model = isXai ? 'grok-4.7' : 'openai/gpt-oss-120b';
+    if (apiKey.startsWith('gsk_')) {
+      url = 'https://api.groq.com/openai/v1/chat/completions';
+      model = 'openai/gpt-oss-120b';
+    } else if (apiKey.startsWith('xai-')) {
+      url = 'https://api.x.ai/v1/chat/completions';
+      model = 'grok-4.7';
+    }
 
     const messages = [
       { role: 'system', content: systemPrompt },
@@ -81,7 +85,6 @@ Responda SOMENTE com JSON válido neste formato exato:
       body: JSON.stringify({
         model,
         messages,
-        temperature: 0.35,
         response_format: { type: 'json_object' }
       })
     });
@@ -90,10 +93,9 @@ Responda SOMENTE com JSON válido neste formato exato:
     let rawText = data?.choices?.[0]?.message?.content || '';
 
     if (!rawText) {
-      return res.status(502).json({ error: 'Sem resposta da IA', detail: data });
+      return res.status(502).json({ error: 'Sem resposta da OpenAI', detail: data });
     }
 
-    // Limpa eventual ```json ... ``` caso o modelo envie cercas de código
     rawText = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
 
     let parsed;
@@ -105,6 +107,6 @@ Responda SOMENTE com JSON válido neste formato exato:
 
     return res.status(200).json(parsed);
   } catch (err) {
-    return res.status(500).json({ error: 'Erro ao conectar na API Groq/Grok.' });
+    return res.status(500).json({ error: 'Erro ao conectar na OpenAI.' });
   }
 }
