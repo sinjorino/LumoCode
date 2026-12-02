@@ -193,7 +193,7 @@
 
     .hero h1 { font-size: clamp(1.9rem, 4.4vw, 3.3rem); line-height: 1.1; font-weight: 800; max-width: 820px; margin: 0 auto 14px; }
     .hero h1 span { background: linear-gradient(120deg, var(--green-700), var(--brown-700)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { font-size: clamp(0.95rem, 1.5vw, 1.08rem); color: var(--brown-500); max-width: 590px; margin: 0 auto 22px; }
+    .hero p { font-size: clamp(0.95rem, 1.5vw, 1.08rem); color: var(--brown-500); max-width: 620px; margin: 0 auto 22px; }
     .hero-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
     /* ================= SECTIONS ================= */
@@ -343,27 +343,28 @@
     .in-field { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--brown-border); background: var(--bg-canvas); font-family: inherit; font-size: 16px; color: var(--brown-900); outline: none; }
     .in-field:focus { border-color: var(--green-700); background: #fff; }
 
-    /* ================= ESTÚDIO + ANIMAÇÕES + ESTILOS VARIADOS + TRYLINER.TECH ================= */
+    /* ================= ESTÚDIO DE DEMONSTRAÇÃO (ROLAGEM ÚNICA GARANTIDA) ================= */
     .studio-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(18, 14, 12, 0.78);
+      background: rgba(18, 14, 12, 0.82);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       z-index: 300;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
     .studio-backdrop.open { display: flex; }
 
     .studio-shell {
       width: 100%;
-      max-width: 1180px;
-      height: min(92vh, 820px);
+      max-width: 1200px;
+      height: 92vh;
+      max-height: 92vh;
       background: #1B1715;
-      border-radius: 26px;
+      border-radius: 24px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55);
       display: flex;
@@ -389,40 +390,51 @@
     .studio-icon-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer; display: grid; place-items: center; font-weight: 700; }
     .studio-icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
 
-    .viewport-stage { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; background: #141210; }
-    .viewport-frame { width: 100%; min-height: 100%; background: #fff; transition: max-width 0.35s var(--ease); }
+    /* Único container de rolagem: evita travar no celular e no modo Celular */
+    .viewport-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      background: #12100E;
+    }
+
+    .viewport-frame {
+      width: 100%;
+      height: auto;
+      background: #fff;
+      overflow-x: clip;
+    }
 
     .viewport-frame.mobile-frame {
       width: 100%;
       max-width: 390px;
-      height: calc(100% - 28px);
-      min-height: 0;
-      margin: 14px auto;
+      height: auto;
+      margin: 16px auto;
       border-radius: 36px;
       border: 8px solid #2C2724;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
+      overflow-x: clip;
+      overflow-y: visible;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
     }
 
-    /* Utilitários das 12 demos */
-    .ds-page { font-family: 'Inter', -apple-system, sans-serif; min-height: 100%; position: relative; }
+    /* Sistema Interno das 12 Demos */
+    .ds-page { font-family: 'Inter', -apple-system, sans-serif; position: relative; overflow-x: clip; }
     .ds-mono { font-family: 'JetBrains Mono', monospace; }
     .ds-inner { max-width: 1020px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
     .ds-nav { position: sticky; top: 0; z-index: 30; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); flex-wrap: wrap; }
     .ds-nav-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
     .ds-nav-tabs::-webkit-scrollbar { display: none; }
-    .ds-nav-btn { border: none; background: transparent; color: inherit; padding: 7px 14px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; cursor: pointer; opacity: 0.72; white-space: nowrap; transition: all 0.25s ease; }
+    .ds-nav-btn { border: none; background: transparent; color: inherit; padding: 7px 14px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; cursor: pointer; opacity: 0.74; white-space: nowrap; transition: all 0.25s ease; }
     .ds-nav-btn:hover { opacity: 1; }
-    .ds-nav-btn.active { opacity: 1; background: rgba(128, 128, 128, 0.18); }
-
-    /* Variantes de barra reta (sharp) */
+    .ds-nav-btn.active { opacity: 1; background: rgba(128, 128, 128, 0.2); }
     .ds-sharp-btn { border-radius: 4px !important; }
     .ds-rect-btn { border-radius: 0px !important; }
 
     .ds-subpage { display: none; }
-    .ds-subpage.active { display: block; animation: dsPageIn 0.38s var(--ease); }
+    .ds-subpage.active { display: block; animation: dsPageIn 0.36s var(--ease); }
 
     @keyframes dsPageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes dsFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
@@ -433,62 +445,55 @@
     @keyframes dsPulseBreath { 0%, 100% { transform: scale(0.95); opacity: 0.35; } 50% { transform: scale(1.12); opacity: 0.7; } }
 
     .ds-bg-grid-anim {
-      background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
       background-size: 40px 40px;
       animation: dsGridMove 8s linear infinite;
     }
-
     .ds-bg-dots-anim {
       background-image: radial-gradient(rgba(31, 87, 66, 0.16) 1.2px, transparent 1.2px);
       background-size: 24px 24px;
       animation: dsGridMove 14s linear infinite;
     }
+    .ds-eq-bar { width: 4px; background: #D946EF; border-radius: 2px; transform-origin: bottom; animation: dsEq 0.9s ease-in-out infinite; }
 
-    .ds-eq-bar { width: 4px; background: #10B981; border-radius: 2px; transform-origin: bottom; animation: dsEq 0.9s ease-in-out infinite; }
+    .ds-split-shell { display: grid; grid-template-columns: 265px 1fr; }
+    .ds-sidebar { padding: 28px 22px; display: flex; flex-direction: column; justify-content: space-between; }
 
-    /* Layout Split Sidebar */
-    .ds-split-shell { display: grid; grid-template-columns: 270px 1fr; min-height: 100%; }
-    .ds-sidebar { padding: 28px 22px; display: flex; flex-direction: column; justify-content: space-between; position: sticky; top: 0; height: 100%; }
-
-    .ds-sec { padding: 42px 0; }
-    .ds-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: center; }
+    .ds-sec { padding: 44px 0; }
+    .ds-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; align-items: center; }
     .ds-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .ds-btn { border: none; cursor: pointer; font-family: inherit; font-weight: 600; transition: all 0.2s; }
     .ds-btn:active { transform: scale(0.97); }
-    .ds-footer { padding: 28px 24px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: relative; z-index: 2; }
+    .ds-footer { padding: 30px 24px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: relative; z-index: 2; }
 
-    /* ULTRA: TRYLINER.TECH + LIQUID GLASS */
-    .lg-canvas { position: relative; overflow: hidden; min-height: 100%; }
+    .lg-canvas { position: relative; overflow-x: clip; overflow-y: visible; }
     .lg-orb-a, .lg-orb-b { position: absolute; border-radius: 50%; filter: blur(75px); pointer-events: none; z-index: 0; animation: dsOrbDrift 12s ease-in-out infinite; }
-    .liner-card {
-      background: rgba(16, 18, 20, 0.72);
+    .tech-panel {
+      background: rgba(15, 18, 28, 0.76);
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 10px; /* Barras mais retas estilo tryliner.tech */
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
-    .lg-glass-light {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46));
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+    .frosted-panel {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.52));
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.95);
     }
 
-    /* Mapas Interativos SVG */
     .ds-map-box { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(128,128,128,0.22); }
     .ds-map-pin { cursor: pointer; transition: transform 0.2s; }
     .ds-map-pin:hover { transform: translateY(-3px); }
 
-    /* Adaptação automática na moldura 390px do modo Celular */
     .mobile-frame .ds-inner { padding: 0 16px; }
     .mobile-frame .ds-nav { padding: 12px 14px; }
     .mobile-frame .ds-split-shell { grid-template-columns: 1fr !important; }
-    .mobile-frame .ds-sidebar { position: relative; height: auto; }
     .mobile-frame .ds-grid-2, .mobile-frame .ds-grid-3 { grid-template-columns: 1fr !important; }
-    .mobile-frame .ds-sec { padding: 28px 0; }
-    .mobile-frame h1 { font-size: 1.75rem !important; }
+    .mobile-frame .ds-sec { padding: 30px 0; }
+    .mobile-frame h1 { font-size: 1.72rem !important; }
 
     /* ================= MODAL CONFIRMAÇÃO ================= */
     .modal-bg { position: fixed; inset: 0; background: rgba(35, 26, 22, 0.45); backdrop-filter: blur(6px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
@@ -521,10 +526,9 @@
       .demo-card { min-width: 84vw; scroll-snap-align: center; }
 
       .studio-backdrop { padding: 0; }
-      .studio-shell { height: 100dvh; border-radius: 0; border: none; }
+      .studio-shell { height: 100dvh; max-height: 100dvh; border-radius: 0; border: none; }
       .hide-mobile { display: none !important; }
       .ds-split-shell { grid-template-columns: 1fr !important; }
-      .ds-sidebar { position: relative; height: auto; }
       .ds-grid-2, .ds-grid-3 { grid-template-columns: 1fr !important; }
       .ds-inner { padding: 0 16px; }
     }
@@ -532,42 +536,27 @@
 </head>
 <body>
 
-  <!-- LOGO ESFERA LIQUID GLASS NA PALETA DO SITE -->
+  <!-- LOGO ESFERA NA PALETA DO SITE -->
   <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
     <defs>
       <clipPath id="lumoOrbClip"><circle cx="50" cy="50" r="46"/></clipPath>
       <radialGradient id="lumoOrbBase" cx="32%" cy="28%" r="75%">
-        <stop offset="0%" stop-color="#348E6C"/>
-        <stop offset="48%" stop-color="#163C2E"/>
-        <stop offset="100%" stop-color="#231A16"/>
+        <stop offset="0%" stop-color="#348E6C"/><stop offset="48%" stop-color="#163C2E"/><stop offset="100%" stop-color="#231A16"/>
       </radialGradient>
       <linearGradient id="lumoDeepWave" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#1F5742" stop-opacity="0.75"/>
-        <stop offset="100%" stop-color="#231A16" stop-opacity="0.9"/>
+        <stop offset="0%" stop-color="#1F5742" stop-opacity="0.75"/><stop offset="100%" stop-color="#231A16" stop-opacity="0.9"/>
       </linearGradient>
       <linearGradient id="lumoWaveShine" x1="0%" y1="50%" x2="100%" y2="50%">
-        <stop offset="0%" stop-color="#E5F1EC" stop-opacity="0.2"/>
-        <stop offset="35%" stop-color="#FAF8F5" stop-opacity="0.92"/>
-        <stop offset="70%" stop-color="#E5F1EC" stop-opacity="0.75"/>
-        <stop offset="100%" stop-color="#FAF8F5" stop-opacity="0.35"/>
+        <stop offset="0%" stop-color="#E5F1EC" stop-opacity="0.2"/><stop offset="35%" stop-color="#FAF8F5" stop-opacity="0.92"/><stop offset="70%" stop-color="#E5F1EC" stop-opacity="0.75"/><stop offset="100%" stop-color="#FAF8F5" stop-opacity="0.35"/>
       </linearGradient>
       <linearGradient id="lumoWaveWarm" x1="0%" y1="50%" x2="100%" y2="50%">
-        <stop offset="0%" stop-color="#F1ECE6" stop-opacity="0.18"/>
-        <stop offset="45%" stop-color="#FAF8F5" stop-opacity="0.88"/>
-        <stop offset="80%" stop-color="#F1ECE6" stop-opacity="0.65"/>
-        <stop offset="100%" stop-color="#348E6C" stop-opacity="0.25"/>
+        <stop offset="0%" stop-color="#F1ECE6" stop-opacity="0.18"/><stop offset="45%" stop-color="#FAF8F5" stop-opacity="0.88"/><stop offset="80%" stop-color="#F1ECE6" stop-opacity="0.65"/><stop offset="100%" stop-color="#348E6C" stop-opacity="0.25"/>
       </linearGradient>
       <radialGradient id="lumoBubbleGlass" cx="35%" cy="30%" r="70%">
-        <stop offset="0%" stop-color="#FAF8F5" stop-opacity="0.22"/>
-        <stop offset="60%" stop-color="#1F5742" stop-opacity="0.15"/>
-        <stop offset="88%" stop-color="#E5F1EC" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="#FAF8F5" stop-opacity="0.85"/>
+        <stop offset="0%" stop-color="#FAF8F5" stop-opacity="0.22"/><stop offset="60%" stop-color="#1F5742" stop-opacity="0.15"/><stop offset="88%" stop-color="#E5F1EC" stop-opacity="0.45"/><stop offset="100%" stop-color="#FAF8F5" stop-opacity="0.85"/>
       </radialGradient>
       <linearGradient id="lumoRimGrad" x1="15%" y1="10%" x2="85%" y2="90%">
-        <stop offset="0%" stop-color="#FAF8F5" stop-opacity="0.9"/>
-        <stop offset="45%" stop-color="#348E6C" stop-opacity="0.55"/>
-        <stop offset="75%" stop-color="#F1ECE6" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="#FAF8F5" stop-opacity="0.85"/>
+        <stop offset="0%" stop-color="#FAF8F5" stop-opacity="0.9"/><stop offset="45%" stop-color="#348E6C" stop-opacity="0.55"/><stop offset="75%" stop-color="#F1ECE6" stop-opacity="0.45"/><stop offset="100%" stop-color="#FAF8F5" stop-opacity="0.85"/>
       </linearGradient>
       <filter id="lumoBlurSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
 
@@ -597,7 +586,7 @@
   <nav class="navbar">
     <a href="#" class="logo"><div class="logo-badge"><svg><use href="#lumoLogoSvg"/></svg></div>LumoCode</a>
     <ul class="nav-links">
-      <li><a href="#sobre">Sobre nós</a></li>
+      <li><a href="#sobre">O que fazemos</a></li>
       <li><a href="#demos">12 Demonstrações</a></li>
       <li><a href="#planos">Planos</a></li>
       <li><a href="#agendar">Petga IA</a></li>
@@ -610,22 +599,22 @@
 
   <!-- MENU MOBILE -->
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#sobre" onclick="toggleMobileMenu()">LumoCode × Sinjorino</a>
+    <a href="#sobre" onclick="toggleMobileMenu()">O que a LumoCode oferece</a>
     <a href="#demos" onclick="toggleMobileMenu()">12 Sites Completos (Demos)</a>
     <a href="#planos" onclick="toggleMobileMenu()">4 Planos (R$ 250 a R$ 1.000)</a>
     <a href="#agendar" onclick="toggleMobileMenu()">Agendar com a Petga</a>
   </div>
 
-  <!-- HERO -->
+  <!-- HERO (SLOGAN E TEXTO SOBRE O QUE A EMPRESA OFERECE) -->
   <header class="hero">
     <div class="hero-glow"></div>
     <div class="container">
       <div class="hero-emblem"><svg><use href="#lumoLogoSvg"/></svg></div>
-      <div class="slogan-pill"><span class="status-dot"></span>LumoCode × Sinjorino • Ecossistema Web &amp; IA</div>
+      <div class="slogan-pill"><span class="status-dot"></span>Criação de Sites, Domínio Próprio &amp; Inteligência Artificial</div>
       <h1><span>O preço mais acessível do mercado,</span> com qualidade excepcional.</h1>
-      <p>Design nível Big Tech criado pela <strong>LumoCode</strong> em conjunto com a inteligência da <strong>Sinjorino</strong> — navegue por <strong>12 sites com estilos, mapas e animações únicas</strong>.</p>
+      <p>Criamos sites rápidos, responsivos e sob medida para o seu negócio — com design profissional, mapas interativos, domínio próprio e assistente de IA 24h a partir de <strong>R$ 250</strong>.</p>
       <div class="hero-actions">
-        <a href="#demos" class="btn btn-primary">Explorar 12 Sites ao Vivo</a>
+        <a href="#demos" class="btn btn-primary">Testar 12 Sites Completos</a>
         <a href="#agendar" class="btn btn-secondary">Agendar com a Petga</a>
       </div>
     </div>
@@ -637,17 +626,17 @@
       <div class="about-grid">
         <div class="about-card">
           <div>
-            <span class="eyebrow">Quem Somos</span>
-            <h2>LumoCode e Sinjorino unidas para tirar sua ideia do papel.</h2>
+            <span class="eyebrow">O Que Entregamos</span>
+            <h2>Sites pensados para gerar clientes, sem mensalidades abusivas.</h2>
             <p class="about-text">
-              A <strong>LumoCode</strong> cria sites rápidos, responsivos e com acabamento de nível Big Tech. Trabalhamos em conjunto com a <strong>Sinjorino</strong>, nossa parceira real de Inteligência Artificial, para entregar desde páginas essenciais até sistemas completos no padrão <em>Liquid Glass</em> com atendimento automático.
+              A <strong>LumoCode</strong> desenvolve páginas e portfólios de alto impacto visual com entrega ágil e pagamento único de criação. Em conjunto com a <strong>Sinjorino</strong>, levamos Inteligência Artificial e automação de atendimento para empresas de todos os tamanhos.
             </p>
-            <p class="about-text">Nosso lema guia cada projeto: <strong>o preço mais acessível do mercado, com qualidade excepcional.</strong></p>
+            <p class="about-text">Nosso compromisso é claro: <strong>o preço mais acessível do mercado, com qualidade excepcional.</strong></p>
           </div>
           <div class="pillars">
-            <div class="pillar"><strong>Estilos Variados</strong><span>Do minimalismo reto ao Liquid Glass com animações no fundo.</span></div>
-            <div class="pillar"><strong>Motor Sinjorino</strong><span>Referência Plus e integração direta com IA 24h no Ultra.</span></div>
-            <div class="pillar"><strong>Petga Inteligente</strong><span>Nossa assistente analisa sua ideia e organiza tudo.</span></div>
+            <div class="pillar"><strong>Design Sob Medida</strong><span>Layouts variados, animações suaves e adaptação total para celular.</span></div>
+            <div class="pillar"><strong>Domínio &amp; SEO</strong><span>Endereço oficial .com.br, certificado SSL e presença no Google.</span></div>
+            <div class="pillar"><strong>Atendimento IA</strong><span>Integração com a Sinjorino IA 24h e triagem rápida com a Petga.</span></div>
           </div>
         </div>
 
@@ -677,14 +666,14 @@
           <span class="eyebrow">Estúdio de Demonstração</span>
           <h2>12 sites completos — 3 de cada plano</h2>
         </div>
-        <p>Cada site tem layout próprio: cantos retos, minimalistas, mapas interativos, fundos animados, estilo <strong>Sinjorino (Plus)</strong> e padrão <strong>tryliner.tech + Liquid Glass (Ultra)</strong>!</p>
+        <p>Explore páginas ricas com portfólio, imagens, mapas, fundos animados, recursos interativos e paletas de cores distintas para cada negócio.</p>
       </div>
 
       <div class="demo-tabs">
-        <button class="demo-tab active" onclick="filterDemos('Base', this)">Base <span>R$ 250 • 3</span></button>
-        <button class="demo-tab" onclick="filterDemos('Base Dominium', this)">Base Dominium <span>R$ 350 • 3</span></button>
-        <button class="demo-tab" onclick="filterDemos('Plus', this)">Plus (Sinjorino &amp; Mapas) <span>R$ 500 • 3</span></button>
-        <button class="demo-tab" onclick="filterDemos('Ultra', this)">Ultra (TryLiner &amp; Liquid Glass) <span>R$ 1.000 • 3</span></button>
+        <button class="demo-tab active" onclick="filterDemos('Base', this)">Base <span>R$ 250 • 3 sites</span></button>
+        <button class="demo-tab" onclick="filterDemos('Base Dominium', this)">Base Dominium <span>R$ 350 • 3 sites</span></button>
+        <button class="demo-tab" onclick="filterDemos('Plus', this)">Plus (Sinjorino &amp; Mapas) <span>R$ 500 • 3 sites</span></button>
+        <button class="demo-tab" onclick="filterDemos('Ultra', this)">Ultra (Completo + IA) <span>R$ 1.000 • 3 sites</span></button>
       </div>
 
       <div class="demos-grid" id="demosGrid"></div>
@@ -706,7 +695,7 @@
         <div class="plan">
           <div>
             <h3>Base</h3>
-            <p class="sub">Para começar com elegância</p>
+            <p class="sub">Presença digital rápida e moderna</p>
             <div class="price-row"><span>R$</span><strong>250</strong></div>
             <ul>
               <li><span class="chk">✓</span> Site responsivo moderno</li>
@@ -740,7 +729,7 @@
             <p class="sub">Design profissional + animações</p>
             <div class="price-row"><span>R$</span><strong>500</strong></div>
             <ul>
-              <li><span class="chk">✓</span> <strong>Design sob medida (nível Sinjorino)</strong></li>
+              <li><span class="chk">✓</span> <strong>Design sob medida (padrão Sinjorino)</strong></li>
               <li><span class="chk">✓</span> <strong>Domínio próprio (1 ano)</strong></li>
               <li><span class="chk">✓</span> Múltiplas páginas, mapas e animações</li>
               <li><span class="chk">✓</span> SEO otimizado + formulário</li>
@@ -750,14 +739,14 @@
         </div>
 
         <div class="plan ultra">
-          <span class="badge-top">TryLiner + Liquid Glass + IA</span>
+          <span class="badge-top">Pacote Completo + IA</span>
           <div>
             <h3>Ultra</h3>
-            <p class="sub">Tudo que um site pro oferece</p>
+            <p class="sub">Tudo que um site profissional oferece</p>
             <div class="price-row"><span>R$</span><strong>1.000</strong></div>
             <ul>
-              <li><span class="chk">✓</span> Arquitetura Big Tech / Liquid Glass</li>
-              <li><span class="chk">✓</span> <strong>Assistente Sinjorino IA integrado</strong></li>
+              <li><span class="chk">✓</span> Design de estúdio com painéis translúcidos</li>
+              <li><span class="chk">✓</span> <strong>Assistente Sinjorino IA integrado 24h</strong></li>
               <li><span class="chk">✓</span> <strong>Domínio próprio por 2 anos</strong></li>
               <li><span class="chk">✓</span> SEO avançado, Analytics e suporte</li>
             </ul>
@@ -784,7 +773,6 @@
           </div>
         </div>
 
-        <!-- MODO 1: PETGA INTELIGENTE -->
         <div id="petgaPanel" class="booking-grid">
           <div class="brief-summary">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
@@ -792,7 +780,7 @@
               <span style="font-size:0.72rem; background:var(--green-100); color:var(--green-900); padding:3px 9px; border-radius:99px; font-weight:700;" id="petgaStatusTag">Petga IA</span>
             </div>
             <p style="font-size:0.82rem; color:var(--brown-500); margin-bottom:14px;">
-              A Petga analisa o sentido do que você escreve, responde dúvidas e só registra dados válidos no seu resumo.
+              A Petga analisa suas respostas, tira dúvidas e envia seu resumo organizado direto para nossa equipe.
             </p>
 
             <div class="brief-item"><span>Nome</span><strong id="bName">Aguardando...</strong></div>
@@ -805,7 +793,6 @@
             <div id="petgaSendBox" style="margin-top:14px; display:none;">
               <a id="petgaZapLink" href="#" target="_blank" class="btn btn-primary" style="width:100%;">Enviar para o WhatsApp ↗</a>
             </div>
-
             <button type="button" class="btn btn-secondary btn-sm" style="width:100%; margin-top:10px;" onclick="restartPetga()">Recomeçar conversa</button>
           </div>
 
@@ -831,7 +818,6 @@
           </div>
         </div>
 
-        <!-- MODO 2: FORMULÁRIO RÁPIDO -->
         <div id="formPanel" class="booking-grid" style="display:none;">
           <div>
             <p style="font-size:0.88rem; color:var(--brown-500); margin-bottom:10px;">Selecione o plano e envie direto para o nosso WhatsApp:</p>
@@ -863,10 +849,10 @@
             <div class="inputs-2">
               <input type="text" class="in-field" id="cProject" required placeholder="Qual é seu projeto?" />
               <select class="in-field" id="cStyle">
-                <option value="Minimalista Apple">Estilo: Minimalista Apple</option>
-                <option value="TryLiner / Tech Reto">Estilo: TryLiner / Tech Reto</option>
+                <option value="Minimalista">Estilo: Minimalista</option>
+                <option value="Barras Retas / Técnico">Estilo: Barras Retas / Técnico</option>
                 <option value="Clássico e Elegante">Estilo: Clássico e Elegante</option>
-                <option value="Liquid Glass">Estilo: Liquid Glass</option>
+                <option value="Moderno Translúcido">Estilo: Moderno Translúcido</option>
               </select>
             </div>
             <button type="submit" class="btn btn-primary" style="width:100%; padding:14px;">Confirmar Agendamento</button>
@@ -945,145 +931,184 @@
         btn.parentElement.querySelectorAll('.ds-nav-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
       }
-      root.scrollTop = 0;
       document.getElementById('viewportStage').scrollTop = 0;
     };
 
+    // Gerador de imagens/ilustrações vetoriais estilizadas para deixar cada demo rica em mídia
+    function mkArt(c1, c2, acc, label, motif) {
+      const shapes = {
+        arch: `<path d="M25 110 L85 35 L145 75 L195 25 L235 110 Z" fill="${acc}" opacity="0.25"/><rect x="65" y="45" width="70" height="65" fill="none" stroke="${acc}" stroke-width="2"/><circle cx="195" cy="34" r="14" fill="${acc}" opacity="0.7"/>`,
+        wave: `<path d="M0 80 Q65 30 130 75 T260 60 L260 120 L0 120 Z" fill="${acc}" opacity="0.28"/><circle cx="185" cy="42" r="24" fill="${acc}" opacity="0.5"/>`,
+        grid: `<path d="M30 20 H230 M30 50 H230 M30 80 H230 M80 10 V110 M160 10 V110" stroke="${acc}" stroke-opacity="0.3"/><circle cx="160" cy="50" r="20" fill="${acc}" opacity="0.65"/>`,
+        floral: `<circle cx="95" cy="60" r="26" fill="${acc}" opacity="0.3"/><circle cx="145" cy="52" r="32" fill="${acc}" opacity="0.45"/><path d="M120 115 Q120 70 145 52" stroke="${acc}" stroke-width="3" fill="none"/>`
+      }[motif] || '';
+      return `
+        <div style="border-radius:12px; overflow:hidden; background:linear-gradient(135deg,${c1},${c2}); position:relative; height:125px; display:flex; align-items:flex-end; padding:12px;">
+          <svg viewBox="0 0 260 120" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;">${shapes}</svg>
+          <span style="position:relative; z-index:2; background:rgba(0,0,0,0.45); color:#fff; backdrop-filter:blur(6px); padding:4px 10px; border-radius:99px; font-size:0.7rem; font-weight:700;">${label}</span>
+        </div>`;
+    }
+
+    function mkReview(bg, border, txtColor, quote, author) {
+      return `<div style="background:${bg}; border:1px solid ${border}; padding:18px; border-radius:12px;"><p style="font-size:0.84rem; color:${txtColor}; margin-bottom:8px;">“${quote}”</p><strong style="font-size:0.78rem; opacity:0.8;">— ${author}</strong></div>`;
+    }
+
     // =========================================================================
-    // 12 SITES COMPLETOS: ESTILOS VARIADOS, BARRAS RETAS, MAPAS, FUNDOS ANIMADOS,
-    // SINJORINO NO PLUS E TRYLINER.TECH + LIQUID GLASS NO ULTRA!
+    // 12 SITES COMPLETOS E GRANDES (PALETAS, IMAGENS, PORTFÓLIO E ANIMAÇÕES)
     // =========================================================================
     const demoCatalog = [
-      // ==================== 1. BASE — STUDIO KŌJI (CANTOS RETOS 0PX + SIDEBAR + MAPA) ====================
+      // ==================== 1. BASE — STUDIO KŌJI (PRETO, BRANCO & CARMESIM #DC2626) ====================
       {
         id: 'koji', plan: 'Base', price: 250, hasDomain: false,
-        title: 'Studio Kōji Barbearia', style: 'Reto Brutalista • Sidebar + Mapa',
+        title: 'Studio Kōji Barbearia', style: 'Reto Editorial • Preto & Carmesim',
         url: 'koji.lumocode.site',
-        thumbBg: 'linear-gradient(135deg, #111111, #292524)', thumbColor: '#FFFFFF',
-        thumbAccent: '#D6D3D1', desc: 'Barras 100% retas (0px), sidebar fixa preta e mapa de localização clicável.',
+        thumbBg: 'linear-gradient(135deg, #111111, #7F1D1D)', thumbColor: '#FFFFFF',
+        thumbAccent: '#FCA5A5', desc: 'Barras retas (0px), galeria de cortes, equipe, depoimentos e mapa de Pinheiros.',
         render: () => `
           <div class="ds-page ds-split-shell" style="background:#FAFAF9; color:#111;">
-            <aside class="ds-sidebar" style="background:#111111; color:#fff; border-right:2px solid #000;">
+            <aside class="ds-sidebar" style="background:#111111; color:#fff; border-right:3px solid #DC2626;">
               <div>
-                <div class="ds-mono" style="font-size:0.68rem; color:#A8A29E; margin-bottom:8px;">// PINHEIROS • SP</div>
+                <div class="ds-mono" style="font-size:0.68rem; color:#FCA5A5; margin-bottom:8px;">// PINHEIROS • SP</div>
                 <strong style="font-size:1.7rem; letter-spacing:0.06em; display:block; margin-bottom:18px;">KŌJI / STUDIO</strong>
                 <div style="display:flex; flex-direction:column; gap:4px; margin-bottom:22px;">
-                  <button class="ds-nav-btn ds-rect-btn active" style="text-align:left; color:#fff;" onclick="demoGo('kjP1', this)">01. Serviços</button>
-                  <button class="ds-nav-btn ds-rect-btn" style="text-align:left; color:#fff;" onclick="demoGo('kjP2', this)">02. Mapa &amp; Acesso</button>
+                  <button class="ds-nav-btn ds-rect-btn active" style="text-align:left; color:#fff;" onclick="demoGo('kjP1', this)">01. Início &amp; Cortes</button>
+                  <button class="ds-nav-btn ds-rect-btn" style="text-align:left; color:#fff;" onclick="demoGo('kjP2', this)">02. Galeria &amp; Mapa</button>
                 </div>
               </div>
-              <div style="border:1px solid rgba(255,255,255,0.22); padding:16px; border-radius:0;">
-                <div style="font-size:0.7rem; color:#A8A29E;">SELECIONADO</div>
+              <div style="border:1px solid #DC2626; padding:16px; background:rgba(220,38,38,0.08);">
+                <div style="font-size:0.7rem; color:#FCA5A5;">SERVIÇO ESCOLHIDO</div>
                 <div id="kojiPick" style="font-weight:700; margin:4px 0 12px;">Corte Signature — R$ 70</div>
-                <button class="ds-btn ds-rect-btn" onclick="alert('WhatsApp: ' + document.getElementById('kojiPick').textContent)" style="width:100%; background:#fff; color:#111; padding:11px; font-size:0.82rem;">RESERVAR NO ZAP ↗</button>
+                <button class="ds-btn ds-rect-btn" onclick="alert('WhatsApp: ' + document.getElementById('kojiPick').textContent)" style="width:100%; background:#DC2626; color:#fff; padding:11px; font-size:0.82rem;">RESERVAR AGORA ↗</button>
               </div>
             </aside>
             <main style="padding:32px 26px;">
               <div id="kjP1" class="ds-subpage active">
-                <h1 style="font-size:2.3rem; line-height:1.03; margin-bottom:10px;">Corte arquitetônico sem curvas desnecessárias.</h1>
-                <p style="color:#57534E; font-size:0.92rem; margin-bottom:20px;">Visual suíço com barras retas. Clique em qualquer linha para selecionar.</p>
+                <div class="ds-grid-2" style="margin-bottom:28px;">
+                  <div>
+                    <span style="background:#DC2626; color:#fff; padding:4px 10px; font-size:0.72rem; font-weight:700;">VISAGISMO JAPONÊS</span>
+                    <h1 style="font-size:2.3rem; line-height:1.03; margin:12px 0;">Corte arquitetônico com precisão milimétrica.</h1>
+                    <p style="color:#57534E; font-size:0.92rem;">Ambiente silencioso, toalha quente e pontualidade rigorosa no coração de Pinheiros.</p>
+                  </div>
+                  ${mkArt('#111111','#7F1D1D','#FCA5A5','Ambiente Kōji • Sala Privativa','arch')}
+                </div>
                 <div style="display:flex; gap:6px; margin-bottom:14px;">
                   <button class="ds-btn ds-rect-btn" onclick="kojiFilter('all', this)" style="padding:8px 16px; background:#111; color:#fff; font-size:0.8rem;">Todos</button>
                   <button class="ds-btn ds-rect-btn" onclick="kojiFilter('corte', this)" style="padding:8px 16px; background:#E7E5E4; color:#111; font-size:0.8rem;">Cabelo</button>
                   <button class="ds-btn ds-rect-btn" onclick="kojiFilter('barba', this)" style="padding:8px 16px; background:#E7E5E4; color:#111; font-size:0.8rem;">Barba</button>
                 </div>
-                <div style="display:grid; border-top:2px solid #111;">
-                  <div class="koji-item" data-t="corte" onclick="document.getElementById('kojiPick').textContent='Corte Signature — R$ 70'" style="cursor:pointer; background:#fff; border-bottom:1px solid #D6D3D1; padding:16px 12px; display:flex; justify-content:space-between;"><div><strong>Corte Signature</strong><div style="font-size:0.8rem; color:#78716C;">Visagismo e lavagem • 45 min</div></div><strong>R$ 70</strong></div>
-                  <div class="koji-item" data-t="barba" onclick="document.getElementById('kojiPick').textContent='Barba Terapia — R$ 55'" style="cursor:pointer; background:#fff; border-bottom:1px solid #D6D3D1; padding:16px 12px; display:flex; justify-content:space-between;"><div><strong>Barba Terapia</strong><div style="font-size:0.8rem; color:#78716C;">Toalha quente e navalha • 35 min</div></div><strong>R$ 55</strong></div>
+                <div style="display:grid; border-top:2px solid #111; margin-bottom:28px;">
+                  <div class="koji-item" data-t="corte" onclick="document.getElementById('kojiPick').textContent='Corte Signature — R$ 70'" style="cursor:pointer; background:#fff; border-bottom:1px solid #D6D3D1; padding:16px 12px; display:flex; justify-content:space-between;"><div><strong>Corte Signature</strong><div style="font-size:0.8rem; color:#78716C;">Visagismo, lavagem e finalização • 45 min</div></div><strong>R$ 70</strong></div>
+                  <div class="koji-item" data-t="barba" onclick="document.getElementById('kojiPick').textContent='Barba Terapia — R$ 55'" style="cursor:pointer; background:#fff; border-bottom:1px solid #D6D3D1; padding:16px 12px; display:flex; justify-content:space-between;"><div><strong>Barba Terapia</strong><div style="font-size:0.8rem; color:#78716C;">Toalha quente, ozônio e navalha • 35 min</div></div><strong>R$ 55</strong></div>
                   <div class="koji-item" data-t="corte" onclick="document.getElementById('kojiPick').textContent='Combo Kōji — R$ 110'" style="cursor:pointer; background:#fff; border-bottom:2px solid #111; padding:16px 12px; display:flex; justify-content:space-between;"><div><strong>Combo Kōji Completo</strong><div style="font-size:0.8rem; color:#78716C;">Corte + Barba + Espresso • 75 min</div></div><strong>R$ 110</strong></div>
+                </div>
+                <h3 style="margin-bottom:12px;">Avaliações dos Clientes</h3>
+                <div class="ds-grid-2">
+                  ${mkReview('#fff','#E7E5E4','#444','Melhor corte de tesoura que já fiz em SP. Pontualidade absurda.','Lucas F.')}
+                  ${mkReview('#fff','#E7E5E4','#444','A barba terapia com ozônio vale cada centavo. Ambiente nota 10.','Rodrigo M.')}
                 </div>
               </div>
               <div id="kjP2" class="ds-subpage">
-                <h2 style="font-size:1.9rem; margin-bottom:12px;">Localização — Pinheiros</h2>
+                <h2 style="font-size:1.9rem; margin-bottom:14px;">Portfólio de Cortes</h2>
+                <div class="ds-grid-3" style="margin-bottom:26px;">
+                  ${mkArt('#1C1917','#44403C','#DC2626','Crop Texturizado','grid')}
+                  ${mkArt('#27272A','#7F1D1D','#FCA5A5','Executive Contour','arch')}
+                  ${mkArt('#111111','#3F3F46','#FFFFFF','Mid Fade + Barba','wave')}
+                </div>
+                <h2 style="font-size:1.7rem; margin-bottom:12px;">Localização — Pinheiros</h2>
                 <div class="ds-map-box" style="border-radius:0; background:#EAE8E3; padding:16px;">
                   <svg viewBox="0 0 400 170" style="width:100%; height:170px; display:block;">
-                    <rect width="400" height="170" fill="#EAE8E3"/>
-                    <path d="M0 55 H400 M0 120 H400 M120 0 V170 M275 0 V170" stroke="#D6D3D1" stroke-width="8"/>
-                    <path d="M0 120 L400 35" stroke="#fff" stroke-width="5"/>
-                    <g class="ds-map-pin" onclick="document.getElementById('kjMapNote').textContent='📍 Studio Kōji: Rua dos Pinheiros, 840 (Convênio estacionamento ao lado)'">
-                      <circle cx="210" cy="78" r="14" fill="#111"/><text x="210" y="83" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">K</text>
-                    </g>
-                    <g class="ds-map-pin" onclick="document.getElementById('kjMapNote').textContent='🚇 Metrô Fradique Coutinho: 4 min a pé pela Rua dos Pinheiros'">
-                      <rect x="295" y="102" width="24" height="24" fill="#2563EB"/><text x="307" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">M</text>
-                    </g>
+                    <rect width="400" height="170" fill="#EAE8E3"/><path d="M0 55 H400 M0 120 H400 M120 0 V170 M275 0 V170" stroke="#D6D3D1" stroke-width="8"/><path d="M0 120 L400 35" stroke="#fff" stroke-width="5"/>
+                    <g class="ds-map-pin" onclick="document.getElementById('kjMapNote').textContent='📍 Studio Kōji: Rua dos Pinheiros, 840 (Convênio estacionamento)'"><circle cx="210" cy="78" r="14" fill="#DC2626"/><text x="210" y="83" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">K</text></g>
+                    <g class="ds-map-pin" onclick="document.getElementById('kjMapNote').textContent='🚇 Metrô Fradique Coutinho: 4 min a pé'"><rect x="295" y="102" width="24" height="24" fill="#111"/><text x="307" y="118" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">M</text></g>
                   </svg>
-                  <div id="kjMapNote" style="background:#111; color:#fff; padding:10px 14px; font-size:0.82rem; margin-top:10px;">Clique nos pinos do mapa (K ou M) para ver detalhes de acesso.</div>
+                  <div id="kjMapNote" style="background:#111; color:#fff; padding:10px 14px; font-size:0.82rem; margin-top:10px;">Clique nos pinos K ou M no mapa para ver detalhes.</div>
                 </div>
               </div>
             </main>
           </div>`
       },
 
-      // ==================== 2. BASE — DRA. HELENA VAZ (ULTRA MINIMALISTA + AURA RESPIRATÓRIA) ====================
+      // ==================== 2. BASE — DRA. HELENA VAZ (SÁLVIA, CREME & TERRACOTA) ====================
       {
         id: 'helena', plan: 'Base', price: 250, hasDomain: false,
-        title: 'Dra. Helena Vaz Psicologia', style: 'Ultra Minimalista • Fundo Respiratório',
+        title: 'Dra. Helena Vaz Psicologia', style: 'Minimalista • Sálvia & Terracota',
         url: 'helenavaz.lumocode.site',
-        thumbBg: 'linear-gradient(135deg, #EAEFE9, #D4E0D4)', thumbColor: '#1E2D24',
-        thumbAccent: '#3D5A47', desc: 'Máximo minimalismo e espaço em branco, sem caixas pesadas, com aura calma animada.',
+        thumbBg: 'linear-gradient(135deg, #EAEFE9, #C8D9C8)', thumbColor: '#1E2D24',
+        thumbAccent: '#B4533C', desc: 'Fundo respiratório suave, artigos clínicos, depoimentos, seletor e FAQ completo.',
         render: () => `
-          <div class="ds-page" style="background:#F7F6F2; color:#1E2D24; overflow:hidden;">
-            <div style="position:absolute; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle,rgba(99,145,112,0.22),transparent 70%); top:-80px; right:-80px; animation:dsPulseBreath 7s ease-in-out infinite; pointer-events:none;"></div>
-            <nav class="ds-nav" style="background:rgba(247,246,242,0.85); border-bottom:1px solid #E5E3DC;">
+          <div class="ds-page" style="background:#F7F6F2; color:#1E2D24;">
+            <div style="position:absolute; width:440px; height:440px; border-radius:50%; background:radial-gradient(circle,rgba(99,145,112,0.22),transparent 70%); top:-80px; right:-80px; animation:dsPulseBreath 7s ease-in-out infinite; pointer-events:none;"></div>
+            <nav class="ds-nav" style="background:rgba(247,246,242,0.88); border-bottom:1px solid #E5E3DC;">
               <strong style="font-family:'Playfair Display',serif; font-size:1.15rem;">Helena Vaz</strong>
               <div class="ds-nav-tabs">
                 <button class="ds-nav-btn active" onclick="demoGo('hvP1', this)">Início</button>
                 <button class="ds-nav-btn" onclick="demoGo('hvP2', this)">Especialidades</button>
                 <button class="ds-nav-btn" onclick="demoGo('hvP3', this)">Dúvidas</button>
               </div>
-              <button class="ds-btn" onclick="alert('Abrindo WhatsApp!')" style="background:#2B4535; color:#fff; padding:8px 16px; border-radius:99px; font-size:0.78rem;">Agendar</button>
+              <button class="ds-btn" onclick="alert('Abrindo WhatsApp!')" style="background:#B4533C; color:#fff; padding:8px 16px; border-radius:99px; font-size:0.78rem;">Agendar</button>
             </nav>
-            <div class="ds-inner" style="max-width:660px;">
-              <div id="hvP1" class="ds-subpage active ds-sec" style="padding:64px 0;">
-                <div style="font-size:0.74rem; letter-spacing:0.14em; color:#55665B; margin-bottom:16px;">CRP 06/14820 • PSICOLOGIA CLÍNICA</div>
-                <h1 style="font-family:'Playfair Display',serif; font-size:2.55rem; line-height:1.14; font-weight:600; margin-bottom:18px;">Um espaço silencioso para se ouvir com clareza.</h1>
-                <p style="color:#55665B; font-size:1rem; margin-bottom:28px;">Sem excessos. Atendimento individual focado em ansiedade, transições de vida e equilíbrio emocional.</p>
-                <div style="display:flex; gap:12px; border-top:1px solid #DFDDD4; border-bottom:1px solid #DFDDD4; padding:16px 0; margin-bottom:18px;">
-                  <button class="ds-btn" onclick="document.getElementById('hvMod').textContent='Online via vídeo (50 min) • Brasil e exterior.'" style="background:transparent; color:#1E2D24; text-decoration:underline; font-size:0.86rem;">Atendimento Online</button>
-                  <span style="opacity:0.3;">|</span>
-                  <button class="ds-btn" onclick="document.getElementById('hvMod').textContent='Presencial em Pinheiros, SP (50 min).'" style="background:transparent; color:#55665B; font-size:0.86rem;">Presencial SP</button>
+            <div class="ds-inner" style="max-width:860px;">
+              <div id="hvP1" class="ds-subpage active">
+                <div class="ds-sec ds-grid-2">
+                  <div>
+                    <div style="font-size:0.74rem; letter-spacing:0.14em; color:#B4533C; font-weight:700; margin-bottom:12px;">CRP 06/14820 • TERAPIA COGNITIVA</div>
+                    <h1 style="font-family:'Playfair Display',serif; font-size:2.45rem; line-height:1.12; margin-bottom:14px;">Um espaço sereno para reencontrar clareza emocional.</h1>
+                    <p style="color:#55665B; font-size:0.95rem; margin-bottom:20px;">Atendimento acolhedor para adultos que buscam equilíbrio diante da ansiedade, trabalho e vínculos.</p>
+                    <div style="display:flex; gap:10px; border-top:1px solid #DFDDD4; border-bottom:1px solid #DFDDD4; padding:12px 0; margin-bottom:10px;">
+                      <button class="ds-btn" onclick="document.getElementById('hvMod').textContent='Online via vídeo criptografado (50 min).'" style="background:transparent; color:#1E2D24; text-decoration:underline; font-size:0.84rem;">Online</button>
+                      <span style="opacity:0.3;">|</span>
+                      <button class="ds-btn" onclick="document.getElementById('hvMod').textContent='Presencial em Pinheiros, SP (50 min).'" style="background:transparent; color:#55665B; font-size:0.84rem;">Presencial SP</button>
+                    </div>
+                    <div id="hvMod" style="font-size:0.84rem; color:#2B4535; font-weight:600;">Online via vídeo criptografado (50 min).</div>
+                  </div>
+                  ${mkArt('#DCE7DC','#B4533C','#FAF8F5','Consultório Acolhedor • Pinheiros','floral')}
                 </div>
-                <div id="hvMod" style="font-size:0.86rem; color:#2B4535;">Online via vídeo (50 min) • Brasil e exterior.</div>
+                <div class="ds-sec" style="padding-top:10px;">
+                  <h2 style="font-family:'Playfair Display',serif; font-size:1.65rem; margin-bottom:14px;">Publicações &amp; Leituras</h2>
+                  <div class="ds-grid-3">
+                    ${mkArt('#EAEFE9','#C8D9C8','#2B4535','Guia: Ansiedade & Sono','wave')}
+                    ${mkArt('#F5EBE6','#E5CFC5','#B4533C','Limites no Trabalho','floral')}
+                    ${mkArt('#E3E9E6','#C6D3CD','#1E2D24','Autocompaixão Diária','arch')}
+                  </div>
+                </div>
+                <div class="ds-sec" style="padding-top:0;">
+                  <div class="ds-grid-2">
+                    ${mkReview('#fff','#E5E3DC','#55665B','Senti acolhimento desde o primeiro minuto. Hoje lido com minha rotina com muito mais calma.','Paciente M.S. (Online)')}
+                    ${mkReview('#fff','#E5E3DC','#55665B','Sessões objetivas e humanas ao mesmo tempo. Recomendo de olhos fechados.','Paciente C.A. (Presencial)')}
+                  </div>
+                </div>
               </div>
               <div id="hvP2" class="ds-subpage ds-sec">
                 <h2 style="font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:18px;">Áreas de Acompanhamento</h2>
-                <div style="border-top:1px solid #DFDDD4;">
-                  <div style="padding:18px 0; border-bottom:1px solid #DFDDD4;"><strong>01. Ansiedade &amp; Sobrecarga</strong><p style="font-size:0.86rem; color:#55665B; margin-top:4px;">Estratégias gentis e baseadas em evidências.</p></div>
-                  <div style="padding:18px 0; border-bottom:1px solid #DFDDD4;"><strong>02. Carreira &amp; Burnout</strong><p style="font-size:0.86rem; color:#55665B; margin-top:4px;">Construção de limites saudáveis no trabalho.</p></div>
-                  <div style="padding:18px 0; border-bottom:1px solid #DFDDD4;"><strong>03. Autoestima &amp; Vínculos</strong><p style="font-size:0.86rem; color:#55665B; margin-top:4px;">Relações mais leves e comunicação clara.</p></div>
+                <div class="ds-grid-3">
+                  <div style="background:#fff; padding:20px; border-radius:18px; border:1px solid #E5E3DC;"><strong>01. Ansiedade &amp; Insônia</strong><p style="font-size:0.84rem; color:#55665B; margin-top:6px;">Ferramentas práticas para desacelerar pensamentos acelerados.</p></div>
+                  <div style="background:#fff; padding:20px; border-radius:18px; border:1px solid #E5E3DC;"><strong>02. Carreira &amp; Burnout</strong><p style="font-size:0.84rem; color:#55665B; margin-top:6px;">Construção de limites saudáveis sem culpa.</p></div>
+                  <div style="background:#fff; padding:20px; border-radius:18px; border:1px solid #E5E3DC;"><strong>03. Autoestima &amp; Vínculos</strong><p style="font-size:0.84rem; color:#55665B; margin-top:6px;">Comunicação assertiva e relações mais leves.</p></div>
                 </div>
               </div>
               <div id="hvP3" class="ds-subpage ds-sec">
                 <h2 style="font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:16px;">Perguntas Frequentes</h2>
                 <div style="border-top:1px solid #DFDDD4;">
-                  <div onclick="this.lastElementChild.style.display=this.lastElementChild.style.display==='none'?'block':'none'" style="cursor:pointer; padding:16px 0; border-bottom:1px solid #DFDDD4;">
-                    <div style="display:flex; justify-content:space-between; font-weight:600;"><span>Como funciona a primeira sessão?</span><span>+</span></div>
-                    <div style="display:none; font-size:0.85rem; color:#55665B; margin-top:8px;">Conversa inicial de 50 minutos para alinhar suas metas.</div>
-                  </div>
-                  <div onclick="this.lastElementChild.style.display=this.lastElementChild.style.display==='none'?'block':'none'" style="cursor:pointer; padding:16px 0; border-bottom:1px solid #DFDDD4;">
-                    <div style="display:flex; justify-content:space-between; font-weight:600;"><span>Aceita reembolso do convênio?</span><span>+</span></div>
-                    <div style="display:none; font-size:0.85rem; color:#55665B; margin-top:8px;">Sim, emitimos recibo detalhado para reembolso.</div>
-                  </div>
+                  <div onclick="this.lastElementChild.style.display=this.lastElementChild.style.display==='none'?'block':'none'" style="cursor:pointer; padding:16px 0; border-bottom:1px solid #DFDDD4;"><div style="display:flex; justify-content:space-between; font-weight:600;"><span>Como funciona a primeira sessão?</span><span>+</span></div><div style="display:none; font-size:0.85rem; color:#55665B; margin-top:8px;">Conversa inicial de 50 minutos para alinhar suas demandas.</div></div>
+                  <div onclick="this.lastElementChild.style.display=this.lastElementChild.style.display==='none'?'block':'none'" style="cursor:pointer; padding:16px 0; border-bottom:1px solid #DFDDD4;"><div style="display:flex; justify-content:space-between; font-weight:600;"><span>Aceita reembolso do convênio?</span><span>+</span></div><div style="display:none; font-size:0.85rem; color:#55665B; margin-top:8px;">Sim, emitimos recibo e nota fiscal completos.</div></div>
                 </div>
               </div>
             </div>
-            <footer class="ds-footer" style="border-top:1px solid #E5E3DC; color:#55665B;"><strong>Dra. Helena Vaz</strong><span>helenavaz.lumocode.site</span></footer>
+            <footer class="ds-footer" style="background:#2B4535; color:#DCE7DC;"><strong>Dra. Helena Vaz</strong><span>helenavaz.lumocode.site</span></footer>
           </div>`
       },
 
-      // ==================== 3. BASE — SMASH & BRASA (TICKER ANIMADO + SACOLA + MAPA DE ENTREGA) ====================
+      // ==================== 3. BASE — SMASH & BRASA (CARVÃO, ÂMBAR & BRASA) ====================
       {
         id: 'smash', plan: 'Base', price: 250, hasDomain: false,
-        title: 'Smash & Brasa Burger', style: 'Dark Ticker + Sacola + Mapa Entrega',
+        title: 'Smash & Brasa Burger', style: 'Letreiro Animado + Sacola + Mapa',
         url: 'smashbrasa.lumocode.site',
-        thumbBg: 'linear-gradient(135deg, #181310, #451A03)', thumbColor: '#FEF3C7',
-        thumbAccent: '#F59E0B', desc: 'Faixa animada no topo, cardápio vivo, sacola e mapa da área de entrega.',
+        thumbBg: 'linear-gradient(135deg, #181310, #7C2D12)', thumbColor: '#FEF3C7',
+        thumbAccent: '#F59E0B', desc: 'Página completa de hamburgueria com galeria, 6 itens no menu, sacola e mapa.',
         render: () => `
           <div class="ds-page" style="background:#120F0D; color:#FAF7F2;">
             <div style="background:#F59E0B; color:#120F0D; font-size:0.74rem; font-weight:800; padding:6px 0; overflow:hidden; white-space:nowrap;">
-              <div style="display:inline-block; animation:dsMarquee 16s linear infinite;">
-                🔥 ENTREGA EM 35 MIN SEM TAXA DE APP • BLEND ANGUS FRESCO • CHAPA A 280°C • 🔥 ENTREGA EM 35 MIN SEM TAXA DE APP • BLEND ANGUS FRESCO •
-              </div>
+              <div style="display:inline-block; animation:dsMarquee 16s linear infinite;">🔥 ENTREGA EM 35 MIN SEM TAXA DE APP • BLEND ANGUS FRESCO • CHAPA A 280°C • 🔥 ENTREGA EM 35 MIN SEM TAXA DE APP • BLEND ANGUS FRESCO •</div>
             </div>
             <nav class="ds-nav" style="background:rgba(18,15,13,0.92); border-bottom:1px solid #2A221D;">
               <strong style="color:#F59E0B;">🔥 SMASH &amp; BRASA</strong>
@@ -1096,30 +1121,35 @@
             </nav>
             <div class="ds-inner">
               <div id="sbP1" class="ds-subpage active ds-sec">
-                <h1 style="font-size:2.35rem; line-height:1.06; margin-bottom:18px;">Crosta perfeita e zero taxa de aplicativo.</h1>
-                <div class="ds-grid-3">
-                  <div style="background:#241D19; border-radius:14px; padding:18px; border:1px solid #352B25;"><strong>Duplo Brasa Cheddar</strong><p style="font-size:0.8rem; color:#A89F96; margin:6px 0 14px;">2x smash 90g, cheddar inglês e cebola caramelizada.</p><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B;">R$ 34</strong><button class="ds-btn" onclick="sbAdd('Duplo Brasa', 34)" style="background:#F59E0B; color:#120F0D; padding:7px 14px; border-radius:8px; font-size:0.8rem;">+ Add</button></div></div>
-                  <div style="background:#241D19; border-radius:14px; padding:18px; border:1px solid #352B25;"><strong>Truffled Bacon</strong><p style="font-size:0.8rem; color:#A89F96; margin:6px 0 14px;">Blend 160g, maionese trufada e bacon crocante.</p><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B;">R$ 42</strong><button class="ds-btn" onclick="sbAdd('Truffled Bacon', 42)" style="background:#F59E0B; color:#120F0D; padding:7px 14px; border-radius:8px; font-size:0.8rem;">+ Add</button></div></div>
-                  <div style="background:#241D19; border-radius:14px; padding:18px; border:1px solid #352B25;"><strong>Fritas + Refri</strong><p style="font-size:0.8rem; color:#A89F96; margin:6px 0 14px;">Batata com alecrim e refrigerante gelado.</p><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B;">R$ 22</strong><button class="ds-btn" onclick="sbAdd('Combo Fritas', 22)" style="background:#F59E0B; color:#120F0D; padding:7px 14px; border-radius:8px; font-size:0.8rem;">+ Add</button></div></div>
+                <div class="ds-grid-2" style="margin-bottom:28px;">
+                  <div>
+                    <span style="background:#EA580C; color:#fff; font-size:0.7rem; font-weight:800; padding:4px 10px; border-radius:99px;">CHAPA A 280°C</span>
+                    <h1 style="font-size:2.35rem; line-height:1.06; margin:12px 0;">Crosta caramelizada e queijo derretido de verdade.</h1>
+                    <p style="color:#B8ADA3; font-size:0.92rem;">Monte seu pedido clicando abaixo e envie direto para a cozinha sem taxas de aplicativo.</p>
+                  </div>
+                  ${mkArt('#451A03','#EA580C','#FEF3C7','Duplo Brasa • O Mais Pedido','wave')}
+                </div>
+                <div class="ds-grid-3" style="margin-bottom:28px;">
+                  <div style="background:#241D19; border-radius:14px; padding:18px; border:1px solid #352B25;"><strong>Duplo Brasa Cheddar</strong><p style="font-size:0.8rem; color:#A89F96; margin:6px 0 14px;">2x smash 90g, cheddar inglês e cebola.</p><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B;">R$ 34</strong><button class="ds-btn" onclick="sbAdd('Duplo Brasa', 34)" style="background:#F59E0B; color:#120F0D; padding:7px 14px; border-radius:8px; font-size:0.8rem;">+ Add</button></div></div>
+                  <div style="background:#241D19; border-radius:14px; padding:18px; border:1px solid #352B25;"><strong>Truffled Bacon</strong><p style="font-size:0.8rem; color:#A89F96; margin:6px 0 14px;">Blend 160g, maionese trufada e bacon.</p><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B;">R$ 42</strong><button class="ds-btn" onclick="sbAdd('Truffled Bacon', 42)" style="background:#F59E0B; color:#120F0D; padding:7px 14px; border-radius:8px; font-size:0.8rem;">+ Add</button></div></div>
+                  <div style="background:#241D19; border-radius:14px; padding:18px; border:1px solid #352B25;"><strong>Spicy Jalapeño</strong><p style="font-size:0.8rem; color:#A89F96; margin:6px 0 14px;">Cheddar cremoso, picles e molho defumado.</p><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B;">R$ 36</strong><button class="ds-btn" onclick="sbAdd('Spicy Jalapeño', 36)" style="background:#F59E0B; color:#120F0D; padding:7px 14px; border-radius:8px; font-size:0.8rem;">+ Add</button></div></div>
+                  <div style="background:#241D19; border-radius:14px; padding:18px; border:1px solid #352B25;"><strong>Fritas Alecrim</strong><p style="font-size:0.8rem; color:#A89F96; margin:6px 0 14px;">Porção crocante com páprica.</p><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B;">R$ 18</strong><button class="ds-btn" onclick="sbAdd('Fritas Alecrim', 18)" style="background:#F59E0B; color:#120F0D; padding:7px 14px; border-radius:8px; font-size:0.8rem;">+ Add</button></div></div>
+                  <div style="background:#241D19; border-radius:14px; padding:18px; border:1px solid #352B25;"><strong>Combo Casal</strong><p style="font-size:0.8rem; color:#A89F96; margin:6px 0 14px;">2 Duplos + 2 Fritas + 2 Refris.</p><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B;">R$ 89</strong><button class="ds-btn" onclick="sbAdd('Combo Casal', 89)" style="background:#F59E0B; color:#120F0D; padding:7px 14px; border-radius:8px; font-size:0.8rem;">+ Add</button></div></div>
+                  <div style="background:#241D19; border-radius:14px; padding:18px; border:1px solid #352B25;"><strong>Milkshake Caramelo</strong><p style="font-size:0.8rem; color:#A89F96; margin:6px 0 14px;">Sorvete artesanal 400ml com flor de sal.</p><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#F59E0B;">R$ 24</strong><button class="ds-btn" onclick="sbAdd('Milkshake', 24)" style="background:#F59E0B; color:#120F0D; padding:7px 14px; border-radius:8px; font-size:0.8rem;">+ Add</button></div></div>
+                </div>
+                <div class="ds-grid-2">
+                  ${mkReview('#1F1A17','#352B25','#D6CCC2','Chegou quentinho em 24 minutos e a crosta do smash é absurda!','Matheus G.')}
+                  ${mkReview('#1F1A17','#352B25','#D6CCC2','Pedir direto pelo site saiu R$ 15 mais barato que nos apps.','Camila R.')}
                 </div>
               </div>
               <div id="sbP2" class="ds-subpage ds-sec">
                 <h2 style="font-size:1.8rem; margin-bottom:14px;">Sua Sacola</h2>
-                <div style="background:#241D19; border-radius:16px; padding:22px;">
-                  <div id="sbList" style="min-height:60px; color:#D6CCC2; margin-bottom:16px;">Adicione itens no Cardápio primeiro!</div>
-                  <button class="ds-btn" onclick="alert('Pedido enviado para o WhatsApp! Total: ' + document.getElementById('sbTotal').textContent)" style="background:#F59E0B; color:#120F0D; padding:12px 24px; border-radius:8px;">Finalizar Pedido ↗</button>
-                </div>
+                <div style="background:#241D19; border-radius:16px; padding:22px;"><div id="sbList" style="min-height:60px; color:#D6CCC2; margin-bottom:16px;">Adicione itens no Cardápio primeiro!</div><button class="ds-btn" onclick="alert('Pedido enviado para o WhatsApp! Total: ' + document.getElementById('sbTotal').textContent)" style="background:#F59E0B; color:#120F0D; padding:12px 24px; border-radius:8px;">Finalizar Pedido ↗</button></div>
               </div>
               <div id="sbP3" class="ds-subpage ds-sec">
                 <h2 style="font-size:1.8rem; margin-bottom:12px;">Raio de Entrega Próprio</h2>
                 <div class="ds-map-box" style="background:#1F1A17; padding:14px;">
-                  <svg viewBox="0 0 400 150" style="width:100%; height:150px;">
-                    <rect width="400" height="150" fill="#1A1512"/>
-                    <circle cx="200" cy="75" r="62" fill="rgba(245,158,11,0.12)" stroke="#F59E0B" stroke-dasharray="4 4"/>
-                    <circle cx="200" cy="75" r="32" fill="rgba(245,158,11,0.22)" stroke="#F59E0B"/>
-                    <circle class="ds-map-pin" cx="200" cy="75" r="8" fill="#F59E0B" onclick="document.getElementById('sbMapTxt').textContent='🔥 Cozinha Central: Entrega Grátis até 3km (25 min)'"/>
-                    <circle class="ds-map-pin" cx="248" cy="52" r="7" fill="#fff" onclick="document.getElementById('sbMapTxt').textContent='🛵 Zona Sul / Jardins: Taxa R$ 6 (35 min)'"/>
-                  </svg>
+                  <svg viewBox="0 0 400 150" style="width:100%; height:150px;"><rect width="400" height="150" fill="#1A1512"/><circle cx="200" cy="75" r="62" fill="rgba(245,158,11,0.12)" stroke="#F59E0B" stroke-dasharray="4 4"/><circle cx="200" cy="75" r="32" fill="rgba(245,158,11,0.22)" stroke="#F59E0B"/><circle class="ds-map-pin" cx="200" cy="75" r="8" fill="#F59E0B" onclick="document.getElementById('sbMapTxt').textContent='🔥 Cozinha Central: Entrega Grátis até 3km (25 min)'"/><circle class="ds-map-pin" cx="248" cy="52" r="7" fill="#fff" onclick="document.getElementById('sbMapTxt').textContent='🛵 Bairros Vizinhos: Taxa R$ 6 (35 min)'"/></svg>
                   <div id="sbMapTxt" style="margin-top:8px; font-size:0.82rem; color:#F59E0B;">Clique nos pontos do mapa para ver tempo e taxa.</div>
                 </div>
               </div>
@@ -1128,13 +1158,13 @@
           </div>`
       },
 
-      // ==================== 4. BASE DOMINIUM — MONTE & VALE (TABULAR RETO + MAPA) ====================
+      // ==================== 4. BASE DOMINIUM — MONTE & VALE (MARINHO, MÁRMORE & DOURADO) ====================
       {
         id: 'montevale', plan: 'Base Dominium', price: 350, hasDomain: true,
-        title: 'Monte & Vale Advocacia', style: 'Corporativo Reto • Mapa Faria Lima',
+        title: 'Monte & Vale Advocacia', style: 'Institucional Reto • Marinho & Ouro',
         url: 'montevale.com.br',
         thumbBg: 'linear-gradient(135deg, #0F172A, #1E293B)', thumbColor: '#F8FAFC',
-        thumbAccent: '#E2C275', desc: 'Estrutura séria com cantos retos (2px), diagnóstico jurídico e mapa do escritório.',
+        thumbAccent: '#E2C275', desc: 'Portal jurídico robusto com cantos retos, portfólio de casos, sócios e mapa Faria Lima.',
         render: () => `
           <div class="ds-page" style="background:#F8FAFC; color:#0F172A;">
             <nav class="ds-nav" style="background:rgba(15,23,42,0.97); color:#fff; border-bottom:2px solid #E2C275;">
@@ -1142,43 +1172,54 @@
               <div class="ds-nav-tabs">
                 <button class="ds-nav-btn ds-rect-btn active" onclick="demoGo('mvP1', this)">Escritório</button>
                 <button class="ds-nav-btn ds-rect-btn" onclick="demoGo('mvP2', this)">Diagnóstico</button>
-                <button class="ds-nav-btn ds-rect-btn" onclick="demoGo('mvP3', this)">Mapa</button>
+                <button class="ds-nav-btn ds-rect-btn" onclick="demoGo('mvP3', this)">Mapa &amp; Sócios</button>
               </div>
               <span class="ds-mono" style="font-size:0.72rem; color:#E2C275;">montevale.com.br</span>
             </nav>
-            <div id="mvP1" class="ds-subpage active" style="background:#0F172A; color:#fff; padding:48px 0;">
-              <div class="ds-inner ds-grid-2">
-                <div>
-                  <span style="color:#E2C275; font-size:0.72rem; font-weight:700; letter-spacing:0.14em;">ADVOCACIA EMPRESARIAL</span>
-                  <h1 style="font-family:'Playfair Display',serif; font-size:2.4rem; line-height:1.1; margin:12px 0;">Segurança jurídica clara para decisões estratégicas.</h1>
-                  <p style="color:#94A3B8; font-size:0.94rem;">Layout institucional de linhas retas transmitindo sobriedade imediata.</p>
-                </div>
-                <div style="border:1px solid rgba(226,194,117,0.35); padding:22px;">
-                  <div style="border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:12px; margin-bottom:12px;"><strong style="font-size:1.6rem; color:#E2C275;">+1.200</strong> <span style="font-size:0.82rem; color:#CBD5E1;">contratos estruturados</span></div>
-                  <div><strong style="font-size:1.6rem; color:#E2C275;">14 anos</strong> <span style="font-size:0.82rem; color:#CBD5E1;">de atuação na Faria Lima</span></div>
+            <div id="mvP1" class="ds-subpage active">
+              <div style="background:#0F172A; color:#fff; padding:48px 0;">
+                <div class="ds-inner ds-grid-2">
+                  <div>
+                    <span style="color:#E2C275; font-size:0.72rem; font-weight:700; letter-spacing:0.14em;">ADVOCACIA EMPRESARIAL &amp; PATRIMONIAL</span>
+                    <h1 style="font-family:'Playfair Display',serif; font-size:2.4rem; line-height:1.1; margin:12px 0;">Segurança jurídica clara para decisões estratégicas.</h1>
+                    <p style="color:#94A3B8; font-size:0.94rem;">Atuação preventiva e contenciosa com atendimento direto dos sócios e transparência total.</p>
+                  </div>
+                  <div style="border:1px solid rgba(226,194,117,0.35); padding:22px;">
+                    <div style="border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:12px; margin-bottom:12px;"><strong style="font-size:1.6rem; color:#E2C275;">+1.200</strong> <span style="font-size:0.82rem; color:#CBD5E1;">contratos estruturados</span></div>
+                    <div><strong style="font-size:1.6rem; color:#E2C275;">14 anos</strong> <span style="font-size:0.82rem; color:#CBD5E1;">de atuação na Faria Lima</span></div>
+                  </div>
                 </div>
               </div>
+              <div class="ds-sec"><div class="ds-inner">
+                <h2 style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:16px;">Cases &amp; Operações Recentes</h2>
+                <div class="ds-grid-3">
+                  ${mkArt('#0F172A','#334155','#E2C275','Reestruturação Societária • R$ 18M','arch')}
+                  ${mkArt('#1E293B','#475569','#E2C275','Due Diligence Imobiliária','grid')}
+                  ${mkArt('#0F172A','#1E3A5F','#FFFFFF','Defesa de Marca Tech','wave')}
+                </div>
+              </div></div>
             </div>
             <div id="mvP2" class="ds-subpage ds-sec">
               <div class="ds-inner">
                 <h2 style="font-family:'Playfair Display',serif; font-size:1.95rem; margin-bottom:14px;">Diagnóstico por Área</h2>
                 <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
                   <button class="ds-btn ds-rect-btn" onclick="document.getElementById('mvInfo').innerHTML='<strong>Empresarial:</strong> Blindagem contratual, acordo de sócios e proteção de marca.'" style="background:#0F172A; color:#fff; padding:10px 18px;">Empresarial</button>
-                  <button class="ds-btn ds-rect-btn" onclick="document.getElementById('mvInfo').innerHTML='<strong>Imobiliário:</strong> Auditoria completa (Due Diligence) antes da compra.'" style="background:#E2E8F0; color:#0F172A; padding:10px 18px;">Imobiliário</button>
+                  <button class="ds-btn ds-rect-btn" onclick="document.getElementById('mvInfo').innerHTML='<strong>Imobiliário:</strong> Auditoria completa antes da compra e regularização.'" style="background:#E2E8F0; color:#0F172A; padding:10px 18px;">Imobiliário</button>
                   <button class="ds-btn ds-rect-btn" onclick="document.getElementById('mvInfo').innerHTML='<strong>Trabalhista:</strong> Compliance preventivo e defesa corporativa.'" style="background:#E2E8F0; color:#0F172A; padding:10px 18px;">Trabalhista</button>
                 </div>
-                <div id="mvInfo" style="background:#fff; border:1px solid #0F172A; padding:20px;"><strong>Empresarial:</strong> Blindagem contratual, acordo de sócios e proteção de marca.</div>
+                <div id="mvInfo" style="background:#fff; border:1px solid #0F172A; padding:22px;"><strong>Empresarial:</strong> Blindagem contratual, acordo de sócios e proteção de marca.</div>
               </div>
             </div>
             <div id="mvP3" class="ds-subpage ds-sec">
               <div class="ds-inner">
-                <h2 style="font-family:'Playfair Display',serif; font-size:1.95rem; margin-bottom:12px;">Sede Faria Lima</h2>
+                <h2 style="font-family:'Playfair Display',serif; font-size:1.85rem; margin-bottom:14px;">Sócios &amp; Localização</h2>
+                <div class="ds-grid-3" style="margin-bottom:20px;">
+                  <div style="background:#fff; padding:18px; border:1px solid #CBD5E1;"><strong>Dr. Henrique Monte</strong><div style="font-size:0.8rem; color:#64748B;">OAB/SP 289.110 • Societário</div></div>
+                  <div style="background:#fff; padding:18px; border:1px solid #CBD5E1;"><strong>Dra. Camila Vale</strong><div style="font-size:0.8rem; color:#64748B;">OAB/SP 312.440 • Imobiliário</div></div>
+                  <div style="background:#fff; padding:18px; border:1px solid #CBD5E1;"><strong>Dr. André Nogueira</strong><div style="font-size:0.8rem; color:#64748B;">OAB/SP 341.009 • Contratos</div></div>
+                </div>
                 <div class="ds-map-box" style="border-radius:0; background:#E2E8F0; padding:14px;">
-                  <svg viewBox="0 0 400 150" style="width:100%; height:150px;">
-                    <rect width="400" height="150" fill="#E2E8F0"/>
-                    <path d="M0 75 H400 M180 0 V150" stroke="#fff" stroke-width="10"/>
-                    <circle class="ds-map-pin" cx="180" cy="75" r="12" fill="#0F172A" onclick="document.getElementById('mvMap').textContent='📍 Av. Brig. Faria Lima, 2100 • Sala 1402 (Valet no local)'"/>
-                  </svg>
+                  <svg viewBox="0 0 400 140" style="width:100%; height:140px;"><rect width="400" height="140" fill="#E2E8F0"/><path d="M0 70 H400 M180 0 V140" stroke="#fff" stroke-width="10"/><circle class="ds-map-pin" cx="180" cy="70" r="12" fill="#0F172A" onclick="document.getElementById('mvMap').textContent='📍 Av. Brig. Faria Lima, 2100 • Sala 1402'"/></svg>
                   <div id="mvMap" style="background:#0F172A; color:#E2C275; padding:10px; font-size:0.82rem; margin-top:8px;">Clique no pino do mapa para ver o endereço completo.</div>
                 </div>
               </div>
@@ -1187,46 +1228,53 @@
           </div>`
       },
 
-      // ==================== 5. BASE DOMINIUM — APEX PERSONAL (GRADE CINÉTICA ANIMADA) ====================
+      // ==================== 5. BASE DOMINIUM — APEX PERSONAL (GRAFITE & AZUL ELÉTRICO) ====================
       {
         id: 'apex', plan: 'Base Dominium', price: 350, hasDomain: true,
-        title: 'Apex Personal Studio', style: 'Dark Grade Animada • Volt',
+        title: 'Apex Personal Studio', style: 'Grade Animada • Grafite & Azul Elétrico',
         url: 'apextreino.com.br',
-        thumbBg: 'linear-gradient(135deg, #09090B, #18181B)', thumbColor: '#FAFAFA',
-        thumbAccent: '#A3E635', desc: 'Fundo técnico com grade animada contínua, calculadora IMC e programas.',
+        thumbBg: 'linear-gradient(135deg, #09090B, #0C4A6E)', thumbColor: '#F0F9FF',
+        thumbAccent: '#38BDF8', desc: 'Grade animada contínua, calculadora IMC, portfólio de transformações e programas.',
         render: () => `
           <div class="ds-page ds-bg-grid-anim" style="background-color:#09090B; color:#FAFAFA;">
-            <nav class="ds-nav" style="background:rgba(9,9,11,0.88); border-bottom:1px solid #27272A;">
-              <strong>APEX<span style="color:#A3E635;">.FIT</span></strong>
+            <nav class="ds-nav" style="background:rgba(9,9,11,0.9); border-bottom:1px solid #27272A;">
+              <strong>APEX<span style="color:#38BDF8;">.FIT</span></strong>
               <div class="ds-nav-tabs">
-                <button class="ds-nav-btn ds-sharp-btn active" onclick="demoGo('apP1', this)">Calculadora</button>
+                <button class="ds-nav-btn ds-sharp-btn active" onclick="demoGo('apP1', this)">Calculadora &amp; Resultados</button>
                 <button class="ds-nav-btn ds-sharp-btn" onclick="demoGo('apP2', this)">Programas</button>
               </div>
-              <span class="ds-mono" style="font-size:0.72rem; color:#A3E635;">apextreino.com.br</span>
+              <span class="ds-mono" style="font-size:0.72rem; color:#38BDF8;">apextreino.com.br</span>
             </nav>
             <div class="ds-inner">
               <div id="apP1" class="ds-subpage active ds-sec">
-                <div class="ds-grid-2">
+                <div class="ds-grid-2" style="margin-bottom:32px;">
                   <div>
-                    <span style="color:#A3E635; font-size:0.74rem; font-weight:800;">FUNDO CINÉTICO + MÉTRICAS</span>
-                    <h1 style="font-size:2.5rem; line-height:1.05; margin:12px 0;">Treino baseado em dados reais.</h1>
-                    <p style="color:#A1A1AA; font-size:0.94rem;">Ajuste os controles para calcular seu IMC em tempo real.</p>
+                    <span style="color:#38BDF8; font-size:0.74rem; font-weight:800; letter-spacing:0.12em;">TREINO BASEADO EM DADOS</span>
+                    <h1 style="font-size:2.5rem; line-height:1.05; margin:12px 0;">Evolução medida semana a semana.</h1>
+                    <p style="color:#A1A1AA; font-size:0.94rem;">Studio privativo com bioimpedância 3D e periodização de carga para resultados consistentes.</p>
                   </div>
-                  <div style="background:rgba(24,24,27,0.9); border-radius:8px; padding:24px; border:1px solid rgba(163,230,53,0.4);">
+                  <div style="background:rgba(24,24,27,0.92); border-radius:8px; padding:24px; border:1px solid rgba(56,189,248,0.4);">
+                    <strong style="display:block; margin-bottom:10px;">Calculadora de IMC</strong>
                     <label style="font-size:0.78rem; color:#A1A1AA;">Peso: <strong id="apWVal" style="color:#fff;">75</strong> kg</label>
-                    <input type="range" min="45" max="140" value="75" oninput="calcApex()" id="apW" style="width:100%; margin:6px 0 12px; accent-color:#A3E635;">
+                    <input type="range" min="45" max="140" value="75" oninput="calcApex()" id="apW" style="width:100%; margin:6px 0 12px; accent-color:#38BDF8;">
                     <label style="font-size:0.78rem; color:#A1A1AA;">Altura: <strong id="apHVal" style="color:#fff;">175</strong> cm</label>
-                    <input type="range" min="145" max="210" value="175" oninput="calcApex()" id="apH" style="width:100%; margin:6px 0 14px; accent-color:#A3E635;">
-                    <div style="background:#09090B; border-radius:6px; padding:14px; display:flex; justify-content:space-between;"><span>IMC</span><strong id="apImc" style="color:#A3E635;">24.5 (Ideal)</strong></div>
+                    <input type="range" min="145" max="210" value="175" oninput="calcApex()" id="apH" style="width:100%; margin:6px 0 14px; accent-color:#38BDF8;">
+                    <div style="background:#09090B; border-radius:6px; padding:14px; display:flex; justify-content:space-between;"><span>IMC</span><strong id="apImc" style="color:#38BDF8;">24.5 (Ideal)</strong></div>
                   </div>
+                </div>
+                <h2 style="font-size:1.75rem; margin-bottom:14px;">Transformações Reais de Alunos</h2>
+                <div class="ds-grid-3">
+                  ${mkArt('#09090B','#0C4A6E','#38BDF8','Gabriel • -11kg em 90 dias','grid')}
+                  ${mkArt('#18181B','#1E3A8A','#93C5FD','Mariana • +4kg massa magra','wave')}
+                  ${mkArt('#09090B','#164E63','#22D3EE','Pedro • Meia Maratona Sub-1h40','arch')}
                 </div>
               </div>
               <div id="apP2" class="ds-subpage ds-sec">
                 <h2 style="font-size:1.85rem; margin-bottom:16px;">3 Programas da Apex</h2>
                 <div class="ds-grid-3">
-                  <div style="background:#18181B; padding:20px; border-radius:8px; border:1px solid #27272A;"><strong style="color:#A3E635;">Hipertrofia Pura</strong><p style="font-size:0.84rem; color:#A1A1AA; margin-top:6px;">Progressão de carga semanal.</p></div>
-                  <div style="background:#18181B; padding:20px; border-radius:8px; border:1px solid #27272A;"><strong style="color:#A3E635;">Definição 90D</strong><p style="font-size:0.84rem; color:#A1A1AA; margin-top:6px;">Treinos metabólicos + dieta.</p></div>
-                  <div style="background:#18181B; padding:20px; border-radius:8px; border:1px solid #27272A;"><strong style="color:#A3E635;">Corrida &amp; Força</strong><p style="font-size:0.84rem; color:#A1A1AA; margin-top:6px;">Prevenção de lesões.</p></div>
+                  <div style="background:#18181B; padding:20px; border-radius:8px; border:1px solid #27272A;"><strong style="color:#38BDF8;">Hipertrofia Pura</strong><p style="font-size:0.84rem; color:#A1A1AA; margin-top:6px;">Progressão de carga semanal e técnica.</p></div>
+                  <div style="background:#18181B; padding:20px; border-radius:8px; border:1px solid #27272A;"><strong style="color:#38BDF8;">Definição 90D</strong><p style="font-size:0.84rem; color:#A1A1AA; margin-top:6px;">Treinos metabólicos + orientação alimentar.</p></div>
+                  <div style="background:#18181B; padding:20px; border-radius:8px; border:1px solid #27272A;"><strong style="color:#38BDF8;">Corrida &amp; Força</strong><p style="font-size:0.84rem; color:#A1A1AA; margin-top:6px;">Prevenção de lesões e potência.</p></div>
                 </div>
               </div>
             </div>
@@ -1234,94 +1282,104 @@
           </div>`
       },
 
-      // ==================== 6. BASE DOMINIUM — FLORIS ATELIER ====================
+      // ==================== 6. BASE DOMINIUM — FLORIS ATELIER (BORGONHA, LINHO & ROSA CHÁ) ====================
       {
         id: 'floris', plan: 'Base Dominium', price: 350, hasDomain: true,
-        title: 'Floris Atelier Botânico', style: 'Parisian Organic Linen',
+        title: 'Floris Atelier Botânico', style: 'Botânico • Borgonha & Linho',
         url: 'florisatelier.com.br',
-        thumbBg: 'linear-gradient(135deg, #F5EFE6, #E6D5C3)', thumbColor: '#3B2F2F',
-        thumbAccent: '#9A5B47', desc: 'Ateliê floral acolhedor com configurador de buquê e clube semanal.',
+        thumbBg: 'linear-gradient(135deg, #7F1D1D, #BE123C)', thumbColor: '#FFF1F2',
+        thumbAccent: '#FECDD3', desc: 'Ateliê floral com galeria de criações, configurador de buquê, cartão vivo e clube.',
         render: () => `
-          <div class="ds-page" style="background:#FBF8F3; color:#3B2F2F;">
-            <nav class="ds-nav" style="background:rgba(251,248,243,0.92); border-bottom:1px solid #EDE3D5;">
-              <strong style="font-family:'Playfair Display',serif; font-size:1.2rem;">Floris</strong>
+          <div class="ds-page" style="background:#FBF7F4; color:#451A1A;">
+            <nav class="ds-nav" style="background:rgba(251,247,244,0.92); border-bottom:1px solid #F3DCE0;">
+              <strong style="font-family:'Playfair Display',serif; font-size:1.2rem; color:#881337;">Floris</strong>
               <div class="ds-nav-tabs">
-                <button class="ds-nav-btn active" onclick="demoGo('flP1', this)">Monte o seu</button>
+                <button class="ds-nav-btn active" onclick="demoGo('flP1', this)">Atelier &amp; Monte o seu</button>
                 <button class="ds-nav-btn" onclick="demoGo('flP2', this)">Clube Semanal</button>
               </div>
-              <span style="font-size:0.74rem; color:#9A5B47; font-weight:700;">florisatelier.com.br</span>
+              <span style="font-size:0.74rem; color:#881337; font-weight:700;">florisatelier.com.br</span>
             </nav>
             <div class="ds-inner">
               <div id="flP1" class="ds-subpage active ds-sec">
-                <h1 style="font-family:'Playfair Display',serif; font-size:2.3rem; text-align:center; margin-bottom:22px;">Arranjos frescos montados sob medida.</h1>
-                <div class="ds-grid-2" style="background:#fff; border:1px solid #EDE3D5; border-radius:26px; padding:24px;">
+                <h1 style="font-family:'Playfair Display',serif; font-size:2.4rem; text-align:center; margin-bottom:22px;">Arranjos frescos colhidos hoje pela manhã.</h1>
+                <div class="ds-grid-2" style="background:#fff; border:1px solid #F3DCE0; border-radius:26px; padding:24px; margin-bottom:28px;">
                   <div>
                     <strong style="display:block; font-size:0.84rem; margin-bottom:8px;">1. Tamanho</strong>
                     <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
-                      <button class="ds-btn" onclick="florisUpdate('Petit', 120)" style="background:#F5EFE6; padding:7px 12px; border-radius:99px; font-size:0.8rem;">Petit R$120</button>
-                      <button class="ds-btn" onclick="florisUpdate('Clássico', 190)" style="background:#3B2F2F; color:#fff; padding:7px 12px; border-radius:99px; font-size:0.8rem;">Clássico R$190</button>
-                      <button class="ds-btn" onclick="florisUpdate('Luxo', 290)" style="background:#F5EFE6; padding:7px 12px; border-radius:99px; font-size:0.8rem;">Luxo R$290</button>
+                      <button class="ds-btn" onclick="florisUpdate('Petit', 120)" style="background:#FFF1F2; color:#881337; padding:7px 12px; border-radius:99px; font-size:0.8rem;">Petit R$120</button>
+                      <button class="ds-btn" onclick="florisUpdate('Clássico', 190)" style="background:#881337; color:#fff; padding:7px 12px; border-radius:99px; font-size:0.8rem;">Clássico R$190</button>
+                      <button class="ds-btn" onclick="florisUpdate('Luxo', 290)" style="background:#FFF1F2; color:#881337; padding:7px 12px; border-radius:99px; font-size:0.8rem;">Luxo R$290</button>
                     </div>
-                    <strong style="display:block; font-size:0.84rem; margin-bottom:8px;">2. Paleta</strong>
+                    <strong style="display:block; font-size:0.84rem; margin-bottom:8px;">2. Paleta Floral</strong>
                     <div style="display:flex; gap:6px; margin-bottom:14px;">
-                      <button class="ds-btn" onclick="florisPalette('Terracota')" style="background:#EAD7CE; padding:7px 12px; border-radius:99px; font-size:0.78rem;">Terracota</button>
-                      <button class="ds-btn" onclick="florisPalette('Branco &amp; Eucalipto')" style="background:#E6EFE9; padding:7px 12px; border-radius:99px; font-size:0.78rem;">Branco &amp; Verde</button>
+                      <button class="ds-btn" onclick="florisPalette('Borgonha &amp; Blush')" style="background:#FFE4E6; color:#881337; padding:7px 12px; border-radius:99px; font-size:0.78rem;">Borgonha &amp; Blush</button>
+                      <button class="ds-btn" onclick="florisPalette('Branco &amp; Eucalipto')" style="background:#E6EFE9; color:#234732; padding:7px 12px; border-radius:99px; font-size:0.78rem;">Branco &amp; Verde</button>
                     </div>
-                    <input type="text" oninput="document.getElementById('flCardMsg').textContent=this.value || 'Com carinho, Floris'" placeholder="Mensagem do cartão..." style="width:100%; padding:10px; border-radius:12px; border:1px solid #E5D9C8; font-size:16px;">
+                    <input type="text" oninput="document.getElementById('flCardMsg').textContent=this.value || 'Com carinho, Floris'" placeholder="Mensagem do cartão..." style="width:100%; padding:10px; border-radius:12px; border:1px solid #F3DCE0; font-size:16px;">
                   </div>
-                  <div style="background:#F5EFE6; border-radius:20px; padding:24px; text-align:center;">
+                  <div style="background:#FFF1F2; border-radius:20px; padding:24px; text-align:center;">
                     <div style="font-size:2.2rem;">💐</div>
-                    <div id="flDesc" style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:8px 0;">Buquê Clássico • Terracota</div>
-                    <div id="flCardMsg" style="font-style:italic; font-size:0.82rem; color:#6D5B53; margin-bottom:10px;">“Com carinho, Floris”</div>
-                    <strong id="flPrice" style="font-size:1.5rem; color:#9A5B47;">R$ 190</strong>
+                    <div id="flDesc" style="font-family:'Playfair Display',serif; font-size:1.15rem; margin:8px 0;">Buquê Clássico • Borgonha &amp; Blush</div>
+                    <div id="flCardMsg" style="font-style:italic; font-size:0.82rem; color:#881337; margin-bottom:10px;">“Com carinho, Floris”</div>
+                    <strong id="flPrice" style="font-size:1.5rem; color:#881337;">R$ 190</strong>
                   </div>
+                </div>
+                <h2 style="font-family:'Playfair Display',serif; font-size:1.75rem; margin-bottom:14px;">Galeria de Criações</h2>
+                <div class="ds-grid-3">
+                  ${mkArt('#881337','#FB7185','#FFF1F2','Buquê Noiva Borgonha','floral')}
+                  ${mkArt('#451A1A','#9A5B47','#F5EFE6','Centro de Mesa Outono','wave')}
+                  ${mkArt('#1F5742','#6EE7B7','#FAF8F5','Arranjo Jardim Secreto','floral')}
                 </div>
               </div>
               <div id="flP2" class="ds-subpage ds-sec">
                 <h2 style="font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:14px;">Assinatura de Flores</h2>
                 <div class="ds-grid-2">
-                  <div style="background:#fff; padding:22px; border-radius:20px;"><strong>Plano Quinzenal</strong><p style="font-size:0.84rem; color:#6D5B53; margin:6px 0;">2 entregas no mês.</p><strong>R$ 220/mês</strong></div>
-                  <div style="background:#fff; padding:22px; border-radius:20px;"><strong>Plano Semanal</strong><p style="font-size:0.84rem; color:#6D5B53; margin:6px 0;">Toda segunda-feira.</p><strong>R$ 390/mês</strong></div>
+                  <div style="background:#fff; padding:22px; border-radius:20px;"><strong>Plano Quinzenal</strong><p style="font-size:0.84rem; color:#6D5B53; margin:6px 0;">2 entregas no mês com curadoria sazonal.</p><strong>R$ 220/mês</strong></div>
+                  <div style="background:#fff; padding:22px; border-radius:20px;"><strong>Plano Semanal</strong><p style="font-size:0.84rem; color:#6D5B53; margin:6px 0;">Toda segunda-feira flores frescas na sua mesa.</p><strong>R$ 390/mês</strong></div>
                 </div>
               </div>
             </div>
-            <footer class="ds-footer" style="background:#3B2F2F; color:#F5EFE6;"><strong>Floris Atelier</strong><span>florisatelier.com.br</span></footer>
+            <footer class="ds-footer" style="background:#881337; color:#FFE4E6;"><strong>Floris Atelier</strong><span>florisatelier.com.br</span></footer>
           </div>`
       },
 
-      // ==================== 7. PLUS — SINJORINO IA SHOWCASE (REFERÊNCIA OFICIAL NO PLUS!) ====================
+      // ==================== 7. PLUS — SINJORINO IA (REFERÊNCIA PLUS COM FUNDO ANIMADO + PORTFÓLIO) ====================
       {
         id: 'sinjorinodemo', plan: 'Plus', price: 500, hasDomain: true,
-        title: 'Sinjorino IA Interface', style: 'Padrão Sinjorino • Fundo Pontilhado Animado',
+        title: 'Sinjorino IA Interface', style: 'Padrão Sinjorino • Fundo Animado',
         url: 'sinjorinoia.vercel.app',
         thumbBg: 'linear-gradient(135deg, #0D291E, #1B4D38)', thumbColor: '#ECFDF5',
-        thumbAccent: '#6EE7B7', desc: 'Nosso padrão visual Sinjorino adaptado para o Plano Plus com fundo animado, busca e módulos!',
+        thumbAccent: '#6EE7B7', desc: 'Nosso padrão visual Sinjorino adaptado para o Plano Plus com fundo animado, busca e portfólio!',
         render: () => `
           <div class="ds-page ds-bg-dots-anim" style="background-color:#F8FAF9; color:#111827;">
-            <nav class="ds-nav" style="background:rgba(248,250,249,0.88); border-bottom:1px solid #E2E8F0;">
+            <nav class="ds-nav" style="background:rgba(248,250,249,0.9); border-bottom:1px solid #E2E8F0;">
               <strong style="color:#163C2E;">✦ SINJORINO</strong>
               <div class="ds-nav-tabs">
                 <button class="ds-nav-btn active" onclick="demoGo('sjP1', this)">Plataforma</button>
                 <button class="ds-nav-btn" onclick="demoGo('sjP2', this)">Módulos</button>
-                <button class="ds-nav-btn" onclick="demoGo('sjP3', this)">Testar Fluxo</button>
+                <button class="ds-nav-btn" onclick="demoGo('sjP3', this)">Diagnóstico</button>
               </div>
               <a href="https://sinjorinoia.vercel.app" target="_blank" style="background:#163C2E; color:#fff; padding:6px 14px; border-radius:99px; font-size:0.74rem; font-weight:700; text-decoration:none;">Abrir Real ↗</a>
             </nav>
             <div class="ds-inner">
               <div id="sjP1" class="ds-subpage active ds-sec">
-                <div style="text-align:center; max-width:680px; margin:0 auto;">
-                  <span style="display:inline-block; background:#E5F1EC; color:#163C2E; padding:5px 14px; border-radius:99px; font-size:0.74rem; font-weight:700; margin-bottom:14px;">ESTILO OFICIAL SINJORINO • PLANO PLUS</span>
-                  <h1 style="font-size:2.55rem; line-height:1.08; margin-bottom:12px;">Automação inteligente com interface limpa e direta.</h1>
-                  <p style="color:#475569; font-size:0.95rem; margin-bottom:22px;">Ideal para empresas de tecnologia, consultorias e negócios digitais que querem o acabamento visual da <strong>Sinjorino</strong>.</p>
-                  <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:28px;">
-                    <button class="ds-btn" onclick="demoGo('sjP3', document.querySelectorAll('#viewportFrame .ds-nav-btn')[2])" style="background:#163C2E; color:#fff; padding:12px 22px; border-radius:99px;">Simular Fluxo →</button>
-                    <a href="https://sinjorinoia.vercel.app" target="_blank" style="background:#fff; border:1px solid #CBD5E1; color:#111827; padding:12px 22px; border-radius:99px; font-weight:600; font-size:0.9rem; text-decoration:none;">Ver Sinjorino Real ↗</a>
+                <div style="text-align:center; max-width:700px; margin:0 auto 28px;">
+                  <span style="display:inline-block; background:#E5F1EC; color:#163C2E; padding:5px 14px; border-radius:99px; font-size:0.74rem; font-weight:700; margin-bottom:14px;">ESTILO SINJORINO • PLANO PLUS</span>
+                  <h1 style="font-size:2.55rem; line-height:1.08; margin-bottom:12px;">Presença digital veloz com design limpo e inteligente.</h1>
+                  <p style="color:#475569; font-size:0.95rem; margin-bottom:22px;">Inspirado diretamente na nossa parceira <strong>Sinjorino</strong>, unindo clareza visual, animações sutis no fundo e foco total em conversão.</p>
+                  <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                    <button class="ds-btn" onclick="demoGo('sjP3', document.querySelectorAll('#viewportFrame .ds-nav-btn')[2])" style="background:#163C2E; color:#fff; padding:12px 22px; border-radius:99px;">Testar Diagnóstico →</button>
+                    <a href="https://sinjorinoia.vercel.app" target="_blank" style="background:#fff; border:1px solid #CBD5E1; color:#111827; padding:12px 22px; border-radius:99px; font-weight:600; font-size:0.9rem; text-decoration:none;">Visitar Sinjorino Real ↗</a>
                   </div>
                 </div>
-                <div class="ds-grid-3">
-                  <div style="background:#fff; padding:20px; border-radius:18px; border:1px solid #E2E8F0; box-shadow:0 8px 24px rgba(0,0,0,0.03);"><strong style="color:#163C2E;">Respostas em &lt;1s</strong><p style="font-size:0.82rem; color:#64748B; margin-top:6px;">Arquitetura leve focada em velocidade máxima.</p></div>
-                  <div style="background:#fff; padding:20px; border-radius:18px; border:1px solid #E2E8F0; box-shadow:0 8px 24px rgba(0,0,0,0.03);"><strong style="color:#163C2E;">Fundo Vivo Sutil</strong><p style="font-size:0.82rem; color:#64748B; margin-top:6px;">Malha animada discreta dando profundidade.</p></div>
-                  <div style="background:#fff; padding:20px; border-radius:18px; border:1px solid #E2E8F0; box-shadow:0 8px 24px rgba(0,0,0,0.03);"><strong style="color:#163C2E;">Domínio Próprio</strong><p style="font-size:0.82rem; color:#64748B; margin-top:6px;">Seu endereço oficial ativo com SSL e SEO.</p></div>
+                <div class="ds-grid-3" style="margin-bottom:26px;">
+                  ${mkArt('#163C2E','#348E6C','#FAF8F5','Painel de Conversão','grid')}
+                  ${mkArt('#0F172A','#163C2E','#8AE0B6','Velocidade 99/100','wave')}
+                  ${mkArt('#231A16','#1F5742','#E5F1EC','Estrutura Multi-Página','arch')}
+                </div>
+                <div class="ds-grid-2">
+                  ${mkReview('#fff','#E2E8F0','#475569','Interface extremamente clara. Nossos visitantes entendem o serviço em segundos.','Parceiro Digital')}
+                  ${mkReview('#fff','#E2E8F0','#475569','A navegação fluida no celular aumentou muito nossos contatos pelo site.','Consultoria Tech')}
                 </div>
               </div>
               <div id="sjP2" class="ds-subpage ds-sec">
@@ -1335,8 +1393,8 @@
               </div>
               <div id="sjP3" class="ds-subpage ds-sec">
                 <div style="background:#163C2E; color:#fff; border-radius:22px; padding:26px; max-width:640px; margin:0 auto;">
-                  <h2 style="font-size:1.6rem; margin-bottom:8px;">Teste de Diagnóstico Rápido</h2>
-                  <p style="font-size:0.88rem; color:#A7F3D0; margin-bottom:16px;">Clique no objetivo do seu site para ver a recomendação no padrão Sinjorino:</p>
+                  <h2 style="font-size:1.6rem; margin-bottom:8px;">Diagnóstico Rápido</h2>
+                  <p style="font-size:0.88rem; color:#A7F3D0; margin-bottom:16px;">Clique no objetivo do seu negócio:</p>
                   <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
                     <button class="ds-btn" onclick="document.getElementById('sjRes').textContent='✓ Recomendado: Landing de conversão com formulário inteligente e integração WhatsApp.'" style="background:#fff; color:#163C2E; padding:8px 16px; border-radius:99px;">Captar Clientes</button>
                     <button class="ds-btn" onclick="document.getElementById('sjRes').textContent='✓ Recomendado: Portal multi-página com SEO avançado e catálogo interativo.'" style="background:rgba(255,255,255,0.16); color:#fff; padding:8px 16px; border-radius:99px;">Autoridade &amp; Marca</button>
@@ -1349,39 +1407,47 @@
           </div>`
       },
 
-      // ==================== 8. PLUS — LUMIÈRE ODONTO SPA (SLIDER ANTES/DEPOIS + MAPA) ====================
+      // ==================== 8. PLUS — LUMIÈRE ODONTO SPA (BRONZE, AREIA & VERDE ÁGUA) ====================
       {
         id: 'lumiere', plan: 'Plus', price: 500, hasDomain: true,
-        title: 'Lumière Odonto Spa', style: 'Apple Health • Slider + Mapa',
+        title: 'Lumière Odonto Spa', style: 'Clínica Premium • Slider + Mapa',
         url: 'lumiereodonto.com.br',
-        thumbBg: 'linear-gradient(135deg, #F3EFEA, #D3E4DC)', thumbColor: '#1E2D24',
-        thumbAccent: '#1F5742', desc: 'Slider arrastável Antes/Depois, seletor de tratamentos, pré-avaliação e mapa dos Jardins.',
+        thumbBg: 'linear-gradient(135deg, #F3EFEA, #CBE5DC)', thumbColor: '#1E2D24',
+        thumbAccent: '#1F6E5C', desc: 'Slider arrastável Antes/Depois, portfólio de sorrisos, tratamentos e mapa dos Jardins.',
         render: () => `
           <div class="ds-page" style="background:#FAF8F5; color:#26221E;">
             <nav class="ds-nav" style="background:rgba(250,248,245,0.9); border-bottom:1px solid rgba(38,34,30,0.08);">
-              <strong>LUMIÈRE <span style="font-weight:400; color:#78716C;">SPA</span></strong>
+              <strong>LUMIÈRE <span style="font-weight:400; color:#8C6239;">SPA</span></strong>
               <div class="ds-nav-tabs">
                 <button class="ds-nav-btn active" onclick="demoGo('lmP1', this)">Transformações</button>
                 <button class="ds-nav-btn" onclick="demoGo('lmP2', this)">Tratamentos</button>
                 <button class="ds-nav-btn" onclick="demoGo('lmP3', this)">Mapa &amp; Avaliação</button>
               </div>
-              <span style="background:#E3EFEA; color:#1D5240; padding:6px 12px; border-radius:99px; font-size:0.74rem; font-weight:700;">lumiereodonto.com.br</span>
+              <span style="background:#E3EFEA; color:#1F6E5C; padding:6px 12px; border-radius:99px; font-size:0.74rem; font-weight:700;">lumiereodonto.com.br</span>
             </nav>
             <div id="lmP1" class="ds-subpage active ds-sec">
-              <div class="ds-inner ds-grid-2">
-                <div>
-                  <span style="display:inline-block; background:#E3EFEA; color:#1D5240; padding:5px 12px; border-radius:99px; font-size:0.72rem; font-weight:700; margin-bottom:12px; animation:dsFloat 4s ease-in-out infinite;">✦ ESCANEAMENTO ITERO 3D</span>
-                  <h1 style="font-size:2.4rem; line-height:1.08; margin-bottom:14px;">Sorrisos naturais com precisão milimétrica.</h1>
-                  <p style="color:#6B635B; font-size:0.94rem;">Arraste o slider ao lado para comparar Antes × Depois em tempo real.</p>
-                </div>
-                <div style="background:#fff; border-radius:24px; padding:20px; border:1px solid rgba(38,34,30,0.08); box-shadow:0 14px 34px rgba(0,0,0,0.06);">
-                  <div style="position:relative; height:175px; border-radius:16px; overflow:hidden; background:linear-gradient(135deg,#FFFFFF,#D9EFE6); display:grid; place-items:center; margin-bottom:12px;">
-                    <div style="text-align:center;"><div style="font-size:0.74rem; color:#2C6E58; font-weight:700;">DEPOIS • HARMONIA 3D</div><div style="font-size:1.3rem; font-weight:800; color:#1D5240;">Sorriso Alinhado ✨</div></div>
-                    <div id="lumBefore" style="position:absolute; inset:0; width:50%; overflow:hidden; background:linear-gradient(135deg,#D6CFC7,#B8AFA5); display:flex; align-items:center; justify-content:center; border-right:2.5px solid #fff;">
-                      <div style="min-width:240px; text-align:center;"><div style="font-size:0.74rem; color:#4A423B; font-weight:700;">ANTES • DESGASTE</div><div style="font-size:1.15rem; font-weight:700;">Escaneamento Inicial</div></div>
-                    </div>
+              <div class="ds-inner">
+                <div class="ds-grid-2" style="margin-bottom:30px;">
+                  <div>
+                    <span style="display:inline-block; background:#E3EFEA; color:#1F6E5C; padding:5px 12px; border-radius:99px; font-size:0.72rem; font-weight:700; margin-bottom:12px; animation:dsFloat 4s ease-in-out infinite;">✦ ESCANEAMENTO 3D</span>
+                    <h1 style="font-size:2.4rem; line-height:1.08; margin-bottom:14px;">Sorrisos naturais com precisão milimétrica.</h1>
+                    <p style="color:#6B635B; font-size:0.94rem;">Arraste o slider ao lado para comparar Antes × Depois em tempo real e veja nossa galeria de casos abaixo.</p>
                   </div>
-                  <input type="range" min="10" max="90" value="50" oninput="document.getElementById('lumBefore').style.width=this.value+'%'" style="width:100%; accent-color:#2C6E58;">
+                  <div style="background:#fff; border-radius:24px; padding:20px; border:1px solid rgba(38,34,30,0.08); box-shadow:0 14px 34px rgba(0,0,0,0.06);">
+                    <div style="position:relative; height:175px; border-radius:16px; overflow:hidden; background:linear-gradient(135deg,#FFFFFF,#D9EFE6); display:grid; place-items:center; margin-bottom:12px;">
+                      <div style="text-align:center;"><div style="font-size:0.74rem; color:#1F6E5C; font-weight:700;">DEPOIS • HARMONIA 3D</div><div style="font-size:1.3rem; font-weight:800; color:#1D5240;">Sorriso Alinhado ✨</div></div>
+                      <div id="lumBefore" style="position:absolute; inset:0; width:50%; overflow:hidden; background:linear-gradient(135deg,#D6CFC7,#B8AFA5); display:flex; align-items:center; justify-content:center; border-right:2.5px solid #fff;">
+                        <div style="min-width:240px; text-align:center;"><div style="font-size:0.74rem; color:#4A423B; font-weight:700;">ANTES • DESGASTE</div><div style="font-size:1.15rem; font-weight:700;">Escaneamento Inicial</div></div>
+                      </div>
+                    </div>
+                    <input type="range" min="10" max="90" value="50" oninput="document.getElementById('lumBefore').style.width=this.value+'%'" style="width:100%; accent-color:#1F6E5C;">
+                  </div>
+                </div>
+                <h2 style="font-size:1.7rem; margin-bottom:14px;">Galeria Clínica</h2>
+                <div class="ds-grid-3">
+                  ${mkArt('#8C6239','#D6CFC7','#FAF8F5','Lentes Ultrafinas • Caso 01','wave')}
+                  ${mkArt('#1F6E5C','#A7F3D0','#1D5240','Invisalign • 6 meses','arch')}
+                  ${mkArt('#26221E','#8C6239','#F3EFEA','Sala Sensorial Spa','grid')}
                 </div>
               </div>
             </div>
@@ -1389,12 +1455,12 @@
               <div class="ds-inner">
                 <h2 style="font-size:1.9rem; margin-bottom:14px;">Tratamentos Especializados</h2>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-                  <button class="ds-btn" onclick="lumTab('Lentes de Porcelana','2 sessões','Translucidez natural sem desgaste excessivo.')" style="background:#2C6E58; color:#fff; padding:9px 18px; border-radius:99px;">Lentes</button>
+                  <button class="ds-btn" onclick="lumTab('Lentes de Porcelana','2 sessões','Translucidez natural sem desgaste excessivo.')" style="background:#1F6E5C; color:#fff; padding:9px 18px; border-radius:99px;">Lentes</button>
                   <button class="ds-btn" onclick="lumTab('Invisalign 3D','4 a 8 meses','Alinhadores invisíveis com simulação 3D.')" style="background:#EFECE6; color:#26221E; padding:9px 18px; border-radius:99px;">Invisalign</button>
                   <button class="ds-btn" onclick="lumTab('Clareamento Spa','1 sessão','Laser frio sem sensibilidade.')" style="background:#EFECE6; color:#26221E; padding:9px 18px; border-radius:99px;">Clareamento</button>
                 </div>
                 <div style="background:#fff; border-radius:22px; padding:24px; border:1px solid rgba(38,34,30,0.08);">
-                  <span id="lmDur" style="background:#E3EFEA; color:#1D5240; padding:4px 12px; border-radius:99px; font-size:0.74rem; font-weight:700;">Duração: 2 sessões</span>
+                  <span id="lmDur" style="background:#E3EFEA; color:#1F6E5C; padding:4px 12px; border-radius:99px; font-size:0.74rem; font-weight:700;">Duração: 2 sessões</span>
                   <h3 id="lmTitle" style="font-size:1.45rem; margin:10px 0 6px;">Lentes de Porcelana</h3>
                   <p id="lmDesc" style="color:#6B635B;">Translucidez natural sem desgaste excessivo.</p>
                 </div>
@@ -1403,18 +1469,14 @@
             <div id="lmP3" class="ds-subpage ds-sec">
               <div class="ds-inner ds-grid-2">
                 <div class="ds-map-box" style="background:#E3EFEA; padding:14px;">
-                  <svg viewBox="0 0 360 160" style="width:100%; height:160px;">
-                    <rect width="360" height="160" fill="#E3EFEA"/>
-                    <path d="M0 80 H360 M160 0 V160" stroke="#fff" stroke-width="8"/>
-                    <circle class="ds-map-pin" cx="160" cy="80" r="12" fill="#2C6E58" onclick="document.getElementById('lmMapTxt').textContent='📍 Clínica Lumière: Alameda Lorena, 1304 • Jardins, SP'"/>
-                  </svg>
-                  <div id="lmMapTxt" style="font-size:0.8rem; color:#1D5240; font-weight:600; margin-top:8px;">Clique no pino verde para ver o endereço nos Jardins.</div>
+                  <svg viewBox="0 0 360 160" style="width:100%; height:160px;"><rect width="360" height="160" fill="#E3EFEA"/><path d="M0 80 H360 M160 0 V160" stroke="#fff" stroke-width="8"/><circle class="ds-map-pin" cx="160" cy="80" r="12" fill="#1F6E5C" onclick="document.getElementById('lmMapTxt').textContent='📍 Clínica Lumière: Alameda Lorena, 1304 • Jardins, SP'"/></svg>
+                  <div id="lmMapTxt" style="font-size:0.8rem; color:#1F6E5C; font-weight:600; margin-top:8px;">Clique no pino verde para ver o endereço nos Jardins.</div>
                 </div>
                 <div style="background:#fff; border-radius:22px; padding:22px;">
                   <h3 style="margin-bottom:10px;">Pré-Avaliação</h3>
                   <input id="lmName" type="text" placeholder="Seu nome" style="width:100%; padding:10px; border-radius:12px; border:1px solid #D6D3D1; margin-bottom:10px; font-size:16px;">
-                  <button class="ds-btn" onclick="document.getElementById('lmOut').textContent='✓ Recebido! Nossa concierge vai falar com '+(document.getElementById('lmName').value||'você')+'.'" style="width:100%; background:#2C6E58; color:#fff; padding:11px; border-radius:99px;">Solicitar Horário</button>
-                  <div id="lmOut" style="margin-top:8px; font-size:0.82rem; color:#1D5240;"></div>
+                  <button class="ds-btn" onclick="document.getElementById('lmOut').textContent='✓ Recebido! Nossa concierge vai falar com '+(document.getElementById('lmName').value||'você')+'.'" style="width:100%; background:#1F6E5C; color:#fff; padding:11px; border-radius:99px;">Solicitar Horário</button>
+                  <div id="lmOut" style="margin-top:8px; font-size:0.82rem; color:#1F6E5C;"></div>
                 </div>
               </div>
             </div>
@@ -1422,55 +1484,47 @@
           </div>`
       },
 
-      // ==================== 9. PLUS — KINETIX IMÓVEIS (MAPA INTERATIVO DE BAIRROS + FAVORITOS) ====================
+      // ==================== 9. PLUS — KINETIX IMÓVEIS (ARDÓSIA, BRANCO & TERRACOTA) ====================
       {
         id: 'kinetix', plan: 'Plus', price: 500, hasDomain: true,
-        title: 'Kinetix Imóveis Boutique', style: 'Airbnb Luxe • Mapa & Favoritos',
+        title: 'Kinetix Imóveis Boutique', style: 'Arquitetônico • Mapa & Favoritos',
         url: 'kinetiximoveis.com.br',
-        thumbBg: 'linear-gradient(135deg, #FFFFFF, #E5E7EB)', thumbColor: '#111827',
-        thumbAccent: '#10B981', desc: 'Mapa interativo clicável por bairro, filtro de imóveis, favoritos reais e simulador!',
+        thumbBg: 'linear-gradient(135deg, #1E293B, #E07A5F)', thumbColor: '#FFFFFF',
+        thumbAccent: '#FDE68A', desc: 'Portal imobiliário com mapa interativo de bairros, galeria, favoritos reais e simulador!',
         render: () => `
-          <div class="ds-page" style="background:#FFFFFF; color:#111827;">
+          <div class="ds-page" style="background:#FFFFFF; color:#1E293B;">
             <nav class="ds-nav" style="background:rgba(255,255,255,0.92); border-bottom:1px solid #E5E7EB;">
-              <strong>KINETIX<span style="color:#059669;">.</span></strong>
+              <strong>KINETIX<span style="color:#E07A5F;">.</span></strong>
               <div class="ds-nav-tabs">
                 <button class="ds-nav-btn active" onclick="demoGo('kxP1', this)">Explorar + Mapa</button>
                 <button class="ds-nav-btn" onclick="demoGo('kxP2', this)">Simulador</button>
                 <button class="ds-nav-btn" onclick="kxOpenFavs(this)">Favoritos (<span id="kxFavCount">0</span>)</button>
               </div>
-              <span style="font-size:0.74rem; background:#ECFDF5; color:#065F46; padding:5px 12px; border-radius:99px; font-weight:700;">kinetiximoveis.com.br</span>
+              <span style="font-size:0.74rem; background:#FFF1ED; color:#C2410C; padding:5px 12px; border-radius:99px; font-weight:700;">kinetiximoveis.com.br</span>
             </nav>
             <div class="ds-inner">
               <div id="kxP1" class="ds-subpage active ds-sec">
-                <h1 style="font-size:2.25rem; line-height:1.08; margin-bottom:14px;">Explore imóveis clicando nos pinos do mapa.</h1>
-                <div class="ds-map-box" style="background:#F3F4F6; padding:12px; margin-bottom:18px;">
+                <h1 style="font-size:2.25rem; line-height:1.08; margin-bottom:14px;">Imóveis selecionados por arquitetura e luz natural.</h1>
+                <div class="ds-map-box" style="background:#F3F4F6; padding:12px; margin-bottom:22px;">
                   <svg viewBox="0 0 600 165" style="width:100%; height:165px;">
-                    <rect width="600" height="165" fill="#E5E7EB"/>
-                    <path d="M0 80 Q 180 40, 360 90 T 600 60" stroke="#93C5FD" stroke-width="14" fill="none"/>
-                    <path d="M100 0 V165 M300 0 V165 M470 0 V165" stroke="#fff" stroke-width="5"/>
-                    <g class="ds-map-pin" onclick="kxMapPick('Loft Jardins Sun • 142m² • R$ 1.290.000')">
-                      <rect x="135" y="40" width="88" height="26" rx="13" fill="#111827"/><text x="179" y="57" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">R$ 1,29M</text>
-                    </g>
-                    <g class="ds-map-pin" onclick="kxMapPick('Apartamento Pinheiros • 96m² • R$ 850.000')">
-                      <rect x="275" y="95" width="82" height="26" rx="13" fill="#059669"/><text x="316" y="112" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">R$ 850k</text>
-                    </g>
-                    <g class="ds-map-pin" onclick="kxMapPick('Casa Pátio Verde • 310m² • R$ 2.150.000')">
-                      <rect x="445" y="34" width="88" height="26" rx="13" fill="#111827"/><text x="489" y="51" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">R$ 2,15M</text>
-                    </g>
+                    <rect width="600" height="165" fill="#E5E7EB"/><path d="M0 80 Q 180 40, 360 90 T 600 60" stroke="#93C5FD" stroke-width="14" fill="none"/><path d="M100 0 V165 M300 0 V165 M470 0 V165" stroke="#fff" stroke-width="5"/>
+                    <g class="ds-map-pin" onclick="kxMapPick('Loft Jardins Sun • 142m² • R$ 1.290.000')"><rect x="135" y="40" width="88" height="26" rx="13" fill="#1E293B"/><text x="179" y="57" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">R$ 1,29M</text></g>
+                    <g class="ds-map-pin" onclick="kxMapPick('Apartamento Pinheiros • 96m² • R$ 850.000')"><rect x="275" y="95" width="82" height="26" rx="13" fill="#E07A5F"/><text x="316" y="112" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">R$ 850k</text></g>
+                    <g class="ds-map-pin" onclick="kxMapPick('Casa Pátio Verde • 310m² • R$ 2.150.000')"><rect x="445" y="34" width="88" height="26" rx="13" fill="#1E293B"/><text x="489" y="51" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">R$ 2,15M</text></g>
                   </svg>
-                  <div id="kxMapInfo" style="background:#fff; padding:10px 14px; border-radius:10px; font-size:0.84rem; font-weight:600; color:#059669; margin-top:8px;">Clique em qualquer preço no mapa acima para destacar o imóvel.</div>
+                  <div id="kxMapInfo" style="background:#fff; padding:10px 14px; border-radius:10px; font-size:0.84rem; font-weight:600; color:#C2410C; margin-top:8px;">Clique em qualquer preço no mapa acima para destacar o imóvel.</div>
                 </div>
                 <div class="ds-grid-3">
-                  <div class="kx-item" style="border:1px solid #E5E7EB; border-radius:18px; padding:16px;"><div style="display:flex; justify-content:space-between;"><strong>Loft Jardins Sun</strong><button class="ds-btn" onclick="kxFav(this,'Loft Jardins Sun • R$ 1.290.000')" style="background:#F3F4F6; width:28px; height:28px; border-radius:50%; color:#059669;">♡</button></div><div style="font-size:0.8rem; color:#6B7280; margin:4px 0;">142m² • 3 suítes</div><strong style="color:#059669;">R$ 1.290.000</strong></div>
-                  <div class="kx-item" style="border:1px solid #E5E7EB; border-radius:18px; padding:16px;"><div style="display:flex; justify-content:space-between;"><strong>Apto Pinheiros</strong><button class="ds-btn" onclick="kxFav(this,'Apartamento Pinheiros • R$ 850.000')" style="background:#F3F4F6; width:28px; height:28px; border-radius:50%; color:#059669;">♡</button></div><div style="font-size:0.8rem; color:#6B7280; margin:4px 0;">96m² • 2 suítes</div><strong style="color:#059669;">R$ 850.000</strong></div>
-                  <div class="kx-item" style="border:1px solid #E5E7EB; border-radius:18px; padding:16px;"><div style="display:flex; justify-content:space-between;"><strong>Casa Pátio Verde</strong><button class="ds-btn" onclick="kxFav(this,'Casa Pátio Verde • R$ 2.150.000')" style="background:#F3F4F6; width:28px; height:28px; border-radius:50%; color:#059669;">♡</button></div><div style="font-size:0.8rem; color:#6B7280; margin:4px 0;">310m² • 4 suítes</div><strong style="color:#059669;">R$ 2.150.000</strong></div>
+                  <div class="kx-item" style="border:1px solid #E5E7EB; border-radius:18px; padding:16px;">${mkArt('#1E293B','#334155','#E07A5F','JARDINS • 142m²','arch')}<div style="display:flex; justify-content:space-between; margin-top:10px;"><strong>Loft Jardins Sun</strong><button class="ds-btn" onclick="kxFav(this,'Loft Jardins Sun • R$ 1.290.000')" style="background:#F3F4F6; width:28px; height:28px; border-radius:50%; color:#E07A5F;">♡</button></div><div style="font-size:0.8rem; color:#6B7280; margin:4px 0;">3 suítes • Terraço</div><strong style="color:#E07A5F;">R$ 1.290.000</strong></div>
+                  <div class="kx-item" style="border:1px solid #E5E7EB; border-radius:18px; padding:16px;">${mkArt('#334155','#64748B','#FDE68A','PINHEIROS • 96m²','grid')}<div style="display:flex; justify-content:space-between; margin-top:10px;"><strong>Apto Pinheiros</strong><button class="ds-btn" onclick="kxFav(this,'Apartamento Pinheiros • R$ 850.000')" style="background:#F3F4F6; width:28px; height:28px; border-radius:50%; color:#E07A5F;">♡</button></div><div style="font-size:0.8rem; color:#6B7280; margin:4px 0;">2 suítes • Vista livre</div><strong style="color:#E07A5F;">R$ 850.000</strong></div>
+                  <div class="kx-item" style="border:1px solid #E5E7EB; border-radius:18px; padding:16px;">${mkArt('#C2410C','#E07A5F','#FFF1ED','MORUMBI • 310m²','wave')}<div style="display:flex; justify-content:space-between; margin-top:10px;"><strong>Casa Pátio Verde</strong><button class="ds-btn" onclick="kxFav(this,'Casa Pátio Verde • R$ 2.150.000')" style="background:#F3F4F6; width:28px; height:28px; border-radius:50%; color:#E07A5F;">♡</button></div><div style="font-size:0.8rem; color:#6B7280; margin:4px 0;">4 suítes • Jardim</div><strong style="color:#E07A5F;">R$ 2.150.000</strong></div>
                 </div>
               </div>
               <div id="kxP2" class="ds-subpage ds-sec">
                 <h2 style="font-size:1.85rem; margin-bottom:14px;">Simulador de Financiamento</h2>
                 <div class="ds-grid-2" style="background:#F3F4F6; border-radius:22px; padding:24px;">
-                  <div><div style="font-size:0.86rem; color:#6B7280; margin-bottom:8px;">Valor: <strong id="kxVal" style="color:#111827;">R$ 850.000</strong></div><input type="range" min="400" max="2500" step="50" value="850" oninput="kxSim(this.value)" style="width:100%; accent-color:#059669;"></div>
-                  <div style="background:#fff; padding:18px; border-radius:16px; display:grid; gap:10px;"><div style="display:flex; justify-content:space-between;"><span>Entrada (20%)</span><strong id="kxDown" style="color:#059669;">R$ 170.000</strong></div><div style="display:flex; justify-content:space-between;"><span>Parcela est.</span><strong id="kxInst">R$ 6.800 / mês</strong></div></div>
+                  <div><div style="font-size:0.86rem; color:#6B7280; margin-bottom:8px;">Valor: <strong id="kxVal" style="color:#1E293B;">R$ 850.000</strong></div><input type="range" min="400" max="2500" step="50" value="850" oninput="kxSim(this.value)" style="width:100%; accent-color:#E07A5F;"></div>
+                  <div style="background:#fff; padding:18px; border-radius:16px; display:grid; gap:10px;"><div style="display:flex; justify-content:space-between;"><span>Entrada (20%)</span><strong id="kxDown" style="color:#E07A5F;">R$ 170.000</strong></div><div style="display:flex; justify-content:space-between;"><span>Parcela est.</span><strong id="kxInst">R$ 6.800 / mês</strong></div></div>
                 </div>
               </div>
               <div id="kxP3" class="ds-subpage ds-sec">
@@ -1478,273 +1532,231 @@
                 <div id="kxFavList" style="background:#F3F4F6; border-radius:20px; padding:22px; color:#6B7280;">Clique no ♥ de qualquer imóvel em Explorar para salvá-lo aqui!</div>
               </div>
             </div>
-            <footer class="ds-footer" style="background:#111827; color:#9CA3AF;"><strong>Kinetix Imóveis</strong><span>kinetiximoveis.com.br</span></footer>
+            <footer class="ds-footer" style="background:#1E293B; color:#CBD5E1;"><strong>Kinetix Imóveis</strong><span>kinetiximoveis.com.br</span></footer>
           </div>`
       },
 
-      // ==================== 10. ULTRA — PULSEPAY (TRYLINER.TECH STYLE + LIQUID GLASS + TERMINAL) ====================
+      // ==================== 10. ULTRA — PULSEPAY (ÍNDIGO, NOITE & CIANO) ====================
       {
         id: 'pulsepay', plan: 'Ultra', price: 1000, hasDomain: true,
-        title: 'PulsePay Fintech + IA', style: 'TryLiner.tech + Liquid Glass',
+        title: 'PulsePay Fintech + IA', style: 'Dark Tech • Índigo & Ciano',
         url: 'pulsepay.com.br',
-        thumbBg: 'linear-gradient(135deg, #06090B, #0D2D22)', thumbColor: '#ECFDF5',
-        thumbAccent: '#34D399', desc: 'Inspirado no tryliner.tech: barras técnicas retas, Liquid Glass, busca ao vivo, terminal API e Sinjorino IA!',
+        thumbBg: 'linear-gradient(135deg, #090B1A, #312E81)', thumbColor: '#EEF2FF',
+        thumbAccent: '#22D3EE', desc: 'Dashboard ao vivo, busca instantânea, smart-link copiável, terminal API e Sinjorino IA!',
         render: () => `
-          <div class="ds-page lg-canvas ds-bg-grid-anim" style="background-color:#050708; color:#F8FAFC;">
-            <div class="lg-orb-a" style="width:360px; height:360px; background:rgba(16,185,129,0.22); top:-90px; left:-60px;"></div>
-            <div class="lg-orb-b" style="width:320px; height:320px; background:rgba(14,165,233,0.16); bottom:-40px; right:-60px; animation-delay:-4s;"></div>
-
-            <nav class="ds-nav" style="background:rgba(5,7,8,0.78); border-bottom:1px solid rgba(255,255,255,0.1);">
-              <strong style="font-size:1.08rem;">⚡ Pulse<span style="color:#34D399;">Pay</span></strong>
+          <div class="ds-page lg-canvas ds-bg-grid-anim" style="background-color:#070812; color:#F8FAFC;">
+            <div class="lg-orb-a" style="width:360px; height:360px; background:rgba(79,70,229,0.28); top:-90px; left:-60px;"></div>
+            <div class="lg-orb-b" style="width:320px; height:320px; background:rgba(34,211,238,0.18); bottom:-40px; right:-60px; animation-delay:-4s;"></div>
+            <nav class="ds-nav" style="background:rgba(7,8,18,0.8); border-bottom:1px solid rgba(255,255,255,0.1);">
+              <strong style="font-size:1.08rem;">⚡ Pulse<span style="color:#22D3EE;">Pay</span></strong>
               <div class="ds-nav-tabs">
                 <button class="ds-nav-btn ds-sharp-btn active" onclick="demoGo('ppP1', this)">Visão Geral</button>
                 <button class="ds-nav-btn ds-sharp-btn" onclick="demoGo('ppP2', this)">Busca &amp; Link</button>
                 <button class="ds-nav-btn ds-sharp-btn" onclick="demoGo('ppP3', this)">Terminal API</button>
                 <button class="ds-nav-btn ds-sharp-btn" onclick="demoGo('ppP4', this)">Sinjorino IA</button>
               </div>
-              <span class="ds-mono" style="font-size:0.72rem; color:#34D399; border:1px solid rgba(52,211,153,0.3); padding:3px 10px; border-radius:4px;">v2.4 • LIVE</span>
+              <span class="ds-mono" style="font-size:0.72rem; color:#22D3EE; border:1px solid rgba(34,211,238,0.35); padding:3px 10px; border-radius:4px;">pulsepay.com.br</span>
             </nav>
-
             <div class="ds-inner">
-              <!-- PÁGINA 1 -->
               <div id="ppP1" class="ds-subpage active ds-sec">
-                <div class="ds-grid-2">
+                <div class="ds-grid-2" style="margin-bottom:28px;">
                   <div>
-                    <div class="ds-mono" style="display:inline-flex; gap:8px; align-items:center; font-size:0.72rem; color:#34D399; border:1px solid rgba(52,211,153,0.3); padding:4px 10px; border-radius:4px; margin-bottom:14px;">
-                      <span>99.99% UPTIME</span><span>•</span><span>LATÊNCIA 18ms</span>
-                    </div>
-                    <h1 style="font-size:2.55rem; line-height:1.04; margin-bottom:14px;">Infraestrutura financeira em vidro e código limpo.</h1>
-                    <p style="color:#94A3B8; font-size:0.92rem; margin-bottom:20px;">Visual inspirado no padrão técnico do <strong>tryliner.tech</strong> com painéis Liquid Glass, smart-links copiáveis e Sinjorino IA 24h.</p>
+                    <div class="ds-mono" style="display:inline-flex; gap:8px; font-size:0.72rem; color:#22D3EE; border:1px solid rgba(34,211,238,0.35); padding:4px 10px; border-radius:4px; margin-bottom:14px;"><span>99.99% UPTIME</span><span>•</span><span>18ms</span></div>
+                    <h1 style="font-size:2.5rem; line-height:1.05; margin-bottom:14px;">Pagamentos instantâneos em alta escala.</h1>
+                    <p style="color:#94A3B8; font-size:0.92rem; margin-bottom:20px;">Painéis translúcidos, gráfico em tempo real, terminal de testes e assistente Sinjorino IA atendendo 24h.</p>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                      <button class="ds-btn ds-sharp-btn" onclick="demoGo('ppP3', document.querySelectorAll('#viewportFrame .ds-nav-btn')[2])" style="background:#34D399; color:#050708; padding:11px 18px;">Testar Terminal API →</button>
-                      <button class="ds-btn ds-sharp-btn" onclick="demoGo('ppP4', document.querySelectorAll('#viewportFrame .ds-nav-btn')[3])" style="background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.14); padding:11px 18px;">Abrir Sinjorino IA</button>
+                      <button class="ds-btn ds-sharp-btn" onclick="demoGo('ppP3', document.querySelectorAll('#viewportFrame .ds-nav-btn')[2])" style="background:#22D3EE; color:#070812; padding:11px 18px;">Testar Terminal →</button>
+                      <button class="ds-btn ds-sharp-btn" onclick="demoGo('ppP4', document.querySelectorAll('#viewportFrame .ds-nav-btn')[3])" style="background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.14); padding:11px 18px;">Sinjorino IA</button>
                     </div>
                   </div>
-
-                  <div class="liner-card" style="padding:20px;">
+                  <div class="tech-panel" style="padding:20px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                      <span class="ds-mono" style="font-size:0.74rem; color:#94A3B8;">RECEITA EM TEMPO REAL</span>
+                      <span class="ds-mono" style="font-size:0.74rem; color:#94A3B8;">RECEITA PROCESSADA</span>
                       <div style="display:flex; gap:4px;">
-                        <button class="ds-btn ds-sharp-btn" onclick="ppChart('7d')" style="background:#34D399; color:#050708; padding:3px 9px; font-size:0.72rem;">7d</button>
+                        <button class="ds-btn ds-sharp-btn" onclick="ppChart('7d')" style="background:#22D3EE; color:#070812; padding:3px 9px; font-size:0.72rem;">7d</button>
                         <button class="ds-btn ds-sharp-btn" onclick="ppChart('30d')" style="background:rgba(255,255,255,0.1); color:#fff; padding:3px 9px; font-size:0.72rem;">30d</button>
                         <button class="ds-btn ds-sharp-btn" onclick="ppChart('12m')" style="background:rgba(255,255,255,0.1); color:#fff; padding:3px 9px; font-size:0.72rem;">12m</button>
                       </div>
                     </div>
-                    <div id="ppVal" style="font-size:1.9rem; font-weight:800; color:#34D399; margin-bottom:14px;">R$ 148.920</div>
+                    <div id="ppVal" style="font-size:1.9rem; font-weight:800; color:#22D3EE; margin-bottom:14px;">R$ 148.920</div>
                     <div id="ppBars" style="display:flex; align-items:flex-end; gap:6px; height:85px; margin-bottom:14px;">
-                      <div style="flex:1; height:45%; background:rgba(52,211,153,0.45); transition:height 0.3s;"></div>
-                      <div style="flex:1; height:68%; background:rgba(52,211,153,0.65); transition:height 0.3s;"></div>
-                      <div style="flex:1; height:52%; background:rgba(52,211,153,0.5); transition:height 0.3s;"></div>
-                      <div style="flex:1; height:84%; background:#34D399; transition:height 0.3s;"></div>
-                      <div style="flex:1; height:95%; background:#A7F3D0; transition:height 0.3s;"></div>
+                      <div style="flex:1; height:45%; background:rgba(79,70,229,0.65); transition:height 0.3s;"></div>
+                      <div style="flex:1; height:68%; background:rgba(99,102,241,0.8); transition:height 0.3s;"></div>
+                      <div style="flex:1; height:52%; background:rgba(56,189,248,0.65); transition:height 0.3s;"></div>
+                      <div style="flex:1; height:84%; background:#22D3EE; transition:height 0.3s;"></div>
+                      <div style="flex:1; height:95%; background:#A5F3FC; transition:height 0.3s;"></div>
                     </div>
-                    <div class="ds-mono" style="background:rgba(0,0,0,0.45); padding:10px; border-radius:6px; font-size:0.74rem; color:#A7F3D0; border:1px solid rgba(52,211,153,0.2);">
-                      POST /v1/pix/charge → 200 OK (18ms)
-                    </div>
+                    <div class="ds-mono" style="background:rgba(0,0,0,0.45); padding:10px; border-radius:6px; font-size:0.74rem; color:#A5F3FC; border:1px solid rgba(34,211,238,0.2);">POST /v1/pix/charge → 200 OK (18ms)</div>
                   </div>
                 </div>
+                <div class="ds-grid-3">
+                  ${mkArt('#0F172A','#312E81','#22D3EE','Checkout Transparente','grid')}
+                  ${mkArt('#1E1B4B','#0F172A','#818CF8','Split Marketplace','arch')}
+                  ${mkArt('#083344','#1E1B4B','#22D3EE','Antifraude Neural','wave')}
+                </div>
               </div>
-
-              <!-- PÁGINA 2: BUSCA AO VIVO + SMART LINK COPIÁVEL -->
               <div id="ppP2" class="ds-subpage ds-sec">
-                <div class="liner-card" style="padding:24px;">
+                <div class="tech-panel" style="padding:24px;">
                   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
                     <strong>Smart Link de Cobrança</strong>
                     <div style="display:flex; align-items:center; gap:8px; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.14); padding:6px 12px; border-radius:6px;">
-                      <span class="ds-mono" style="font-size:0.78rem; color:#6EE7B7;">pay.pulsepay.com.br/k7Qm2x</span>
-                      <button class="ds-btn ds-sharp-btn" onclick="this.textContent='Copiado ✓'" style="background:#34D399; color:#050708; padding:4px 10px; font-size:0.72rem;">Copiar</button>
+                      <span class="ds-mono" style="font-size:0.78rem; color:#22D3EE;">pay.pulsepay.com.br/k7Qm2x</span>
+                      <button class="ds-btn ds-sharp-btn" onclick="this.textContent='Copiado ✓'" style="background:#22D3EE; color:#070812; padding:4px 10px; font-size:0.72rem;">Copiar</button>
                     </div>
                   </div>
                   <input type="text" oninput="ppSearch(this.value)" placeholder="Buscar método ao vivo (ex: pix, split, cartao)..." style="width:100%; padding:11px 14px; border-radius:6px; border:1px solid rgba(255,255,255,0.16); background:rgba(0,0,0,0.35); color:#fff; font-size:16px; margin-bottom:12px;">
-                  <div style="display:grid; gap:8px;" id="ppSearchList">
-                    <div class="pp-m" style="padding:12px; border:1px solid rgba(255,255,255,0.1); border-radius:6px; display:flex; justify-content:space-between;"><span>Pix Instantâneo D+0</span><span class="ds-mono" style="color:#34D399;">0,00% até 50k</span></div>
-                    <div class="pp-m" style="padding:12px; border:1px solid rgba(255,255,255,0.1); border-radius:6px; display:flex; justify-content:space-between;"><span>Cartão de Crédito 12x + Antifraude</span><span class="ds-mono" style="color:#34D399;">2,99%</span></div>
-                    <div class="pp-m" style="padding:12px; border:1px solid rgba(255,255,255,0.1); border-radius:6px; display:flex; justify-content:space-between;"><span>Split Automático Marketplace</span><span class="ds-mono" style="color:#34D399;">99.9% Match</span></div>
+                  <div style="display:grid; gap:8px;">
+                    <div class="pp-m" style="padding:12px; border:1px solid rgba(255,255,255,0.1); border-radius:6px; display:flex; justify-content:space-between;"><span>Pix Instantâneo D+0</span><span class="ds-mono" style="color:#22D3EE;">0,00% até 50k</span></div>
+                    <div class="pp-m" style="padding:12px; border:1px solid rgba(255,255,255,0.1); border-radius:6px; display:flex; justify-content:space-between;"><span>Cartão de Crédito 12x</span><span class="ds-mono" style="color:#22D3EE;">2,99%</span></div>
+                    <div class="pp-m" style="padding:12px; border:1px solid rgba(255,255,255,0.1); border-radius:6px; display:flex; justify-content:space-between;"><span>Split Automático Marketplace</span><span class="ds-mono" style="color:#22D3EE;">99.9% Match</span></div>
                   </div>
                 </div>
               </div>
-
-              <!-- PÁGINA 3: TERMINAL API -->
               <div id="ppP3" class="ds-subpage ds-sec">
-                <div class="liner-card" style="padding:24px;">
+                <div class="tech-panel" style="padding:24px;">
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                    <span class="ds-mono" style="color:#6EE7B7; font-size:0.84rem;">PULSEPAY CONSOLE</span>
-                    <button class="ds-btn ds-sharp-btn" onclick="ppLogRun()" style="background:#34D399; color:#050708; padding:7px 14px; font-size:0.78rem;">▶ Disparar Pix Teste</button>
+                    <span class="ds-mono" style="color:#22D3EE; font-size:0.84rem;">PULSEPAY CONSOLE</span>
+                    <button class="ds-btn ds-sharp-btn" onclick="ppLogRun()" style="background:#22D3EE; color:#070812; padding:7px 14px; font-size:0.78rem;">▶ Disparar Pix Teste</button>
                   </div>
-                  <div id="ppTerm" class="ds-mono" style="background:#020403; border:1px solid rgba(255,255,255,0.12); padding:16px; border-radius:6px; font-size:0.78rem; color:#A7F3D0; min-height:110px; line-height:1.7;">
-                    > GET /v1/health → 200 OK (11ms)<br>
-                    > POST /v1/webhooks/verify → SIGNATURE VALID
-                  </div>
+                  <div id="ppTerm" class="ds-mono" style="background:#020403; border:1px solid rgba(255,255,255,0.12); padding:16px; border-radius:6px; font-size:0.78rem; color:#A5F3FC; min-height:120px; line-height:1.7;">> GET /v1/health → 200 OK (11ms)<br>> POST /v1/webhooks/verify → SIGNATURE VALID</div>
                 </div>
               </div>
-
-              <!-- PÁGINA 4: SINJORINO IA -->
               <div id="ppP4" class="ds-subpage ds-sec">
-                <div class="liner-card" style="padding:24px; max-width:680px; margin:0 auto;">
-                  <div style="font-weight:700; color:#6EE7B7; margin-bottom:10px;">✦ Sinjorino IA • Suporte 24h</div>
-                  <div id="uChat1" style="height:175px; overflow-y:auto; font-size:0.84rem; display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
-                    <div style="background:rgba(255,255,255,0.08); padding:10px 14px; border-radius:8px;">Olá! Pergunte sobre taxas Pix, saque ou integração API.</div>
-                  </div>
-                  <div style="display:flex; gap:8px;">
-                    <input id="uIn1" type="text" placeholder="Pergunte qualquer coisa..." style="flex:1; padding:11px 14px; border-radius:6px; border:1px solid rgba(255,255,255,0.18); background:rgba(0,0,0,0.4); color:#fff; font-size:16px;">
-                    <button class="ds-btn ds-sharp-btn" onclick="ultraSend('uChat1','uIn1','pulse')" style="background:#34D399; color:#050708; padding:11px 18px;">Enviar</button>
-                  </div>
+                <div class="tech-panel" style="padding:24px; max-width:680px; margin:0 auto;">
+                  <div style="font-weight:700; color:#22D3EE; margin-bottom:10px;">✦ Sinjorino IA • Suporte 24h</div>
+                  <div id="uChat1" style="height:175px; overflow-y:auto; font-size:0.84rem; display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"><div style="background:rgba(255,255,255,0.08); padding:10px 14px; border-radius:8px;">Olá! Pergunte sobre taxas Pix, saque ou integração API.</div></div>
+                  <div style="display:flex; gap:8px;"><input id="uIn1" type="text" placeholder="Pergunte qualquer coisa..." style="flex:1; padding:11px 14px; border-radius:6px; border:1px solid rgba(255,255,255,0.18); background:rgba(0,0,0,0.4); color:#fff; font-size:16px;"><button class="ds-btn ds-sharp-btn" onclick="ultraSend('uChat1','uIn1','pulse')" style="background:#22D3EE; color:#070812; padding:11px 18px;">Enviar</button></div>
                 </div>
               </div>
             </div>
-            <footer class="ds-footer" style="border-top:1px solid rgba(255,255,255,0.08); color:#64748B;"><strong>PulsePay</strong><span>pulsepay.com.br • TryLiner + Liquid Glass</span></footer>
+            <footer class="ds-footer" style="border-top:1px solid rgba(255,255,255,0.08); color:#64748B;"><strong>PulsePay</strong><span>pulsepay.com.br</span></footer>
           </div>`
       },
 
-      // ==================== 11. ULTRA — WAVESYNC STUDIO (100% VIBE TRYLINER.TECH + EQUALIZADOR + IA) ====================
+      // ==================== 11. ULTRA — WAVESYNC AUDIO (MAGENTA, VIOLETA & OBSIDIANA) ====================
       {
         id: 'wavesync', plan: 'Ultra', price: 1000, hasDomain: true,
-        title: 'WaveSync Audio + IA', style: '100% TryLiner.tech • Player & Sync',
+        title: 'WaveSync Audio + IA', style: 'Player & Sync • Magenta & Violeta',
         url: 'wavesync.com.br',
-        thumbBg: 'linear-gradient(135deg, #09090B, #16302B)', thumbColor: '#F8FAFC',
-        thumbAccent: '#10B981', desc: 'Inspirado diretamente no tryliner.tech: player sincronizado, equalizador vivo, terminal e IA!',
+        thumbBg: 'linear-gradient(135deg, #09070D, #701A75)', thumbColor: '#FDF4FF',
+        thumbAccent: '#E879F9', desc: 'Estúdio de áudio com player vivo, equalizador animado, importador API e Sinjorino IA!',
         render: () => `
-          <div class="ds-page lg-canvas" style="background:#090A0C; color:#F8FAFC;">
-            <div class="lg-orb-a" style="width:380px; height:380px; background:rgba(16,185,129,0.2); top:-100px; right:-80px;"></div>
-            <nav class="ds-nav" style="background:rgba(9,10,12,0.82); border-bottom:1px solid rgba(255,255,255,0.09);">
-              <strong>◈ WaveSync</strong>
+          <div class="ds-page lg-canvas" style="background:#09070D; color:#F8FAFC;">
+            <div class="lg-orb-a" style="width:380px; height:380px; background:rgba(217,70,239,0.22); top:-100px; right:-80px;"></div>
+            <nav class="ds-nav" style="background:rgba(9,7,13,0.84); border-bottom:1px solid rgba(255,255,255,0.09);">
+              <strong>◈ Wave<span style="color:#E879F9;">Sync</span></strong>
               <div class="ds-nav-tabs">
                 <button class="ds-nav-btn ds-sharp-btn active" onclick="demoGo('wsP1', this)">Player &amp; Sync</button>
                 <button class="ds-nav-btn ds-sharp-btn" onclick="demoGo('wsP2', this)">Importar API</button>
                 <button class="ds-nav-btn ds-sharp-btn" onclick="demoGo('wsP3', this)">Sinjorino IA</button>
               </div>
-              <span class="ds-mono" style="font-size:0.72rem; color:#10B981;">wavesync.com.br</span>
+              <span class="ds-mono" style="font-size:0.72rem; color:#E879F9;">wavesync.com.br</span>
             </nav>
-
             <div class="ds-inner">
               <div id="wsP1" class="ds-subpage active ds-sec">
-                <div class="ds-grid-2">
+                <div class="ds-grid-2" style="margin-bottom:28px;">
                   <div>
-                    <span class="ds-mono" style="font-size:0.72rem; color:#10B981; border:1px solid rgba(16,185,129,0.35); padding:4px 10px; border-radius:4px;">99.4% MATCH • OFFSET 0.00s</span>
+                    <span class="ds-mono" style="font-size:0.72rem; color:#E879F9; border:1px solid rgba(232,121,249,0.35); padding:4px 10px; border-radius:4px;">99.4% MATCH • OFFSET 0.00s</span>
                     <h1 style="font-size:2.5rem; line-height:1.05; margin:14px 0;">Áudio espacial e letras sincronizadas sem atraso.</h1>
-                    <p style="color:#94A3B8; font-size:0.94rem; margin-bottom:18px;">Clique em <strong>Play</strong> no console ao lado para animar o equalizador e testar o link de sala compartilhada.</p>
+                    <p style="color:#A1A1AA; font-size:0.94rem; margin-bottom:18px;">Clique em <strong>Play</strong> para animar o equalizador e copie o link de sala compartilhada.</p>
                     <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); padding:7px 12px; border-radius:6px;">
-                      <span class="ds-mono" style="font-size:0.76rem; color:#A7F3D0;">wavesync.com.br/s/live-94</span>
-                      <button class="ds-btn ds-sharp-btn" onclick="this.textContent='Copiado ✓'" style="background:#10B981; color:#090A0C; padding:4px 10px; font-size:0.72rem;">Copiar</button>
+                      <span class="ds-mono" style="font-size:0.76rem; color:#F5D0FE;">wavesync.com.br/s/live-94</span>
+                      <button class="ds-btn ds-sharp-btn" onclick="this.textContent='Copiado ✓'" style="background:#D946EF; color:#fff; padding:4px 10px; font-size:0.72rem;">Copiar</button>
                     </div>
                   </div>
-
-                  <div class="liner-card" style="padding:20px;">
+                  <div class="tech-panel" style="padding:20px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                      <div><strong id="wsTrack">Midnight Signal — Studio Master</strong><div class="ds-mono" style="font-size:0.72rem; color:#94A3B8;">FLAC 24-bit • Sync Ativo</div></div>
-                      <button class="ds-btn ds-sharp-btn" onclick="wsToggle(this)" style="background:#10B981; color:#090A0C; padding:8px 16px; font-size:0.8rem;">▶ Play</button>
+                      <div><strong>Midnight Signal — Master</strong><div class="ds-mono" style="font-size:0.72rem; color:#A1A1AA;">FLAC 24-bit • Sync Ativo</div></div>
+                      <button class="ds-btn ds-sharp-btn" onclick="wsToggle(this)" style="background:#D946EF; color:#fff; padding:8px 16px; font-size:0.8rem;">▶ Play</button>
                     </div>
-                    <div id="wsEq" style="display:flex; align-items:flex-end; gap:5px; height:48px; padding:8px; background:rgba(0,0,0,0.4); border-radius:6px; margin-bottom:12px;">
-                      <div class="ds-eq-bar" style="height:40%; animation-play-state:paused;"></div>
-                      <div class="ds-eq-bar" style="height:80%; animation-delay:0.15s; animation-play-state:paused;"></div>
-                      <div class="ds-eq-bar" style="height:60%; animation-delay:0.3s; animation-play-state:paused;"></div>
-                      <div class="ds-eq-bar" style="height:95%; animation-delay:0.1s; animation-play-state:paused;"></div>
-                      <div class="ds-eq-bar" style="height:50%; animation-delay:0.25s; animation-play-state:paused;"></div>
-                      <div class="ds-eq-bar" style="height:85%; animation-delay:0.4s; animation-play-state:paused;"></div>
-                      <div class="ds-eq-bar" style="height:70%; animation-delay:0.2s; animation-play-state:paused;"></div>
-                      <div class="ds-eq-bar" style="height:90%; animation-delay:0.35s; animation-play-state:paused;"></div>
+                    <div id="wsEq" style="display:flex; align-items:flex-end; gap:5px; height:50px; padding:8px; background:rgba(0,0,0,0.45); border-radius:6px; margin-bottom:12px;">
+                      <div class="ds-eq-bar" style="height:40%; animation-play-state:paused;"></div><div class="ds-eq-bar" style="height:80%; animation-delay:0.15s; animation-play-state:paused;"></div><div class="ds-eq-bar" style="height:60%; animation-delay:0.3s; animation-play-state:paused;"></div><div class="ds-eq-bar" style="height:95%; animation-delay:0.1s; animation-play-state:paused;"></div><div class="ds-eq-bar" style="height:50%; animation-delay:0.25s; animation-play-state:paused;"></div><div class="ds-eq-bar" style="height:85%; animation-delay:0.4s; animation-play-state:paused;"></div><div class="ds-eq-bar" style="height:70%; animation-delay:0.2s; animation-play-state:paused;"></div><div class="ds-eq-bar" style="height:90%; animation-delay:0.35s; animation-play-state:paused;"></div>
                     </div>
-                    <div id="wsLyric" class="ds-mono" style="font-size:0.78rem; color:#6EE7B7;">[00:14.20] Pressione Play para iniciar o sync...</div>
+                    <div id="wsLyric" class="ds-mono" style="font-size:0.78rem; color:#F5D0FE;">[00:14.20] Pressione Play para iniciar o sync...</div>
                   </div>
                 </div>
+                <div class="ds-grid-3">
+                  ${mkArt('#4A044E','#86198F','#F5D0FE','Sala Estúdio A','wave')}
+                  ${mkArt('#1E1B4B','#581C87','#E879F9','Mixagem Spatial 7.1','grid')}
+                  ${mkArt('#3B0764','#09070D','#D946EF','Masterização IA','arch')}
+                </div>
               </div>
-
               <div id="wsP2" class="ds-subpage ds-sec">
-                <div class="liner-card" style="padding:24px;">
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                    <span class="ds-mono" style="color:#10B981;">IMPORTADOR DE PLAYLIST</span>
-                    <button class="ds-btn ds-sharp-btn" onclick="document.getElementById('wsImp').innerHTML+='<br>> POST /v1/imports/playlist → 200 OK (42 faixas 100% matched)'" style="background:#10B981; color:#090A0C; padding:7px 14px; font-size:0.78rem;">▶ Importar Agora</button>
-                  </div>
-                  <div id="wsImp" class="ds-mono" style="background:#040506; padding:16px; border-radius:6px; font-size:0.78rem; color:#A7F3D0;">
-                    > Sistema pronto para importar bibliotecas externas...
-                  </div>
+                <div class="tech-panel" style="padding:24px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;"><span class="ds-mono" style="color:#E879F9;">IMPORTADOR DE BIBLIOTECA</span><button class="ds-btn ds-sharp-btn" onclick="document.getElementById('wsImp').innerHTML+='<br>> POST /v1/imports/library → 200 OK (42 faixas 100% matched)'" style="background:#D946EF; color:#fff; padding:7px 14px; font-size:0.78rem;">▶ Importar Agora</button></div>
+                  <div id="wsImp" class="ds-mono" style="background:#040506; padding:16px; border-radius:6px; font-size:0.78rem; color:#F5D0FE;">> Sistema pronto para importar playlists externas...</div>
                 </div>
               </div>
-
               <div id="wsP3" class="ds-subpage ds-sec">
-                <div class="liner-card" style="padding:24px; max-width:680px; margin:0 auto;">
-                  <div style="font-weight:700; color:#6EE7B7; margin-bottom:10px;">✦ Sinjorino IA • Curadoria Musical</div>
-                  <div id="uChat2" style="height:170px; overflow-y:auto; font-size:0.84rem; display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
-                    <div style="background:rgba(255,255,255,0.08); padding:10px 14px; border-radius:8px;">Olá! Pergunte sobre formatos FLAC, sincronização ou planos do estúdio.</div>
-                  </div>
-                  <div style="display:flex; gap:8px;">
-                    <input id="uIn2" type="text" placeholder="Pergunte para a IA..." style="flex:1; padding:11px 14px; border-radius:6px; border:1px solid rgba(255,255,255,0.18); background:rgba(0,0,0,0.4); color:#fff; font-size:16px;">
-                    <button class="ds-btn ds-sharp-btn" onclick="ultraSend('uChat2','uIn2','pulse')" style="background:#10B981; color:#090A0C; padding:11px 18px;">Enviar</button>
-                  </div>
+                <div class="tech-panel" style="padding:24px; max-width:680px; margin:0 auto;">
+                  <div style="font-weight:700; color:#F5D0FE; margin-bottom:10px;">✦ Sinjorino IA • Curadoria Musical</div>
+                  <div id="uChat2" style="height:170px; overflow-y:auto; font-size:0.84rem; display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"><div style="background:rgba(255,255,255,0.08); padding:10px 14px; border-radius:8px;">Olá! Pergunte sobre formatos FLAC, sincronização ou planos do estúdio.</div></div>
+                  <div style="display:flex; gap:8px;"><input id="uIn2" type="text" placeholder="Pergunte para a IA..." style="flex:1; padding:11px 14px; border-radius:6px; border:1px solid rgba(255,255,255,0.18); background:rgba(0,0,0,0.4); color:#fff; font-size:16px;"><button class="ds-btn ds-sharp-btn" onclick="ultraSend('uChat2','uIn2','pulse')" style="background:#D946EF; color:#fff; padding:11px 18px;">Enviar</button></div>
                 </div>
               </div>
             </div>
-            <footer class="ds-footer" style="border-top:1px solid rgba(255,255,255,0.08); color:#64748B;"><strong>WaveSync</strong><span>wavesync.com.br</span></footer>
+            <footer class="ds-footer" style="border-top:1px solid rgba(255,255,255,0.08); color:#71717A;"><strong>WaveSync</strong><span>wavesync.com.br</span></footer>
           </div>`
       },
 
-      // ==================== 12. ULTRA — AURA BIOARQUITETURA (LIQUID GLASS + MAPA SOLAR + IA) ====================
+      // ==================== 12. ULTRA — AURA BIOARQUITETURA (MUSGO, PEDRA & ÂMBAR SOLAR) ====================
       {
         id: 'auraarq', plan: 'Ultra', price: 1000, hasDomain: true,
-        title: 'Aura BioArquitetura + IA', style: 'Spatial Liquid Glass + Mapa Solar',
+        title: 'Aura BioArquitetura + IA', style: 'Dia/Noite + Mapa Solar + IA',
         url: 'auraarq.com.br',
-        thumbBg: 'linear-gradient(135deg, #EAE6DF, #C9DCD3)', thumbColor: '#1C1917',
-        thumbAccent: '#1F5742', desc: 'Liquid Glass espacial com Simulador Dia/Noite, Mapa Topográfico interativo e Concierge IA!',
+        thumbBg: 'linear-gradient(135deg, #2D4A3E, #D97706)', thumbColor: '#FAF8F5',
+        thumbAccent: '#FDE68A', desc: 'Simulador Dia/Noite mudando o site inteiro, portfólio de obras, mapa solar e Concierge IA!',
         render: () => `
           <div class="ds-page lg-canvas" id="auraBg" style="background:linear-gradient(160deg, #F6F4EF, #DCEBE3); color:#1C1917; transition:all 0.5s ease;">
             <div class="lg-orb-a" style="width:340px; height:340px; background:rgba(52,142,108,0.22); top:-60px; right:-40px;"></div>
             <div class="lg-orb-b" style="width:300px; height:300px; background:rgba(217,119,87,0.16); bottom:0; left:-50px; animation-delay:-5s;"></div>
-
             <nav class="ds-nav" style="background:rgba(255,255,255,0.45); border-bottom:1px solid rgba(255,255,255,0.65);">
               <strong style="letter-spacing:0.14em;">AURA STUDIO</strong>
               <div class="ds-nav-tabs">
-                <button class="ds-nav-btn active" onclick="demoGo('auP1', this)">Simulador Solar</button>
-                <button class="ds-nav-btn" onclick="demoGo('auP2', this)">Mapa do Terreno</button>
+                <button class="ds-nav-btn active" onclick="demoGo('auP1', this)">Simulador &amp; Obras</button>
+                <button class="ds-nav-btn" onclick="demoGo('auP2', this)">Mapa Solar</button>
                 <button class="ds-nav-btn" onclick="demoGo('auP3', this)">Concierge IA</button>
               </div>
-              <span style="background:#1F5742; color:#fff; padding:5px 12px; border-radius:99px; font-size:0.73rem; font-weight:700;">auraarq.com.br</span>
+              <span style="background:#2D4A3E; color:#fff; padding:5px 12px; border-radius:99px; font-size:0.73rem; font-weight:700;">auraarq.com.br</span>
             </nav>
-
             <div class="ds-inner">
               <div id="auP1" class="ds-subpage active ds-sec">
-                <div class="ds-grid-2">
+                <div class="ds-grid-2" style="margin-bottom:28px;">
                   <div>
-                    <span class="lg-glass-light" style="display:inline-block; padding:5px 14px; border-radius:99px; font-size:0.72rem; font-weight:700; color:#1F5742; margin-bottom:12px;">SPATIAL LIQUID GLASS</span>
-                    <h1 style="font-size:2.45rem; line-height:1.06; margin-bottom:14px;">Arquitetura viva guiada pela luz solar.</h1>
-                    <p style="opacity:0.8; font-size:0.94rem;">Arraste o horário solar para alternar toda a atmosfera Dia/Noite do projeto.</p>
+                    <span class="frosted-panel" style="display:inline-block; padding:5px 14px; border-radius:99px; font-size:0.72rem; font-weight:700; color:#2D4A3E; margin-bottom:12px;">BIOARQUITETURA INTELIGENTE</span>
+                    <h1 style="font-size:2.45rem; line-height:1.06; margin-bottom:14px;">Arquitetura viva guiada pela trajetória solar.</h1>
+                    <p style="opacity:0.8; font-size:0.94rem;">Arraste o horário ao lado para alternar toda a iluminação Dia/Noite do projeto.</p>
                   </div>
-                  <div class="lg-glass-light" style="border-radius:26px; padding:24px; color:#1C1917;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;"><strong>Horário</strong><span id="auHour" style="font-weight:800; color:#1F5742;">10:00 • Luz Natural</span></div>
-                    <input type="range" min="6" max="20" value="10" oninput="auSun(this.value)" style="width:100%; margin-bottom:16px; accent-color:#1F5742;">
+                  <div class="frosted-panel" style="border-radius:26px; padding:24px; color:#1C1917;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;"><strong>Horário Solar</strong><span id="auHour" style="font-weight:800; color:#2D4A3E;">10:00 • Luz Natural</span></div>
+                    <input type="range" min="6" max="20" value="10" oninput="auSun(this.value)" style="width:100%; margin-bottom:16px; accent-color:#D97706;">
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                      <div style="background:rgba(255,255,255,0.65); padding:14px; border-radius:16px;"><div style="font-size:0.72rem; opacity:0.7;">Luz Natural</div><strong id="auLight" style="font-size:1.2rem; color:#1F5742;">92%</strong></div>
-                      <div style="background:rgba(255,255,255,0.65); padding:14px; border-radius:16px;"><div style="font-size:0.72rem; opacity:0.7;">Energia Solar</div><strong id="auSolar" style="font-size:1.2rem; color:#1F5742;">4.8 kW</strong></div>
+                      <div style="background:rgba(255,255,255,0.65); padding:14px; border-radius:16px;"><div style="font-size:0.72rem; opacity:0.7;">Luz Natural</div><strong id="auLight" style="font-size:1.2rem; color:#2D4A3E;">92%</strong></div>
+                      <div style="background:rgba(255,255,255,0.65); padding:14px; border-radius:16px;"><div style="font-size:0.72rem; opacity:0.7;">Energia Solar</div><strong id="auSolar" style="font-size:1.2rem; color:#D97706;">4.8 kW</strong></div>
                     </div>
                   </div>
                 </div>
+                <h2 style="font-size:1.75rem; margin-bottom:14px;">Obras Executadas</h2>
+                <div class="ds-grid-3">
+                  ${mkArt('#2D4A3E','#6B9080','#FAF8F5','Casa Serrana • 340m²','arch')}
+                  ${mkArt('#78350F','#D97706','#FEF3C7','Pavilhão Madeira Viva','wave')}
+                  ${mkArt('#1C1917','#2D4A3E','#A7F3D0','Estúdio Solar Urbano','grid')}
+                </div>
               </div>
-
               <div id="auP2" class="ds-subpage ds-sec">
-                <div class="lg-glass-light" style="border-radius:26px; padding:24px; color:#1C1917;">
+                <div class="frosted-panel" style="border-radius:26px; padding:24px; color:#1C1917;">
                   <h2 style="font-size:1.7rem; margin-bottom:12px;">Mapa Topográfico &amp; Implantação</h2>
                   <div class="ds-map-box" style="background:#DCEBE3; padding:12px;">
-                    <svg viewBox="0 0 500 160" style="width:100%; height:160px;">
-                      <rect width="500" height="160" fill="#DCEBE3"/>
-                      <path d="M20 130 Q 150 40, 320 90 T 480 40" stroke="#1F5742" stroke-opacity="0.35" stroke-width="2" fill="none"/>
-                      <path d="M20 100 Q 170 15, 340 65 T 480 20" stroke="#1F5742" stroke-opacity="0.35" stroke-width="2" fill="none"/>
-                      <circle class="ds-map-pin" cx="180" cy="70" r="11" fill="#1F5742" onclick="document.getElementById('auMapNote').textContent='☀️ Face Norte: Ideal para sala e painéis fotovoltaicos (máxima luz no inverno)'"/>
-                      <circle class="ds-map-pin" cx="330" cy="95" r="11" fill="#D97757" onclick="document.getElementById('auMapNote').textContent='💧 Captação Pluvial: Cisterna subterrânea de 5.000L conectada ao jardim'"/>
-                    </svg>
-                    <div id="auMapNote" style="background:#fff; padding:10px 14px; border-radius:10px; font-size:0.82rem; font-weight:600; margin-top:8px;">Clique nos pinos do terreno (verde ou terracota) para ver o estudo técnico.</div>
+                    <svg viewBox="0 0 500 160" style="width:100%; height:160px;"><rect width="500" height="160" fill="#DCEBE3"/><path d="M20 130 Q 150 40, 320 90 T 480 40" stroke="#2D4A3E" stroke-opacity="0.35" stroke-width="2" fill="none"/><path d="M20 100 Q 170 15, 340 65 T 480 20" stroke="#2D4A3E" stroke-opacity="0.35" stroke-width="2" fill="none"/><circle class="ds-map-pin" cx="180" cy="70" r="11" fill="#D97706" onclick="document.getElementById('auMapNote').textContent='☀️ Face Norte: Ideal para sala e painéis solares (máxima luz)'"/><circle class="ds-map-pin" cx="330" cy="95" r="11" fill="#2D4A3E" onclick="document.getElementById('auMapNote').textContent='💧 Captação Pluvial: Cisterna subterrânea de 5.000L'"/></svg>
+                    <div id="auMapNote" style="background:#fff; padding:10px 14px; border-radius:10px; font-size:0.82rem; font-weight:600; margin-top:8px;">Clique nos pinos (âmbar ou musgo) para ver o estudo técnico.</div>
                   </div>
                 </div>
               </div>
-
               <div id="auP3" class="ds-subpage ds-sec">
                 <div style="background:#1C1917; color:#fff; border-radius:26px; padding:24px; max-width:680px; margin:0 auto;">
                   <div style="font-weight:700; color:#8AE0B6; margin-bottom:10px;">✦ Concierge Aura (Sinjorino IA)</div>
-                  <div id="uChat3" style="height:170px; overflow-y:auto; font-size:0.84rem; display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
-                    <div style="background:rgba(255,255,255,0.1); padding:10px 14px; border-radius:12px;">Olá! Pergunte sobre projetos à distância, energia solar ou visita ao terreno.</div>
-                  </div>
-                  <div style="display:flex; gap:8px;">
-                    <input id="uIn3" type="text" placeholder="Pergunte sobre seu projeto..." style="flex:1; padding:11px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#fff; font-size:16px;">
-                    <button class="ds-btn" onclick="ultraSend('uChat3','uIn3','aura')" style="background:#8AE0B6; color:#1C1917; padding:11px 18px; border-radius:12px;">Enviar</button>
-                  </div>
+                  <div id="uChat3" style="height:170px; overflow-y:auto; font-size:0.84rem; display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"><div style="background:rgba(255,255,255,0.1); padding:10px 14px; border-radius:12px;">Olá! Pergunte sobre projetos à distância, energia solar ou visita ao terreno.</div></div>
+                  <div style="display:flex; gap:8px;"><input id="uIn3" type="text" placeholder="Pergunte sobre seu projeto..." style="flex:1; padding:11px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:#fff; font-size:16px;"><button class="ds-btn" onclick="ultraSend('uChat3','uIn3','aura')" style="background:#8AE0B6; color:#1C1917; padding:11px 18px; border-radius:12px;">Enviar</button></div>
                 </div>
               </div>
             </div>
@@ -1778,7 +1790,7 @@
       document.getElementById('apImc').textContent = `${imc} (${tag})`;
     };
 
-    let flSize = 'Clássico', flPrice = 190, flPal = 'Terracota';
+    let flSize = 'Clássico', flPrice = 190, flPal = 'Borgonha &amp; Blush';
     window.florisUpdate = (s, p) => {
       flSize = s; flPrice = p;
       document.getElementById('flDesc').innerHTML = `Buquê ${flSize} • ${flPal}`;
@@ -1911,7 +1923,6 @@
       ultraAsk(chatId, val.replace(/</g, '&lt;'), brand);
     };
 
-    // Renderizar os 3 cards do plano selecionado
     function filterDemos(planName, btn) {
       document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
@@ -1946,7 +1957,6 @@
     }
     filterDemos('Base', document.querySelector('.demo-tab'));
 
-    // Controle do Estúdio Modal
     let currentDemoIdx = 0;
 
     function openStudio(idx) {
@@ -1957,7 +1967,6 @@
       document.getElementById('studioPlanBadge').textContent = `${d.plan} (R$ ${d.price.toLocaleString('pt-BR')})`;
       document.getElementById('viewportFrame').innerHTML = d.render();
       document.getElementById('viewportStage').scrollTop = 0;
-      document.getElementById('viewportFrame').scrollTop = 0;
       setViewport('desktop');
       document.getElementById('demoStudio').classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -1975,7 +1984,6 @@
       const frame = document.getElementById('viewportFrame');
       const dBtn = document.getElementById('vpDesktop');
       const mBtn = document.getElementById('vpMobile');
-      frame.scrollTop = 0;
       document.getElementById('viewportStage').scrollTop = 0;
 
       if (mode === 'mobile') {
@@ -2022,7 +2030,6 @@
       if (scroll) document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ===== GERADOR DE DATAS =====
     (function buildDates() {
       const strip = document.getElementById('dateStrip');
       const dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -2114,7 +2121,6 @@
       return safe;
     }
 
-    // ===== PETGA INTELIGENTE + ENVIO SILENCIOSO/AUTOMÁTICO WHATSAPP =====
     function switchBookingTab(tab) {
       document.getElementById('tabPetga').classList.toggle('active', tab === 'petga');
       document.getElementById('tabForm').classList.toggle('active', tab === 'form');
@@ -2163,11 +2169,8 @@
         sendingMsg.remove();
 
         if (sent) {
-          appendBubble(log, 'bot',
-            `Tudo certo, <strong>${petgaData.name}</strong>! ✅ Já enviei todos os seus dados automaticamente para o WhatsApp da <strong>LumoCode</strong>. Logo entraremos em contato no número <strong>${petgaData.phone}</strong>!`
-          );
-          document.getElementById('confirmMsg').innerHTML =
-            `<strong>${petgaData.name}</strong>, a Petga já enviou seu agendamento direto para o nosso WhatsApp!`;
+          appendBubble(log, 'bot', `Tudo certo, <strong>${petgaData.name}</strong>! ✅ Já enviei todos os seus dados automaticamente para o WhatsApp da <strong>LumoCode</strong>. Logo entraremos em contato!`);
+          document.getElementById('confirmMsg').innerHTML = `<strong>${petgaData.name}</strong>, a Petga já enviou seu agendamento direto para o nosso WhatsApp!`;
           document.getElementById('zapBtn').style.display = 'none';
           document.getElementById('confirmModal').classList.add('open');
         } else {
@@ -2176,8 +2179,7 @@
             `Tudo pronto, <strong>${petgaData.name}</strong>! 🎉 Clique abaixo para enviar seu resumo no WhatsApp:<br><br>` +
             `<a href="${url}" target="_blank" class="btn btn-primary btn-sm" style="color:#fff; text-decoration:none; width:100%;">Enviar agora no WhatsApp ↗</a>`
           );
-          document.getElementById('confirmMsg').innerHTML =
-            `<strong>${petgaData.name}</strong>, a Petga finalizou seu resumo para o <strong>${petgaData.plan}</strong>! Clique abaixo para enviar.`;
+          document.getElementById('confirmMsg').innerHTML = `<strong>${petgaData.name}</strong>, a Petga finalizou seu resumo para o <strong>${petgaData.plan}</strong>! Clique abaixo para enviar.`;
           document.getElementById('zapBtn').style.display = 'inline-flex';
           document.getElementById('zapBtn').href = url;
           document.getElementById('confirmModal').classList.add('open');
@@ -2346,9 +2348,9 @@
       const nameMatch = raw.match(/(?:meu nome [eé]|me chamo|sou [oa]|aqui [eé] [oa]?)\s+([a-zA-ZÀ-ÿ'-]{2,20})/i);
       if (nameMatch && isValidPersonName(nameMatch[1])) extracted.name = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
 
-      if (q.includes('minimalista') || q.includes('apple')) extracted.style = 'Minimalista Apple';
-      else if (q.includes('tryliner') || q.includes('reto')) extracted.style = 'TryLiner / Tech Reto';
-      else if (q.includes('liquid')) extracted.style = 'Liquid Glass';
+      if (q.includes('minimalista')) extracted.style = 'Minimalista';
+      else if (q.includes('reto') || q.includes('brutalista')) extracted.style = 'Barras Retas / Técnico';
+      else if (q.includes('translucid')) extracted.style = 'Moderno Translúcido';
       else if (q.includes('classico') || q.includes('elegante')) extracted.style = 'Clássico & Elegante';
 
       if (q.includes('ultra') || q.includes('1000') || q.includes('1 000')) extracted.plan = 'Ultra (R$ 1.000)';
@@ -2391,7 +2393,7 @@
       };
       if (!petgaData.style) return {
         text: 'Qual <strong>estilo visual</strong> combina mais com você?',
-        chips: ['Minimalista Apple', 'TryLiner / Tech Reto', 'Liquid Glass', 'Clássico & Elegante']
+        chips: ['Minimalista', 'Barras Retas / Técnico', 'Moderno Translúcido', 'Clássico & Elegante']
       };
       if (!petgaData.datetime) return {
         text: `Ótimo! Estamos considerando o plano <strong>${petgaData.plan}</strong>. Qual <strong>dia e horário</strong> prefere conversar?`,
@@ -2404,7 +2406,6 @@
 
     restartPetga();
 
-    // ===== FORMULÁRIO RÁPIDO =====
     async function confirmFormBooking(e) {
       e.preventDefault();
       const nome = document.getElementById('cName').value.trim();
@@ -2413,18 +2414,14 @@
       const estilo = document.getElementById('cStyle').value;
 
       const sent = await sendSilentWhatsApp({
-        name: nome,
-        phone: tel,
-        project: proj,
-        style: estilo,
+        name: nome, phone: tel, project: proj, style: estilo,
         plan: `${state.plan} (R$ ${state.price})`,
         datetime: `${state.date} às ${state.time}`,
         source: 'Formulário Rápido'
       });
 
       if (sent) {
-        document.getElementById('confirmMsg').innerHTML =
-          `<strong>${nome}</strong>, seu agendamento para o <strong>Plano ${state.plan}</strong> já foi enviado automaticamente para o WhatsApp da LumoCode!`;
+        document.getElementById('confirmMsg').innerHTML = `<strong>${nome}</strong>, seu agendamento para o <strong>Plano ${state.plan}</strong> já foi enviado automaticamente para o WhatsApp da LumoCode!`;
         document.getElementById('zapBtn').style.display = 'none';
       } else {
         const msgZap = encodeURIComponent(
@@ -2433,8 +2430,7 @@
         const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msgZap}`;
         document.getElementById('zapBtn').style.display = 'inline-flex';
         document.getElementById('zapBtn').href = url;
-        document.getElementById('confirmMsg').innerHTML =
-          `<strong>${nome}</strong>, reservamos seu horário! Clique abaixo para enviar no WhatsApp.`;
+        document.getElementById('confirmMsg').innerHTML = `<strong>${nome}</strong>, reservamos seu horário! Clique abaixo para enviar no WhatsApp.`;
         window.open(url, '_blank');
       }
       document.getElementById('confirmModal').classList.add('open');
